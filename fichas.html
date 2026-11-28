@@ -130,6 +130,7 @@
                         <div>
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <span id="ficha-turma-badge" class="bg-blue-100 text-marinho text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Turma</span>
+                                <span id="ficha-modalidade-badge" class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Parcial</span>
                                 <span id="ficha-ciclo-badge" class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Ciclo 2027</span>
                             </div>
                             <h3 id="ficha-nome-aluno" class="font-heading text-xl font-bold text-slate-800 mt-1">Nome do Aluno</h3>
@@ -173,10 +174,17 @@
                             <p class="text-xs text-slate-500">📧 <span id="ficha-pai-email">--</span></p>
                         </div>
                         <div class="bg-slate-50/50 p-4 rounded-2xl border border-slate-200 space-y-2">
-                            <h4 class="font-bold text-marinho text-xs uppercase tracking-wider border-b pb-1">👤 Co-responsável / Mãe</h4>
+                            <h4 class="font-bold text-marinho text-xs uppercase tracking-wider border-b pb-1">👤 Co-responsável / Mãe & Retirada</h4>
                             <p class="text-xs text-slate-700 font-bold" id="ficha-mae">--</p>
                             <p class="text-xs text-slate-500 font-mono">📞 <span id="ficha-mae-tel">--</span></p>
+                            <p class="text-xs text-slate-600">🛡️ Autorizados a buscar: <span id="ficha-autorizados" class="font-semibold">--</span></p>
                         </div>
+                    </div>
+
+                    <!-- Atividades & Diferenciais da Escola -->
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2">
+                        <h4 class="font-bold text-marinho text-xs uppercase tracking-wider border-b border-slate-200 pb-1">🏅 Atividades & Diferenciais Vinculados</h4>
+                        <p id="ficha-atividades" class="text-xs font-semibold text-slate-700">Grade regular</p>
                     </div>
 
                     <!-- Prontuário Médico e Anamnese -->
@@ -221,7 +229,8 @@
             </div>
 
         </div>
-    
+    </main>
+
     <!-- ========================================================================= -->
     <!-- MODAL DE EDIÇÃO COMPLETA DO ALUNO (FICHA 360°) -->
     <!-- ========================================================================= -->
@@ -267,6 +276,14 @@
                                 <option value="Ensino Fundamental">Ensino Fundamental</option>
                             </select>
                         </div>
+                        <div>
+                            <label class="block font-bold text-slate-700 mb-1">Modalidade / Turno</label>
+                            <select id="editModalidade" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-white focus:ring-2 focus:ring-marinho focus:outline-none">
+                                <option value="Parcial">Parcial</option>
+                                <option value="Semi-integral">Semi-integral</option>
+                                <option value="Integral">Integral</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
 
@@ -294,12 +311,22 @@
                             <label class="block font-bold text-slate-700 mb-1">Telefone Co-responsável</label>
                             <input type="text" id="editMaeTel" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono focus:ring-2 focus:ring-marinho focus:outline-none">
                         </div>
+                        <div class="sm:col-span-2">
+                            <label class="block font-bold text-slate-700 mb-1">Pessoas Autorizadas a Buscar o Aluno</label>
+                            <input type="text" id="editAutorizados" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-marinho focus:outline-none" placeholder="Ex: Avó Maria, Tia Ana">
+                        </div>
                     </div>
                 </div>
 
-                <!-- Seção 3: Saúde, Alergias e Observações -->
+                <!-- Seção 3: Atividades e Diferenciais -->
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                    <h4 class="font-bold text-marinho uppercase tracking-wider border-b pb-1 text-[11px] flex items-center gap-1.5">🏅 3. Atividades & Diferenciais da Escola</h4>
+                    <div id="editAtividadesContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+                </div>
+
+                <!-- Seção 4: Saúde, Alergias e Observações -->
                 <div class="bg-white p-4 rounded-xl border border-red-200 shadow-sm space-y-3">
-                    <h4 class="font-bold text-red-700 uppercase tracking-wider border-b border-red-200 pb-1 text-[11px] flex items-center gap-1.5">🏥 3. Saúde, Anamnese & Observações</h4>
+                    <h4 class="font-bold text-red-700 uppercase tracking-wider border-b border-red-200 pb-1 text-[11px] flex items-center gap-1.5">🏥 4. Saúde, Anamnese & Observações</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
                             <label class="block font-bold text-slate-700 mb-1">Tipo Sanguíneo</label>
@@ -328,7 +355,6 @@
         </div>
     </div>
 
-
     <!-- MODAL DE NOVA OCORRÊNCIA -->
     <div id="modalNovaOcorrencia" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden flex justify-center items-center z-[160] p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl flex flex-col overflow-hidden my-auto">
@@ -353,12 +379,22 @@
         </div>
     </div>
 
-</main>
-
     <!-- SCRIPT DO MÓDULO DE FICHAS 360° -->
     <script>
         const SUPABASE_URL = 'https://fxjdmhrlujiajkouduhg.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_EANH7zIXleZ3G18S6z7KFw_26oySNP9';
+
+        const ATIVIDADES_PENIEL = [
+            { id: 'ingles', label: 'Inglês', cobrancaSeparada: false },
+            { id: 'bale', label: 'Balé', cobrancaSeparada: false },
+            { id: 'educacao_fisica', label: 'Educação Física', cobrancaSeparada: false },
+            { id: 'capoeira', label: 'Capoeira', cobrancaSeparada: false },
+            { id: 'jogos_corporais', label: 'Jogos Corporais', cobrancaSeparada: false },
+            { id: 'robotica', label: 'Robótica', cobrancaSeparada: false },
+            { id: 'xadrez', label: 'Xadrez', cobrancaSeparada: false },
+            { id: 'musicalizacao', label: 'Musicalização', cobrancaSeparada: false },
+            { id: 'natacao', label: 'Natação (Cobrança Separada)', cobrancaSeparada: true }
+        ];
 
         const nomeParaChaveTurma = {
             'Maternal 1': 'maternal1',
@@ -397,6 +433,20 @@
             return { chave: 'fundamental1', nome: 'Ensino Fundamental' };
         }
 
+        function renderizarCheckboxesEdicao(selecionadas = []) {
+            const box = document.getElementById('editAtividadesContainer');
+            if (!box) return;
+            box.innerHTML = ATIVIDADES_PENIEL.map(act => {
+                const checked = Array.isArray(selecionadas) && selecionadas.includes(act.id) ? 'checked' : '';
+                return `
+                    <label class="flex items-center gap-2 p-2 rounded-lg bg-slate-50 border ${act.cobrancaSeparada ? 'border-blue-200' : 'border-slate-200'} cursor-pointer">
+                        <input type="checkbox" name="edit-atividade" value="${act.id}" ${checked} class="rounded text-marinho focus:ring-marinho">
+                        <span class="text-[11px] font-semibold ${act.cobrancaSeparada ? 'text-marinho' : 'text-slate-700'}">${act.label}</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
         function sincronizarCachesFichas(base) {
             const lista = Object.values(base);
             localStorage.setItem('peniel_fichas_alunos_cache', JSON.stringify(lista));
@@ -407,6 +457,7 @@
                 aluno_nome: a.nome,
                 turma: a.turma,
                 turmaChave: a.turmaChave,
+                modalidade: a.modalidade || 'Parcial',
                 status: a.status || 'Ativo'
             }))));
         }
@@ -423,6 +474,7 @@
                 segmento: norm.chave === 'fundamental1' ? 'fundamental' : 'infantil',
                 turmaChave: norm.chave,
                 turma: norm.nome,
+                modalidade: aluno.modalidade || anterior.modalidade || 'Parcial',
                 statusMatricula: aluno.status || 'Ativo',
                 ocorrenciasCount: Array.isArray(aluno.historico) ? aluno.historico.length : 0,
                 atualizadoEm: new Date().toISOString()
@@ -471,6 +523,7 @@
                 segmento: norm.chave === 'fundamental1' ? 'fundamental' : 'infantil',
                 turmaChave: norm.chave,
                 turma: norm.nome,
+                modalidade: r.modalidade || existente.modalidade || 'Parcial',
                 status: r.status || existente.status || 'Ativo',
                 nasc: r.nasc || existente.nasc || '',
                 nat: r.nat || existente.nat || 'Rio de Janeiro - RJ',
@@ -480,6 +533,8 @@
                 paiEmail: r.pai_email || existente.paiEmail || '',
                 mae: r.mae || existente.mae || '',
                 maeTel: r.mae_tel || existente.maeTel || '',
+                autorizados: r.autorizados || existente.autorizados || '',
+                atividades: Array.isArray(r.atividades) ? r.atividades : (existente.atividades || []),
                 sangue: r.sangue || existente.sangue || 'O+',
                 alergia: r.alergia || existente.alergia || 'Nenhuma',
                 med: r.med || existente.med || 'Não utiliza',
@@ -499,6 +554,7 @@
                 nome: aluno.nome,
                 turma_chave: norm.chave,
                 turma: norm.nome,
+                modalidade: aluno.modalidade || 'Parcial',
                 status: aluno.status || 'Ativo',
                 nasc: aluno.nasc || '',
                 nat: aluno.nat || 'Rio de Janeiro - RJ',
@@ -508,6 +564,8 @@
                 pai_email: aluno.paiEmail || '',
                 mae: aluno.mae || '',
                 mae_tel: aluno.maeTel || '',
+                autorizados: aluno.autorizados || '',
+                atividades: aluno.atividades || [],
                 sangue: aluno.sangue || 'O+',
                 alergia: aluno.alergia || 'Nenhuma',
                 med: aluno.med || 'Não utiliza',
@@ -562,6 +620,7 @@
                 segmento: 'fundamental',
                 turmaChave: 'fundamental1',
                 turma: 'Ensino Fundamental',
+                modalidade: 'Parcial',
                 status: 'Ativo',
                 nasc: '',
                 nat: 'Rio de Janeiro - RJ',
@@ -571,6 +630,8 @@
                 paiEmail: '',
                 mae: '',
                 maeTel: '',
+                autorizados: '',
+                atividades: [],
                 sangue: 'O+',
                 alergia: 'Nenhuma',
                 med: 'Não utiliza',
@@ -611,8 +672,8 @@
                 return bruto;
             }
             const padrao = {
-                '2027501': { ra: '2027501', nome: 'Helena Santos', anoLetivo: '2027', segmento: 'infantil', turmaChave: 'maternal1', turma: 'Maternal 1', status: 'Ativo', nasc: '15/04/2023', nat: 'Rio de Janeiro - RJ', cpf: '000.111.222-33', pai: 'Camila Santos', paiTel: '(21) 98888-1111', paiEmail: 'camila@email.com', mae: 'Ana Santos', maeTel: '(21) 97777-2222', sangue: 'O+', alergia: 'Nenhuma', med: 'Não utiliza', obs: 'Excelente adaptação na rotina.', historico: [{ data: '12/02/2026', titulo: 'Adaptação', desc: 'Concluída com sucesso.' }] },
-                '2027001': { ra: '2027001', nome: 'Davi Lucas', anoLetivo: '2027', segmento: 'fundamental', turmaChave: 'fundamental1', turma: 'Ensino Fundamental', status: 'Ativo', nasc: '15/04/2018', nat: 'Rio de Janeiro - RJ', cpf: '111.222.333-44', pai: 'Carlos Lucas', paiTel: '(21) 99999-1111', paiEmail: 'carlos.lucas@email.com', mae: 'Ana Carolina Lucas', maeTel: '(21) 98888-2222', sangue: 'O+', alergia: 'Amendoim', med: 'Não utiliza', obs: 'Aluno participativo em sala de aula.', historico: [{ data: '10/03/2026', titulo: 'Matrícula', desc: 'Renovação efetuada com sucesso.' }] }
+                '2027501': { ra: '2027501', nome: 'Helena Santos', anoLetivo: '2027', segmento: 'infantil', turmaChave: 'maternal1', turma: 'Maternal 1', modalidade: 'Semi-integral', status: 'Ativo', nasc: '15/04/2023', nat: 'Rio de Janeiro - RJ', cpf: '000.111.222-33', pai: 'Camila Santos', paiTel: '(21) 98888-1111', paiEmail: 'camila@email.com', mae: 'Ana Santos', maeTel: '(21) 97777-2222', autorizados: 'Avó materna', atividades: ['musicalizacao', 'natacao'], sangue: 'O+', alergia: 'Nenhuma', med: 'Não utiliza', obs: 'Excelente adaptação na rotina.', historico: [{ data: '12/02/2026', titulo: 'Adaptação', desc: 'Concluída com sucesso.' }] },
+                '2027001': { ra: '2027001', nome: 'Davi Lucas', anoLetivo: '2027', segmento: 'fundamental', turmaChave: 'fundamental1', turma: 'Ensino Fundamental', modalidade: 'Parcial', status: 'Ativo', nasc: '15/04/2018', nat: 'Rio de Janeiro - RJ', cpf: '111.222.333-44', pai: 'Carlos Lucas', paiTel: '(21) 99999-1111', paiEmail: 'carlos.lucas@email.com', mae: 'Ana Carolina Lucas', maeTel: '(21) 98888-2222', autorizados: 'Responsáveis legais', atividades: ['ingles'], sangue: 'O+', alergia: 'Amendoim', med: 'Não utiliza', obs: 'Aluno participativo em sala de aula.', historico: [{ data: '10/03/2026', titulo: 'Matrícula', desc: 'Renovação efetuada com sucesso.' }] }
             };
             localStorage.setItem('peniel_banco_fichas_detalhadas', JSON.stringify(padrao));
             sincronizarCachesFichas(padrao);
@@ -683,7 +744,14 @@
             let total = 0;
             for (let ra in base) {
                 const aluno = base[ra];
-                if (filtro && !aluno.nome.toLowerCase().includes(filtro) && !String(aluno.ra).includes(filtro) && !(aluno.pai || '').toLowerCase().includes(filtro)) {
+                const modalidadeStr = aluno.modalidade || '';
+                if (
+                    filtro &&
+                    !aluno.nome.toLowerCase().includes(filtro) &&
+                    !String(aluno.ra).includes(filtro) &&
+                    !(aluno.pai || '').toLowerCase().includes(filtro) &&
+                    !modalidadeStr.toLowerCase().includes(filtro)
+                ) {
                     continue;
                 }
                 total++;
@@ -700,7 +768,7 @@
                 item.innerHTML = `
                     <div>
                         <p class="font-bold text-slate-800 text-xs sm:text-sm">${aluno.nome || 'Sem nome'}</p>
-                        <p class="text-[10px] text-slate-400 font-mono">RA: ${aluno.ra} • <span class="text-blue-600 font-semibold">${aluno.turma}</span>${mediaTexto}</p>
+                        <p class="text-[10px] text-slate-400 font-mono">RA: ${aluno.ra} • <span class="text-blue-600 font-semibold">${aluno.turma}</span>${aluno.modalidade ? ` • <span class="text-amber-700 font-semibold">${aluno.modalidade}</span>` : ''}${mediaTexto}</p>
                     </div>
                     <span class="text-xs text-slate-400">➡️</span>
                 `;
@@ -730,6 +798,7 @@
             document.getElementById('detalhe-prontuario-conteudo').classList.remove('hidden');
 
             document.getElementById('ficha-turma-badge').innerText = norm.nome;
+            document.getElementById('ficha-modalidade-badge').innerText = aluno.modalidade || ciclo.modalidade || 'Parcial';
             document.getElementById('ficha-ciclo-badge').innerText = `Ciclo ${ciclo.anoLetivo || aluno.anoLetivo || '2027'} • ${aluno.status || 'Ativo'}`;
             document.getElementById('ficha-nome-aluno').innerText = aluno.nome || 'Sem nome';
             document.getElementById('ficha-ra').innerText = aluno.ra;
@@ -754,6 +823,14 @@
             
             document.getElementById('ficha-mae').innerText = aluno.mae || 'Co-responsável';
             document.getElementById('ficha-mae-tel').innerText = aluno.maeTel || '--';
+            document.getElementById('ficha-autorizados').innerText = aluno.autorizados || 'Não informado';
+
+            const listaAtividades = (aluno.atividades || [])
+                .map(id => ATIVIDADES_PENIEL.find(a => a.id === id)?.label)
+                .filter(Boolean);
+            document.getElementById('ficha-atividades').innerText = listaAtividades.length > 0
+                ? listaAtividades.join(' • ')
+                : 'Apenas grade regular';
 
             document.getElementById('ficha-sangue').innerText = aluno.sangue || 'O+';
             document.getElementById('ficha-alergia').innerText = aluno.alergia || 'Nenhuma restrição registrada';
@@ -829,12 +906,16 @@
             document.getElementById('editNat').value = aluno.nat || '';
             document.getElementById('editCpf').value = aluno.cpf || '';
             document.getElementById('editTurma').value = norm.nome;
+            document.getElementById('editModalidade').value = aluno.modalidade || 'Parcial';
 
             document.getElementById('editPai').value = aluno.pai || '';
             document.getElementById('editPaiTel').value = aluno.paiTel || '';
             document.getElementById('editPaiEmail').value = aluno.paiEmail || '';
             document.getElementById('editMae').value = aluno.mae || '';
             document.getElementById('editMaeTel').value = aluno.maeTel || '';
+            document.getElementById('editAutorizados').value = aluno.autorizados || '';
+
+            renderizarCheckboxesEdicao(aluno.atividades || []);
 
             document.getElementById('editSangue').value = aluno.sangue || '';
             document.getElementById('editAlergia').value = aluno.alergia || '';
@@ -861,6 +942,8 @@
             if (!base[ra]) return;
 
             const norm = normalizarTurma(document.getElementById('editTurma').value);
+            const atividadesMarcadas = Array.from(document.querySelectorAll('input[name="edit-atividade"]:checked')).map(el => el.value);
+
             base[ra].nome = document.getElementById('editNome').value.trim();
             base[ra].nasc = document.getElementById('editNasc').value.trim();
             base[ra].nat = document.getElementById('editNat').value.trim();
@@ -868,12 +951,15 @@
             base[ra].turma = norm.nome;
             base[ra].turmaChave = norm.chave;
             base[ra].segmento = norm.chave === 'fundamental1' ? 'fundamental' : 'infantil';
+            base[ra].modalidade = document.getElementById('editModalidade').value;
 
             base[ra].pai = document.getElementById('editPai').value.trim();
             base[ra].paiTel = document.getElementById('editPaiTel').value.trim();
             base[ra].paiEmail = document.getElementById('editPaiEmail').value.trim();
             base[ra].mae = document.getElementById('editMae').value.trim();
             base[ra].maeTel = document.getElementById('editMaeTel').value.trim();
+            base[ra].autorizados = document.getElementById('editAutorizados').value.trim();
+            base[ra].atividades = atividadesMarcadas;
 
             base[ra].sangue = document.getElementById('editSangue').value.trim();
             base[ra].alergia = document.getElementById('editAlergia').value.trim();
