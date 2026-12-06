@@ -189,6 +189,63 @@
             </a>
         </div>
 
+        <!-- RADAR OPERACIONAL DO DIA (ESPELHO DAS TELAS DO ERP) -->
+        <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 pb-3 border-b border-slate-100 gap-2">
+                <div>
+                    <h3 class="font-bold text-slate-900 text-base sm:text-lg">🧭 Radar Operacional do Dia (Espelho das Telas)</h3>
+                    <p class="text-xs text-slate-600">Resumo consolidado de Captação, Secretaria, Acadêmico e Financeiro para ação rápida.</p>
+                </div>
+                <span class="text-[11px] font-bold bg-slate-100 text-slate-700 px-3 py-1 rounded-full border border-slate-200" id="radar-ultima-sync">Sincronizado</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+                <a href="painel.html" class="group p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-blue-50/50 hover:border-blue-300 transition flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-800 bg-blue-100 px-2 py-0.5 rounded-full">Captação</span>
+                            <span class="text-xs font-bold text-marinho group-hover:underline">Leads &rarr;</span>
+                        </div>
+                        <p class="text-xl font-black text-slate-900" id="radar-leads-total">0 leads</p>
+                        <p class="text-xs text-slate-600 mt-1" id="radar-leads-detalhe">Acompanhe novos contatos do Typebot e retornos pendentes.</p>
+                    </div>
+                </a>
+
+                <a href="rematricula.html" class="group p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-purple-50/50 hover:border-purple-300 transition flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded-full">Secretaria</span>
+                            <span class="text-xs font-bold text-purple-900 group-hover:underline">Rematrícula &rarr;</span>
+                        </div>
+                        <p class="text-xl font-black text-slate-900" id="radar-rematricula-total">65% retidos</p>
+                        <p class="text-xs text-slate-600 mt-1" id="radar-rematricula-detalhe">Fichas atualizadas e renovações 2027 em andamento.</p>
+                    </div>
+                </a>
+
+                <a href="notas.html" class="group p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-amber-50/50 hover:border-amber-300 transition flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full">Acadêmico</span>
+                            <span class="text-xs font-bold text-amber-950 group-hover:underline">Notas &rarr;</span>
+                        </div>
+                        <p class="text-xl font-black text-slate-900" id="radar-academico-total">Presença & Notas</p>
+                        <p class="text-xs text-slate-600 mt-1" id="radar-academico-detalhe">Frequência diária, avaliações e eventos da equipe.</p>
+                    </div>
+                </a>
+
+                <a href="financeiro.html" class="group p-4 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-emerald-50/50 hover:border-emerald-300 transition flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded-full">Financeiro</span>
+                            <span class="text-xs font-bold text-emerald-950 group-hover:underline">Cobranças &rarr;</span>
+                        </div>
+                        <p class="text-xl font-black text-slate-900" id="radar-financeiro-total">R$ 0,00</p>
+                        <p class="text-xs text-slate-600 mt-1" id="radar-financeiro-detalhe">Parcelas pagas, pendentes e em atraso sincronizadas.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
         <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
             <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-5 border-b border-slate-100 pb-4 gap-3">
                 <div>
@@ -522,19 +579,30 @@
             }
         };
 
-        // --- SINCRONIZAÇÃO COM DADOS LOCAIS DO ERP (matriculas.html, fichas.html & financeiro.html) ---
+        let leadsTypebotCountCache = null;
+
+        // --- SINCRONIZAÇÃO COM DADOS LOCAIS DO ERP ---
         function lerDadosLocaisErp(unidadeAtiva = 'Matriz') {
             let alunosMat = [];
             let alunosRec = [];
             let fichasDet = {};
             let parcelas = [];
             let boletos = [];
+            let presencas = [];
+            let retencao2027 = null;
+            let notas = [];
 
             try { alunosMat = JSON.parse(localStorage.getItem('peniel_alunos') || '[]'); } catch (_) { alunosMat = []; }
             try { alunosRec = JSON.parse(localStorage.getItem('peniel_alunos_recorrencia') || '[]'); } catch (_) { alunosRec = []; }
             try { fichasDet = JSON.parse(localStorage.getItem('peniel_banco_fichas_detalhadas') || '{}'); } catch (_) { fichasDet = {}; }
             try { parcelas = JSON.parse(localStorage.getItem('peniel_mensalidades') || '[]'); } catch (_) { parcelas = []; }
             try { boletos = JSON.parse(localStorage.getItem('peniel_boletos_automaticos') || '[]'); } catch (_) { boletos = []; }
+            try { presencas = JSON.parse(localStorage.getItem('peniel_presencas') || '[]'); } catch (_) { presencas = []; }
+            try { notas = JSON.parse(localStorage.getItem('peniel_notas') || '[]'); } catch (_) { notas = []; }
+            try {
+                const rawRet = localStorage.getItem('peniel_retencao_2027');
+                if (rawRet) retencao2027 = JSON.parse(rawRet);
+            } catch (_) { retencao2027 = null; }
 
             const filtrarUnidade = (lista) => {
                 if (!Array.isArray(lista)) return [];
@@ -560,33 +628,63 @@
                 idsUnicos.size
             );
 
-            const cobrancas = Array.isArray(boletos) && boletos.length > 0 ? boletos : (Array.isArray(parcelas) ? parcelas : []);
-            let pago = 0, atraso = 0, pendente = 0;
+            const cobrancas = filtrarUnidade(Array.isArray(boletos) && boletos.length > 0 ? boletos : (Array.isArray(parcelas) ? parcelas : []));
+            let pago = 0, atraso = 0, pendente = 0, valorAberto = 0;
 
             cobrancas.forEach(c => {
                 const st = String(c.status || 'pendente').toLowerCase();
+                const val = Number(c.valorAtualizado ?? c.valorOriginal ?? c.valor ?? 0) || 0;
                 if (st === 'pago') pago++;
-                else if (st === 'atrasado') atraso++;
-                else pendente++;
+                else if (st === 'atrasado') { atraso++; valorAberto += val; }
+                else { pendente++; valorAberto += val; }
             });
+
+            let faltasHojeLocal = null;
+            if (Array.isArray(presencas) && presencas.length > 0) {
+                const pFiltradas = filtrarUnidade(presencas);
+                const ausentes = pFiltradas.filter(p => {
+                    const s = String(p.status || p.situacao || '').toLowerCase();
+                    return s === 'falta' || s === 'ausente' || p.presente === false;
+                });
+                faltasHojeLocal = ausentes.length;
+            }
+
+            let retencaoPctLocal = null;
+            if (retencao2027 && typeof retencao2027 === 'object') {
+                const porUnid = retencao2027[unidadeAtiva] ?? retencao2027.percentual ?? retencao2027.taxa;
+                if (typeof porUnid === 'number') retencaoPctLocal = porUnid;
+                else if (porUnid && typeof porUnid.percentual === 'number') retencaoPctLocal = porUnid.percentual;
+            }
 
             return {
                 totalAlunosLocal,
                 cobrancasCount: cobrancas.length,
                 pago,
                 atraso,
-                pendente
+                pendente,
+                valorAberto,
+                faltasHojeLocal,
+                retencaoPctLocal,
+                notasCount: Array.isArray(notas) ? notas.length : 0
             };
         }
 
         function atualizarIndicadoresComErp(uKey) {
             const dados = bancoUnidades[uKey] || bancoUnidades['Matriz'];
             const erp = lerDadosLocaisErp(uKey);
+            const fmtBRL = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
             const kpiAlunosEl = document.getElementById('kpi-alunos');
+            const kpiFaltasEl = document.getElementById('kpi-faltas');
             const kpiInadEl = document.getElementById('kpi-inadimplencia');
+            const kpiRetEl = document.getElementById('kpi-retencao');
             const tickerFreq = document.getElementById('ticker-info-frequencia');
             const tickerFin = document.getElementById('ticker-info-financeiro');
+
+            const baseAlunos = erp.totalAlunosLocal > 0 ? erp.totalAlunosLocal : (parseInt(dados.alunos, 10) || 342);
+            const faltasNum = erp.faltasHojeLocal !== null ? erp.faltasHojeLocal : (parseInt(dados.faltas, 10) || 8);
+            const presentesNum = Math.max(baseAlunos - faltasNum, 0);
+            const pctPresenca = baseAlunos > 0 ? ((presentesNum / baseAlunos) * 100).toFixed(1).replace('.', ',') : '100,0';
 
             if (kpiAlunosEl) {
                 if (erp.totalAlunosLocal > 0) {
@@ -594,6 +692,14 @@
                 } else {
                     kpiAlunosEl.innerHTML = `${dados.alunos} <span class="text-[11px] font-semibold text-emerald-700 block sm:inline">vagas</span>`;
                 }
+            }
+
+            if (kpiFaltasEl) {
+                kpiFaltasEl.innerHTML = `${faltasNum} <span class="text-[11px] font-semibold text-slate-500 block sm:inline">alunos</span>`;
+            }
+
+            if (kpiRetEl && erp.retencaoPctLocal !== null) {
+                kpiRetEl.innerHTML = `${erp.retencaoPctLocal}% <span class="text-[11px] font-semibold text-emerald-700 block sm:inline">2027</span>`;
             }
 
             if (erp.cobrancasCount > 0) {
@@ -615,17 +721,58 @@
                 tickerFin.innerText = `85% Receita Em Dia • ${dados.inadimplencia} Atraso`;
             }
 
-            const faltasNum = parseInt(dados.faltas, 10) || 8;
-            const baseAlunos = erp.totalAlunosLocal > 0 ? erp.totalAlunosLocal : (parseInt(dados.alunos, 10) || 342);
-            const presentesNum = Math.max(baseAlunos - faltasNum, 0);
-            const pctPresenca = baseAlunos > 0 ? ((presentesNum / baseAlunos) * 100).toFixed(1).replace('.', ',') : '100,0';
-
             if (tickerFreq) {
                 tickerFreq.innerText = `${pctPresenca}% Presença Hoje • ${presentesNum}/${baseAlunos} Alunos`;
             }
             if (window.__chartFreqPeniel) {
                 window.__chartFreqPeniel.data.datasets[0].data = [presentesNum, faltasNum, 2];
                 window.__chartFreqPeniel.update();
+            }
+
+            // Atualizar Radar Operacional do Dia
+            const radarLeadsTotal = document.getElementById('radar-leads-total');
+            const radarLeadsDet = document.getElementById('radar-leads-detalhe');
+            if (radarLeadsTotal && radarLeadsDet) {
+                if (leadsTypebotCountCache !== null) {
+                    radarLeadsTotal.innerText = `${leadsTypebotCountCache} lead(s)`;
+                    radarLeadsDet.innerText = 'Contatos sincronizados do Typebot prontos para atendimento.';
+                } else {
+                    radarLeadsTotal.innerText = 'Ver Leads';
+                    radarLeadsDet.innerText = 'Acompanhe novos contatos do Typebot e retornos pendentes.';
+                }
+            }
+
+            const retTexto = erp.retencaoPctLocal !== null ? `${erp.retencaoPctLocal}%` : dados.retencao;
+            const radarRemTotal = document.getElementById('radar-rematricula-total');
+            const radarRemDet = document.getElementById('radar-rematricula-detalhe');
+            if (radarRemTotal && radarRemDet) {
+                radarRemTotal.innerText = `${retTexto} retidos`;
+                radarRemDet.innerText = `${baseAlunos} aluno(s) ativos na base de ${uKey}.`;
+            }
+
+            const pendentesReuniao = listaReunioes.filter(r => !r.confirmada).length;
+            const radarAcadTotal = document.getElementById('radar-academico-total');
+            const radarAcadDet = document.getElementById('radar-academico-detalhe');
+            if (radarAcadTotal && radarAcadDet) {
+                radarAcadTotal.innerText = `${pctPresenca}% presença`;
+                radarAcadDet.innerText = `${faltasNum} falta(s) hoje • ${pendentesReuniao} pauta(s) interna(s) aberta(s).`;
+            }
+
+            const radarFinTotal = document.getElementById('radar-financeiro-total');
+            const radarFinDet = document.getElementById('radar-financeiro-detalhe');
+            if (radarFinTotal && radarFinDet) {
+                if (erp.cobrancasCount > 0) {
+                    radarFinTotal.innerText = fmtBRL(erp.valorAberto);
+                    radarFinDet.innerText = `${erp.pago} paga(s) • ${erp.pendente} a vencer • ${erp.atraso} em atraso.`;
+                } else {
+                    radarFinTotal.innerText = `Atraso ${dados.inadimplencia}`;
+                    radarFinDet.innerText = 'Sincronize parcelas no módulo financeiro para ver valores.';
+                }
+            }
+
+            const radarSync = document.getElementById('radar-ultima-sync');
+            if (radarSync) {
+                radarSync.innerText = `Atualizado ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
             }
         }
 
@@ -708,11 +855,13 @@
             })
             .then(r => r.ok ? r.json() : null)
             .then(rows => {
-                if (Array.isArray(rows) && rows.length > 0) {
+                if (Array.isArray(rows)) {
+                    leadsTypebotCountCache = rows.length;
                     const el = document.getElementById('subtitulo-unidade-header');
-                    if (el && !el.innerText.includes('Typebot')) {
+                    if (el && rows.length > 0 && !el.innerText.includes('Typebot')) {
                         el.innerText = `${dados.sub} • ${rows.length} lead(s) no Typebot`;
                     }
+                    atualizarIndicadoresComErp(uKey);
                 }
             }).catch(() => {});
 
@@ -895,6 +1044,7 @@
             });
             document.getElementById('badge-reunioes-status').innerText = `${confirmadas}/${listaReunioes.length} OK`;
             localStorage.setItem('peniel_reunioes_ok', JSON.stringify(listaReunioes));
+            atualizarIndicadoresComErp(document.getElementById('seletorUnidade')?.value || 'Matriz');
         }
 
         async function alternarOkReuniao(idx) {
@@ -1243,14 +1393,20 @@
             await carregarDadosUnidade(unidadeSalva);
             setInterval(atualizarSalasTempoReal, 1000);
 
+            const reatualizarPainel = () => {
+                const uAtual = document.getElementById('seletorUnidade')?.value || localStorage.getItem('peniel_unidade') || 'Matriz';
+                atualizarIndicadoresComErp(uAtual);
+            };
+
             window.addEventListener('storage', (ev) => {
-                if (['peniel_alunos', 'peniel_alunos_recorrencia', 'peniel_banco_fichas_detalhadas', 'peniel_mensalidades', 'peniel_boletos_automaticos'].includes(ev.key)) {
-                    atualizarIndicadoresComErp(document.getElementById('seletorUnidade').value);
+                if (['peniel_alunos', 'peniel_alunos_recorrencia', 'peniel_banco_fichas_detalhadas', 'peniel_mensalidades', 'peniel_boletos_automaticos', 'peniel_presencas', 'peniel_retencao_2027', 'peniel_notas', 'peniel_reunioes_ok'].includes(ev.key)) {
+                    reatualizarPainel();
                 }
             });
 
-            window.addEventListener('peniel:config-atualizada', () => {
-                atualizarIndicadoresComErp(document.getElementById('seletorUnidade').value);
+            window.addEventListener('peniel:config-atualizada', reatualizarPainel);
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) reatualizarPainel();
             });
 
             let fatiaIdx = 0;
