@@ -109,7 +109,7 @@
                     </button>
                 </div>
 
-                <!-- NOVO PAINEL: CONSOLIDADO DE PARCELAS POR ALUNO -->
+                <!-- CONSOLIDADO DE PARCELAS POR ALUNO -->
                 <div id="blocoResumoParcelasAluno" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                     <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50/80 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3">
                         <div>
@@ -651,7 +651,16 @@
         let statusAtivoAtual = 'todos';
         let mesAtivoAtual = 'todos';
 
+        function obterUnidadeAtiva() {
+            return localStorage.getItem('peniel_unidade') || 'Matriz';
+        }
+
+        function notificarConfigAtualizada() {
+            window.dispatchEvent(new CustomEvent('peniel:config-atualizada'));
+        }
+
         function sincronizarOrigemMatriculas() {
+            const unidadeAtual = obterUnidadeAtiva();
             let alunosMatriculas = [];
             let parcelasMatriculas = [];
             try {
@@ -671,19 +680,20 @@
                 alunosMatriculas.forEach((al, i) => {
                     const ra = String(al.ra || al.id || `MAT-${1000 + i}`);
                     const nome = al.nome || al.nomeAluno || `Aluno ${i + 1}`;
-                    const responsavel = al.responsavel || al.nomeResponsavel || al.contratante || 'Responsável';
+                    const responsavel = al.responsavel || al.nomeResponsavel || al.contratante || al.pai || 'Responsável';
                     const valorBase = Number(al.valorMensalidade ?? al.mensalidade ?? al.valor ?? 1200) || 1200;
                     const diaVenc = Number(al.diaVencimento ?? 10) || 10;
-                    const ativo = al.status ? String(al.status).toLowerCase() !== 'baixa' : (al.ativo !== false);
+                    const ativo = al.status ? !['baixa', 'inativo', 'cancelado'].includes(String(al.status).toLowerCase()) : (al.ativo !== false);
 
                     if (!mapaRec.has(ra)) {
                         mapaRec.set(ra, {
                             ra,
+                            unidade: al.unidade || unidadeAtual,
                             nome,
                             turma: al.turma || al.serie || 'Turma 2027',
                             responsavel,
                             cpf: al.cpfResponsavel || al.cpf || '000.000.000-00',
-                            email: al.emailResponsavel || al.email || 'financeiro@peniel.com',
+                            email: al.emailResponsavel || al.email || al.paiEmail || 'financeiro@peniel.com',
                             valorMensalidade: valorBase,
                             diaVencimento: diaVenc,
                             descontoPontualidadePct: Number(al.descontoPontualidadePct ?? 5),
@@ -706,7 +716,7 @@
                 parcelasMatriculas.forEach((p, idx) => {
                     const raAl = String(p.raAluno || p.alunoId || '2027001');
                     const id = String(p.id || p.codigo || `PARC-${raAl}-${idx + 1}`);
-                    const comp = p.competencia || p.mesReferencia || '01/2027';
+                    const comp = p.competencia || p.mesReferencia || (p.vencimento && p.vencimento.includes('/') ? p.vencimento.split('/').slice(1).join('/') : '01/2027');
                     const valorOriginal = Number(p.valor ?? p.valorOriginal ?? 1200) || 1200;
                     const descPct = Number(p.descontoPct ?? 5);
                     const valorComDesconto = Number(p.valorComDesconto ?? +(valorOriginal * (1 - descPct / 100)).toFixed(2));
@@ -716,6 +726,7 @@
                     if (!mapaBol.has(id)) {
                         mapaBol.set(id, {
                             id,
+                            unidade: p.unidade || unidadeAtual,
                             raAluno: raAl,
                             nomeAluno: p.nomeAluno || p.aluno || 'Aluno Matriculado',
                             turma: p.turma || 'Turma 2027',
@@ -741,6 +752,25 @@
 
                 localStorage.setItem('peniel_boletos_automaticos', JSON.stringify(Array.from(mapaBol.values())));
             }
+        }
+
+        function atualizarOpcoesFiltroMes() {
+            const sel = document.getElementById('filtroMes');
+            if (!sel) return;
+            const atual = sel.value || 'todos';
+            const comps = new Set();
+            obterBoletosAutomaticos().forEach(b => {
+                if (b.competencia) comps.add(String(b.competencia));
+            });
+            const ordenadas = Array.from(comps).sort((a, b) => {
+                const [mA, aA] = a.split('/').map(Number);
+                const [mB, aB] = b.split('/').map(Number);
+                return (aA || 0) !== (aB || 0) ? (aA || 0) - (aB || 0) : (mA || 0) - (mB || 0);
+            });
+            sel.innerHTML = '<option value="todos">Todos os Meses (Geral)</option>' +
+                ordenadas.map(c => `<option value="${c}">Competência ${c}</option>`).join('');
+            sel.value = [...sel.options].some(o => o.value === atual) ? atual : 'todos';
+            mesAtivoAtual = sel.value;
         }
 
         function renderizarResumoParcelasPorAluno() {
@@ -891,6 +921,7 @@
             const boletos = obterBoletosAutomaticos();
             boletos.unshift({
                 id,
+                unidade: aluno.unidade || obterUnidadeAtiva(),
                 raAluno: aluno.ra,
                 nomeAluno: aluno.nome,
                 turma: aluno.turma,
@@ -913,6 +944,7 @@
             });
             salvarBoletosAutomaticos(boletos);
             fecharModalNovaCobranca();
+            atualizarOpcoesFiltroMes();
             renderizarTabelaFinanceiroSincronizada();
             renderizarBoletosAutomaticos();
             renderizarResumoParcelasPorAluno();
@@ -949,7 +981,7 @@
                         : '<span class="bg-orange-100 text-orange-700 px-2.5 py-1 rounded text-[10px] font-bold uppercase">Pendente</span>');
 
                 const acaoHtml = b.status === 'pago'
-                    ? `<button type="button" onclick="abrirModalRecibo('${b.responsavel.replace(/'/g, '')}', '${fmtBRL(valorExibido)}', '${b.referencia}', '${b.vencimento}')" class="text-blue-600 border border-blue-200 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded font-bold text-xs transition">📄 Ver Recibo</button>`
+                    ? `<button type="button" onclick="abrirModalRecibo('${b.responsavel.replace(/'/g, '')}', '${fmtBRL(valorExibido)}', '${b.referencia}', '${b.dataPagamento || b.vencimento}')" class="text-blue-600 border border-blue-200 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded font-bold text-xs transition">📄 Ver Recibo</button>`
                     : `<div class="inline-flex items-center gap-1.5 justify-end flex-wrap">
                         <span class="celula-acao-pendente"></span>
                         <button type="button" onclick="emitirBoletoNoAsaas('${b.id}')" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1.5 rounded font-bold text-xs transition">🏦 Asaas</button>
@@ -973,17 +1005,18 @@
 
         function calcularKPIs() {
             let totalReceita = 0, totalPago = 0, totalPendente = 0, totalAtrasado = 0;
-            document.querySelectorAll('.linha-fin').forEach(linha => {
-                const mesLinha = linha.getAttribute('data-mes');
-                const statusLinha = linha.getAttribute('data-status');
-                const valor = parseFloat(linha.getAttribute('data-valor')) || 0;
-                if (mesAtivoAtual === 'todos' || mesLinha === mesAtivoAtual) {
-                    totalReceita += valor;
-                    if (statusLinha === 'pago') totalPago += valor;
-                    if (statusLinha === 'pendente') totalPendente += valor;
-                    if (statusLinha === 'atrasado') totalAtrasado += valor;
-                }
+            const boletos = obterBoletosAutomaticos().map(b => calcularEncargosEEstagioBoleto(b));
+
+            boletos.forEach(b => {
+                if (mesAtivoAtual !== 'todos' && b.competencia !== mesAtivoAtual) return;
+                const valor = b.estagio === 'atrasado_encargos' ? Number(b.valorAtualizado || 0) : Number(b.valorOriginal || 0);
+                const statusNorm = b.status === 'emitido_banco' ? 'pendente' : b.status;
+                totalReceita += valor;
+                if (statusNorm === 'pago') totalPago += valor;
+                if (statusNorm === 'pendente') totalPendente += valor;
+                if (statusNorm === 'atrasado') totalAtrasado += valor;
             });
+
             const fmt = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
             const textoPeriodo = mesAtivoAtual === 'todos' ? 'Geral sincronizado' : `Comp. ${mesAtivoAtual}`;
             document.getElementById('kpi-receita').innerHTML = `${fmt(totalReceita)} <span class="text-xs font-normal text-slate-400 block">${textoPeriodo}</span>`;
@@ -1293,22 +1326,34 @@
         }
 
         function obterAlunosRecorrencia() {
+            const unidadeAtual = obterUnidadeAtiva();
             let alunos = [];
             try { alunos = JSON.parse(localStorage.getItem('peniel_alunos_recorrencia') || '[]'); } catch (_) { alunos = []; }
             if (!Array.isArray(alunos) || alunos.length === 0) {
                 alunos = [
-                    { ra: '2026001', nome: 'Davi Lucas', turma: '3º Ano A', responsavel: 'Carlos Lucas', cpf: '123.456.789-00', email: 'carlos@familia.com', valorMensalidade: 1250.00, diaVencimento: 5, descontoPontualidadePct: 5, multaAtrasoPct: 2, jurosMesPct: 1, ativo: true, dataAtivacao: '01/08/2026', dataBaixa: null },
-                    { ra: '2026002', nome: 'Marcos Paulo', turma: '2º Ano B', responsavel: 'Juliana Paulo', cpf: '222.333.444-55', email: 'juliana@familia.com', valorMensalidade: 1300.00, diaVencimento: 8, descontoPontualidadePct: 5, multaAtrasoPct: 2, jurosMesPct: 1, ativo: true, dataAtivacao: '01/08/2026', dataBaixa: null },
-                    { ra: '2026003', nome: 'Isabela Mendes', turma: '2º Ano B', responsavel: 'Mariana Mendes', cpf: '333.444.555-66', email: 'mariana@familia.com', valorMensalidade: 1100.00, diaVencimento: 15, descontoPontualidadePct: 5, multaAtrasoPct: 2, jurosMesPct: 1, ativo: true, dataAtivacao: '01/09/2026', dataBaixa: null }
+                    { ra: '2026001', unidade: unidadeAtual, nome: 'Davi Lucas', turma: '3º Ano A', responsavel: 'Carlos Lucas', cpf: '123.456.789-00', email: 'carlos@familia.com', valorMensalidade: 1250.00, diaVencimento: 5, descontoPontualidadePct: 5, multaAtrasoPct: 2, jurosMesPct: 1, ativo: true, dataAtivacao: '01/08/2026', dataBaixa: null },
+                    { ra: '2026002', unidade: unidadeAtual, nome: 'Marcos Paulo', turma: '2º Ano B', responsavel: 'Juliana Paulo', cpf: '222.333.444-55', email: 'juliana@familia.com', valorMensalidade: 1300.00, diaVencimento: 8, descontoPontualidadePct: 5, multaAtrasoPct: 2, jurosMesPct: 1, ativo: true, dataAtivacao: '01/08/2026', dataBaixa: null },
+                    { ra: '2026003', unidade: unidadeAtual, nome: 'Isabela Mendes', turma: '2º Ano B', responsavel: 'Mariana Mendes', cpf: '333.444.555-66', email: 'mariana@familia.com', valorMensalidade: 1100.00, diaVencimento: 15, descontoPontualidadePct: 5, multaAtrasoPct: 2, jurosMesPct: 1, ativo: true, dataAtivacao: '01/09/2026', dataBaixa: null }
                 ];
                 salvarAlunosRecorrencia(alunos);
             }
             return alunos;
         }
 
-        function salvarAlunosRecorrencia(lista) { localStorage.setItem('peniel_alunos_recorrencia', JSON.stringify(lista)); }
+        function salvarAlunosRecorrencia(lista) {
+            localStorage.setItem('peniel_alunos_recorrencia', JSON.stringify(lista));
+            notificarConfigAtualizada();
+        }
         function obterBoletosAutomaticos() { return JSON.parse(localStorage.getItem('peniel_boletos_automaticos') || '[]'); }
-        function salvarBoletosAutomaticos(lista) { localStorage.setItem('peniel_boletos_automaticos', JSON.stringify(lista)); }
+        function salvarBoletosAutomaticos(lista) {
+            const unidadeAtual = obterUnidadeAtiva();
+            const normalizados = (Array.isArray(lista) ? lista : []).map(b => ({
+                ...b,
+                unidade: b.unidade || unidadeAtual
+            }));
+            localStorage.setItem('peniel_boletos_automaticos', JSON.stringify(normalizados));
+            notificarConfigAtualizada();
+        }
 
         function formatarCompetencia(ano, mesZeroBased) {
             const d = new Date(ano, mesZeroBased, 1);
@@ -1329,6 +1374,7 @@
 
             return {
                 id,
+                unidade: aluno.unidade || obterUnidadeAtiva(),
                 raAluno: aluno.ra,
                 nomeAluno: aluno.nome,
                 turma: aluno.turma,
@@ -1404,12 +1450,13 @@
         function semearCenariosAutomaticosRegua() {
             const chaveSeed = 'peniel_regua_cenarios_v2';
             if (localStorage.getItem(chaveSeed)) return;
+            const unidadeAtual = obterUnidadeAtiva();
             const hoje = new Date();
             const compAtual = formatarCompetencia(hoje.getFullYear(), hoje.getMonth());
             const cenarios = [
-                { id: 'BOL-APP-D5', raAluno: '2026001', nomeAluno: 'Davi Lucas', turma: '3º Ano A', responsavel: 'Carlos Lucas', cpfResponsavel: '123.456.789-00', emailResponsavel: 'carlos@familia.com', competencia: compAtual, referencia: `Mensalidade ${compAtual} • Lembrete Antecipado (5 dias antes)`, vencimento: formatarDataOffsetDias(5), valorOriginal: 1250.00, descontoPct: 5, valorComDesconto: 1187.50, multaPct: 2, valorMultaReais: 25.00, jurosMesPct: 1, status: 'pendente', linhaDigitavel: gerarLinhaDigitavelPorBanco('341', 1250, 'BOL-APP-D5'), urlBoleto: '', gatewayId: '' },
-                { id: 'BOL-APP-D0', raAluno: '2026003', nomeAluno: 'Isabela Mendes', turma: '2º Ano B', responsavel: 'Mariana Mendes', cpfResponsavel: '333.444.555-66', emailResponsavel: 'mariana@familia.com', competencia: compAtual, referencia: `Mensalidade ${compAtual} • Vence Hoje`, vencimento: formatarDataOffsetDias(0), valorOriginal: 1100.00, descontoPct: 0, valorComDesconto: 1100.00, multaPct: 2, valorMultaReais: 22.00, jurosMesPct: 1, status: 'pendente', linhaDigitavel: gerarLinhaDigitavelPorBanco('341', 1100, 'BOL-APP-D0'), urlBoleto: '', gatewayId: '' },
-                { id: 'BOL-APP-ATRASO3', raAluno: '2026002', nomeAluno: 'Marcos Paulo', turma: '2º Ano B', responsavel: 'Juliana Paulo', cpfResponsavel: '222.333.444-55', emailResponsavel: 'juliana@familia.com', competencia: compAtual, referencia: `Mensalidade ${compAtual} • Pós-Vencimento com Taxa`, vencimento: formatarDataOffsetDias(-3), valorOriginal: 1300.00, descontoPct: 5, valorComDesconto: 1235.00, multaPct: 2, valorMultaReais: 26.00, jurosMesPct: 1, status: 'atrasado', linhaDigitavel: gerarLinhaDigitavelPorBanco('341', 1300, 'BOL-APP-ATRASO3'), urlBoleto: '', gatewayId: '' }
+                { id: 'BOL-APP-D5', unidade: unidadeAtual, raAluno: '2026001', nomeAluno: 'Davi Lucas', turma: '3º Ano A', responsavel: 'Carlos Lucas', cpfResponsavel: '123.456.789-00', emailResponsavel: 'carlos@familia.com', competencia: compAtual, referencia: `Mensalidade ${compAtual} • Lembrete Antecipado (5 dias antes)`, vencimento: formatarDataOffsetDias(5), valorOriginal: 1250.00, descontoPct: 5, valorComDesconto: 1187.50, multaPct: 2, valorMultaReais: 25.00, jurosMesPct: 1, status: 'pendente', linhaDigitavel: gerarLinhaDigitavelPorBanco('341', 1250, 'BOL-APP-D5'), urlBoleto: '', gatewayId: '' },
+                { id: 'BOL-APP-D0', unidade: unidadeAtual, raAluno: '2026003', nomeAluno: 'Isabela Mendes', turma: '2º Ano B', responsavel: 'Mariana Mendes', cpfResponsavel: '333.444.555-66', emailResponsavel: 'mariana@familia.com', competencia: compAtual, referencia: `Mensalidade ${compAtual} • Vence Hoje`, vencimento: formatarDataOffsetDias(0), valorOriginal: 1100.00, descontoPct: 0, valorComDesconto: 1100.00, multaPct: 2, valorMultaReais: 22.00, jurosMesPct: 1, status: 'pendente', linhaDigitavel: gerarLinhaDigitavelPorBanco('341', 1100, 'BOL-APP-D0'), urlBoleto: '', gatewayId: '' },
+                { id: 'BOL-APP-ATRASO3', unidade: unidadeAtual, raAluno: '2026002', nomeAluno: 'Marcos Paulo', turma: '2º Ano B', responsavel: 'Juliana Paulo', cpfResponsavel: '222.333.444-55', emailResponsavel: 'juliana@familia.com', competencia: compAtual, referencia: `Mensalidade ${compAtual} • Pós-Vencimento com Taxa`, vencimento: formatarDataOffsetDias(-3), valorOriginal: 1300.00, descontoPct: 5, valorComDesconto: 1235.00, multaPct: 2, valorMultaReais: 26.00, jurosMesPct: 1, status: 'atrasado', linhaDigitavel: gerarLinhaDigitavelPorBanco('341', 1300, 'BOL-APP-ATRASO3'), urlBoleto: '', gatewayId: '' }
             ];
             const existentes = obterBoletosAutomaticos();
             const idsExistentes = new Set(existentes.map(x => x.id));
@@ -1541,6 +1588,7 @@
             const idx = boletos.findIndex(b => b.id === boletoId);
             if (idx === -1) return;
             boletos[idx].status = 'pago';
+            boletos[idx].dataPagamento = new Date().toLocaleDateString('pt-BR');
             salvarBoletosAutomaticos(boletos);
             renderizarTabelaFinanceiroSincronizada();
             renderizarBoletosAutomaticos();
@@ -1697,6 +1745,7 @@
             });
 
             salvarBoletosAutomaticos(boletos);
+            atualizarOpcoesFiltroMes();
             renderizarTabelaFinanceiroSincronizada();
             renderizarPainelAlunosRecorrencia();
             renderizarBoletosAutomaticos();
@@ -1707,7 +1756,7 @@
         function cadastrarEAtivarAlunoDemo() {
             const alunos = obterAlunosRecorrencia();
             const sufixo = Math.floor(100 + Math.random() * 899);
-            const novo = { ra: '2026' + sufixo, nome: 'Lucas Almeida #' + sufixo, turma: '4º Ano A', responsavel: 'Fernanda Almeida', cpf: '444.555.666-77', email: 'fernanda@familia.com', valorMensalidade: 1180.00, diaVencimento: 10, descontoPontualidadePct: 5, multaAtrasoPct: 2, jurosMesPct: 1, ativo: true, dataAtivacao: new Date().toLocaleDateString('pt-BR'), dataBaixa: null };
+            const novo = { ra: '2026' + sufixo, unidade: obterUnidadeAtiva(), nome: 'Lucas Almeida #' + sufixo, turma: '4º Ano A', responsavel: 'Fernanda Almeida', cpf: '444.555.666-77', email: 'fernanda@familia.com', valorMensalidade: 1180.00, diaVencimento: 10, descontoPontualidadePct: 5, multaAtrasoPct: 2, jurosMesPct: 1, ativo: true, dataAtivacao: new Date().toLocaleDateString('pt-BR'), dataBaixa: null };
             alunos.unshift(novo);
             salvarAlunosRecorrencia(alunos);
             executarCicloMensalTodosAtivos(false);
@@ -1747,7 +1796,7 @@
                 const id = `BOL-${aluno.ra}-${ano}${String(mesZero + 1).padStart(2, '0')}`;
 
                 faturas.push({
-                    id, raAluno: aluno.ra, nomeAluno: aluno.nome, turma: aluno.turma, responsavel: aluno.responsavel,
+                    id, unidade: aluno.unidade || obterUnidadeAtiva(), raAluno: aluno.ra, nomeAluno: aluno.nome, turma: aluno.turma, responsavel: aluno.responsavel,
                     cpfResponsavel: aluno.cpf || '000.000.000-00', emailResponsavel: aluno.email || 'financeiro@peniel.com',
                     competencia: comp, referencia: `Mensalidade ${comp}`, dataEmissao: emissaoDate.toLocaleDateString('pt-BR'),
                     vencimento: vencDate.toLocaleDateString('pt-BR'), valorOriginal: valorBase, descontoPct: descPct,
@@ -1807,7 +1856,7 @@
             document.getElementById('faturaResumoAtrasados').innerText = String(faturasAluno.filter(f => f.status !== 'pago' && f.diffDias < 0).length);
 
             const btnGerar = document.getElementById('btnGerarAnoLetivoAluno');
-            if (btnGerar) btnGerar.onclick = () => { sincronizarFaturasTodosAlunosPorData(true); abrirFaturasDoAluno(ra); renderizarTabelaFinanceiroSincronizada(); renderizarBoletosAutomaticos(); renderizarResumoParcelasPorAluno(); };
+            if (btnGerar) btnGerar.onclick = () => { sincronizarFaturasTodosAlunosPorData(true); abrirFaturasDoAluno(ra); atualizarOpcoesFiltroMes(); renderizarTabelaFinanceiroSincronizada(); renderizarBoletosAutomaticos(); renderizarResumoParcelasPorAluno(); };
 
             const fmtBRL = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
             document.getElementById('corpoTabelaFaturasAluno').innerHTML = faturasAluno.map(f => {
@@ -1863,6 +1912,7 @@
         function inicializarModuloRecorrenciaSeguro() {
             semearCenariosAutomaticosRegua();
             sincronizarOrigemMatriculas();
+            atualizarOpcoesFiltroMes();
             const sel = document.getElementById('seletorBancoModelo');
             if (sel) sel.value = obterBancoModeloAtual().raw;
             const cfgAsaas = obterConfigAsaas();
@@ -1885,6 +1935,7 @@
         }
         window.addEventListener('load', () => {
             sincronizarOrigemMatriculas();
+            atualizarOpcoesFiltroMes();
             renderizarTabelaFinanceiroSincronizada();
             renderizarPainelAlunosRecorrencia();
             renderizarBoletosAutomaticos();
