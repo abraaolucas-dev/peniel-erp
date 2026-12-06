@@ -15,7 +15,6 @@
 <body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
 
     <div class="flex min-h-screen">
-        
         <!-- Menu Lateral -->
         <aside id="menu-lateral" class="w-64 bg-marinho text-white flex flex-col hidden md:flex md:sticky md:top-0 md:h-screen shrink-0 transition-all z-10">
             <div class="p-6">
@@ -24,10 +23,10 @@
             <nav class="flex-1 px-2 space-y-1 mt-2 overflow-y-auto pb-6">
                 <div class="text-xs font-bold text-blue-300/50 uppercase tracking-wider mb-1 mt-4 px-4">Geral</div>
                 <a href="index.html" class="block px-4 py-2.5 text-blue-200 hover:bg-blue-800 hover:text-white rounded-lg font-medium transition">📈 Dashboard</a>
-                
+
                 <div class="text-xs font-bold text-blue-300/50 uppercase tracking-wider mb-1 mt-6 px-4">Captação</div>
                 <a href="painel.html" class="block px-4 py-2.5 text-blue-200 hover:bg-blue-800 hover:text-white rounded-lg font-medium transition">📥 Leads Typebot</a>
-                
+
                 <div class="text-xs font-bold text-blue-300/50 uppercase tracking-wider mb-1 mt-6 px-4">Secretaria</div>
                 <a href="matriculas.html" class="block px-4 py-2.5 text-blue-200 hover:bg-blue-800 hover:text-white rounded-lg font-medium transition">📝 Matrículas</a>
                 <a href="fichas.html" class="block px-4 py-2.5 text-blue-200 hover:bg-blue-800 hover:text-white rounded-lg font-medium transition">👥 Fichas (Alunos/Pais)</a>
@@ -45,25 +44,20 @@
 
         <!-- Área Principal -->
         <main class="flex-1 min-w-0 p-6 md:p-8 pb-32 flex flex-col gap-6 relative scroll-smooth">
-            
             <header class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
                 <div>
                     <h2 class="font-heading text-3xl font-bold text-slate-800">Centro de Custos e Receitas</h2>
                     <p class="text-slate-500 text-sm">Gerencie cobranças, estoque de materiais e fornecedores da escola.</p>
                 </div>
-                
+
                 <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 w-full lg:w-auto">
                     <button type="button" onclick="mudarAbaPrincipal('financeiro')" id="btnAbaFinanceiro" class="flex-1 lg:flex-none px-6 py-2 rounded-lg font-bold text-sm bg-white text-marinho shadow-sm transition border border-slate-200">💰 Fluxo Financeiro</button>
                     <button type="button" onclick="mudarAbaPrincipal('estoque')" id="btnAbaEstoque" class="flex-1 lg:flex-none px-6 py-2 rounded-lg font-bold text-sm text-slate-500 hover:text-slate-800 transition border border-transparent">📦 Materiais & Fornecedores</button>
                 </div>
             </header>
 
-            <!-- ===================================================================== -->
             <!-- MÓDULO 1: FLUXO FINANCEIRO E COBRANÇAS -->
-            <!-- ===================================================================== -->
             <div id="moduloFinanceiro" class="space-y-6 block animate-fade-in">
-
-                <!-- BANNER DE AUTOMAÇÃO DE COBRANÇAS -->
                 <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                     <div class="flex items-center gap-4">
                         <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-2xl shadow-sm border border-blue-100">🤖</div>
@@ -77,13 +71,16 @@
                         <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600 shadow-inner"></div>
                     </label>
                 </div>
-                
+
                 <div class="flex flex-col md:flex-row justify-between items-center gap-4">
                     <div class="flex items-center gap-3 w-full md:w-auto">
                         <select id="filtroMes" onchange="filtrarPorMes()" class="w-full md:w-auto border border-slate-300 bg-white text-slate-700 rounded-xl px-4 py-2.5 font-bold shadow-sm focus:ring-2 focus:ring-blue-500 outline-none">
-                            <option value="todos">Todos os Meses (Geral)</option>
-                            <option value="setembro" selected>Setembro / 2026</option>
-                            <option value="agosto">Agosto / 2026</option>
+                            <option value="todos" selected>Todos os Meses (Geral)</option>
+                            <option value="08/2026">Agosto / 2026</option>
+                            <option value="09/2026">Setembro / 2026</option>
+                            <option value="10/2026">Outubro / 2026</option>
+                            <option value="11/2026">Novembro / 2026</option>
+                            <option value="12/2026">Dezembro / 2026</option>
                         </select>
                     </div>
                     <button type="button" onclick="abrirModalNovaCobranca()" class="w-full md:w-auto bg-laranja hover:bg-orange-600 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
@@ -91,7 +88,7 @@
                     </button>
                 </div>
 
-                <!-- KPIs Dinâmicos (Calculados via JS) -->
+                <!-- KPIs Dinâmicos -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <button type="button" onclick="filtrarPorStatus('todos')" class="text-left bg-white p-5 rounded-xl border border-slate-200 shadow-sm border-l-4 border-l-blue-500 hover:-translate-y-1 hover:shadow-md transition">
                         <h3 class="text-slate-500 text-xs font-bold uppercase">Receita Total Prevista</h3>
@@ -111,7 +108,7 @@
                     </button>
                 </div>
 
-                <!-- Tabela Financeira -->
+                <!-- Tabela Financeira Sincronizada -->
                 <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
                     <div class="p-4 border-b border-slate-100 bg-slate-50 flex flex-col sm:flex-row justify-between items-center gap-3">
                         <div class="flex gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
@@ -138,69 +135,14 @@
                                     <th class="px-5 py-3 text-right">Ações de Cobrança</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100">
-                                
-                                <!-- DADOS DE SETEMBRO -->
-                                <tr class="hover:bg-slate-50 transition linha-fin" data-status="pago" data-mes="setembro" data-valor="1250">
-                                    <td class="px-5 py-4"><p class="font-bold text-slate-800">Davi Lucas</p><p class="text-[10px] text-slate-400">Responsável: Carlos Lucas</p></td>
-                                    <td class="px-5 py-4 font-mono text-xs text-slate-500">Set/2026</td>
-                                    <td class="px-5 py-4 text-center font-bold text-slate-800">R$ 1.250,00</td>
-                                    <td class="px-5 py-4 text-center text-xs text-slate-500">05/09/2026</td>
-                                    <td class="px-5 py-4 text-center"><span class="bg-green-100 text-green-700 px-2.5 py-1 rounded text-[10px] font-bold uppercase">Pago</span></td>
-                                    <td class="px-5 py-4 text-right">
-                                        <button type="button" onclick="abrirModalRecibo('Carlos Lucas', 'R$ 1.250,00', 'Mensalidade Setembro/2026', '04/09/2026')" class="text-blue-600 border border-blue-200 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded font-bold text-xs transition">📄 Ver Recibo</button>
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-slate-50 transition linha-fin" data-status="pago" data-mes="setembro" data-valor="1300">
-                                    <td class="px-5 py-4"><p class="font-bold text-slate-800">Marcos Paulo</p><p class="text-[10px] text-slate-400">Responsável: Juliana Paulo</p></td>
-                                    <td class="px-5 py-4 font-mono text-xs text-slate-500">Set/2026</td>
-                                    <td class="px-5 py-4 text-center font-bold text-slate-800">R$ 1.300,00</td>
-                                    <td class="px-5 py-4 text-center text-xs text-slate-500">08/09/2026</td>
-                                    <td class="px-5 py-4 text-center"><span class="bg-green-100 text-green-700 px-2.5 py-1 rounded text-[10px] font-bold uppercase">Pago</span></td>
-                                    <td class="px-5 py-4 text-right">
-                                        <button type="button" onclick="abrirModalRecibo('Juliana Paulo', 'R$ 1.300,00', 'Mensalidade Setembro/2026', '05/09/2026')" class="text-blue-600 border border-blue-200 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded font-bold text-xs transition">📄 Ver Recibo</button>
-                                    </td>
-                                </tr>
-                                <tr class="hover:bg-slate-50 transition linha-fin" data-status="pendente" data-mes="setembro" data-valor="1100">
-                                    <td class="px-5 py-4"><p class="font-bold text-slate-800">Isabela Mendes</p><p class="text-[10px] text-slate-400">Responsável: Mariana Mendes</p></td>
-                                    <td class="px-5 py-4 font-mono text-xs text-slate-500">Set/2026</td>
-                                    <td class="px-5 py-4 text-center font-bold text-slate-800">R$ 1.100,00</td>
-                                    <td class="px-5 py-4 text-center text-xs text-slate-500">15/09/2026</td>
-                                    <td class="px-5 py-4 text-center"><span class="bg-orange-100 text-orange-700 px-2.5 py-1 rounded text-[10px] font-bold uppercase">Pendente</span></td>
-                                    <td class="px-5 py-4 text-right celula-acao-pendente"></td>
-                                </tr>
-
-                                <!-- DADOS DE AGOSTO -->
-                                <tr class="hover:bg-slate-50 transition linha-fin" data-status="pago" data-mes="agosto" data-valor="1250">
-                                    <td class="px-5 py-4"><p class="font-bold text-slate-800">Davi Lucas</p><p class="text-[10px] text-slate-400">Responsável: Carlos Lucas</p></td>
-                                    <td class="px-5 py-4 font-mono text-xs text-slate-500">Ago/2026</td>
-                                    <td class="px-5 py-4 text-center font-bold text-slate-800">R$ 1.250,00</td>
-                                    <td class="px-5 py-4 text-center text-xs text-slate-500">05/08/2026</td>
-                                    <td class="px-5 py-4 text-center"><span class="bg-green-100 text-green-700 px-2.5 py-1 rounded text-[10px] font-bold uppercase">Pago</span></td>
-                                    <td class="px-5 py-4 text-right">
-                                        <button type="button" onclick="abrirModalRecibo('Carlos Lucas', 'R$ 1.250,00', 'Mensalidade Agosto/2026', '02/08/2026')" class="text-blue-600 border border-blue-200 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded font-bold text-xs transition">📄 Ver Recibo</button>
-                                    </td>
-                                </tr>
-                                <tr class="bg-red-50/40 hover:bg-red-50 transition linha-fin" data-status="atrasado" data-mes="agosto" data-valor="1300">
-                                    <td class="px-5 py-4"><p class="font-bold text-slate-800">Pedro Souza</p><p class="text-[10px] text-slate-400">Responsável: Roberto Souza</p></td>
-                                    <td class="px-5 py-4 font-mono text-xs text-slate-500">Ago/2026</td>
-                                    <td class="px-5 py-4 text-center font-bold text-red-600">R$ 1.300,00</td>
-                                    <td class="px-5 py-4 text-center text-xs text-red-600 font-bold">10/08/2026</td>
-                                    <td class="px-5 py-4 text-center"><span class="bg-red-100 text-red-700 px-2.5 py-1 rounded text-[10px] font-bold uppercase">Atrasado</span></td>
-                                    <td class="px-5 py-4 text-right">
-                                        <button type="button" onclick="alert('Iniciando fluxo de renegociação via WhatsApp...')" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded font-bold text-xs transition shadow-sm">Negociar Fatura</button>
-                                    </td>
-                                </tr>
-                            </tbody>
+                            <tbody id="corpoTabelaFinanceiroSincronizado" class="divide-y divide-slate-100"></tbody>
                         </table>
                         <div id="msgSemResultadosFin" class="hidden p-8 text-center text-slate-500 font-medium">Nenhuma cobrança encontrada com os filtros atuais.</div>
                     </div>
                 </div>
             </div>
 
-            <!-- ===================================================================== -->
             <!-- MÓDULO 2: GESTÃO DE ESTOQUE E FORNECEDORES -->
-            <!-- ===================================================================== -->
             <div id="moduloEstoque" class="space-y-6 hidden animate-fade-in">
                 <div class="flex flex-col md:flex-row justify-between items-center gap-4">
                     <div>
@@ -247,7 +189,6 @@
                     </div>
                 </div>
             </div>
-        
 
             <!-- PAINEL DE INTEGRAÇÃO ASAAS (SANDBOX / PRODUÇÃO / WEBHOOK) -->
             <div id="painelIntegracaoAsaas" class="bg-slate-900 text-white p-4 rounded-2xl border border-slate-800 shadow-sm flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4">
@@ -286,103 +227,95 @@
                         📋 Copiar JSON n8n
                     </button>
                 </div>
-
             </div>
 
-        <!-- ========================================================================= -->
-        <!-- MÓDULO RECORRENTE MENSAL POR STATUS DO ALUNO (ATIVO vs BAIXA)             -->
-        <!-- ========================================================================= -->
-        <div id="blocoBoletosAutomaticos" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-visible mt-8 mb-16">
-            <div class="p-5 border-b border-slate-100 bg-slate-50/70 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
-                <div>
-                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider mb-1">
-                        Recorrência Mensal Ativa • Enquanto Aluno Estiver Ativo
-                    </div>
-                    <h3 class="font-bold text-slate-800 text-base">Cobrança Mensal Automática por Status de Matrícula</h3>
-                    <p class="text-xs text-slate-500">Enquanto o aluno estiver <strong>Ativo</strong> (sem baixa), o boleto mensal é gerado e calculado automaticamente todos os meses.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <select id="seletorBancoModelo" onchange="salvarBancoModeloSelecionado()" class="border border-blue-300 bg-blue-50 text-marinho rounded-xl px-3 py-2 text-xs font-bold">
-                        <option value="341|Itaú Unibanco S.A.|341-7">🏦 Modelo: Itaú (341-7)</option>
-                        <option value="001|Banco do Brasil S.A.|001-9">🏦 Modelo: Banco do Brasil (001-9)</option>
-                        <option value="237|Banco Bradesco S.A.|237-2">🏦 Modelo: Bradesco (237-2)</option>
-                        <option value="033|Banco Santander S.A.|033-7">🏦 Modelo: Santander (033-7)</option>
-                        <option value="077|Banco Inter S.A.|077-9">🏦 Modelo: Banco Inter (077-9)</option>
-                        <option value="461|Asaas I.P. S.A. (Sandbox)|461-3">🏦 Modelo: Asaas Sandbox (461-3)</option>
-                    </select>
-                    <select id="filtroAlunoBoletos" onchange="renderizarBoletosAutomaticos()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 bg-white">
-                        <option value="todos">Todos os alunos</option>
-                    </select>
-                    <button type="button" onclick="executarCicloMensalTodosAtivos(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm">
-                        🔄 Gerar Competência Mensal (Ativos)
-                    </button>
-                    <button type="button" onclick="cadastrarEAtivarAlunoDemo()" class="bg-marinho hover:bg-blue-900 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm">
-                        ➕ Ativar Novo Aluno
-                    </button>
-                </div>
-            </div>
-
-
-            
-            <!-- APP DOS PAIS: NOTIFICAÇÕES AUTOMÁTICAS + BOLETO PRONTO (SEM CLIQUE) -->
-            <div id="painelAppPaisAutomatico" class="p-5 bg-slate-900 text-white border-b border-slate-800">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <!-- MÓDULO RECORRENTE MENSAL POR STATUS DO ALUNO -->
+            <div id="blocoBoletosAutomaticos" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-visible mt-8 mb-16">
+                <div class="p-5 border-b border-slate-100 bg-slate-50/70 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                     <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
-                            📱 App dos Pais • Automático (Zero Cliques)
-                        </span>
-                        <h4 class="font-bold text-base mt-1">Notificações Automáticas & Boleto Pronto na Tela do Responsável</h4>
-                        <p class="text-[11px] text-slate-300 mt-0.5">Aparece automaticamente: <strong>dias antes</strong> (boleto pronto + desconto), <strong>no dia do vencimento</strong> e <strong>após o vencimento</strong> (com multa + juros calculados).</p>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider mb-1">
+                            Recorrência Mensal Ativa • Enquanto Aluno Estiver Ativo
+                        </div>
+                        <h3 class="font-bold text-slate-800 text-base">Cobrança Mensal Automática por Status de Matrícula</h3>
+                        <p class="text-xs text-slate-500">Enquanto o aluno estiver <strong>Ativo</strong> (sem baixa), o boleto mensal é gerado e calculado automaticamente todos os meses.</p>
                     </div>
-                    <div class="text-right">
-                        <span id="statusSyncAppPais" class="text-[11px] font-mono text-emerald-300 block">● Sincronizado automaticamente</span>
-                        <span class="text-[10px] text-slate-400">Régua: D-5 • D-2 • D-0 • D+Taxa</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="seletorBancoModelo" onchange="salvarBancoModeloSelecionado()" class="border border-blue-300 bg-blue-50 text-marinho rounded-xl px-3 py-2 text-xs font-bold">
+                            <option value="341|Itaú Unibanco S.A.|341-7">🏦 Modelo: Itaú (341-7)</option>
+                            <option value="001|Banco do Brasil S.A.|001-9">🏦 Modelo: Banco do Brasil (001-9)</option>
+                            <option value="237|Banco Bradesco S.A.|237-2">🏦 Modelo: Bradesco (237-2)</option>
+                            <option value="033|Banco Santander S.A.|033-7">🏦 Modelo: Santander (033-7)</option>
+                            <option value="077|Banco Inter S.A.|077-9">🏦 Modelo: Banco Inter (077-9)</option>
+                            <option value="461|Asaas I.P. S.A. (Sandbox)|461-3">🏦 Modelo: Asaas Sandbox (461-3)</option>
+                        </select>
+                        <select id="filtroAlunoBoletos" onchange="renderizarBoletosAutomaticos()" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 bg-white">
+                            <option value="todos">Todos os alunos</option>
+                        </select>
+                        <button type="button" onclick="executarCicloMensalTodosAtivos(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm">
+                            🔄 Gerar Competência Mensal (Ativos)
+                        </button>
+                        <button type="button" onclick="cadastrarEAtivarAlunoDemo()" class="bg-marinho hover:bg-blue-900 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm">
+                            ➕ Ativar Novo Aluno
+                        </button>
                     </div>
                 </div>
-                <div id="feedNotificacoesAppPais" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 max-h-[360px] overflow-y-auto pr-1" style="scrollbar-width: thin;"></div>
-            </div>
 
-            <!-- Painel de Status dos Alunos (Ativo x Baixa) -->
-            <div class="p-4 bg-slate-50 border-b border-slate-200">
-                <div class="flex items-center justify-between mb-2.5">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Controle de Ativação / Baixa de Alunos (Gera ou Interrompe Boletos Futuros)</span>
-                    <div class="flex items-center gap-3">
-                        <span id="resumoAlunosAtivos" class="text-xs font-bold text-marinho">--</span>
-                        <button type="button" onclick="restaurarAlunosPadraoDemo()" class="text-[11px] font-bold text-blue-700 hover:underline">Carregar Alunos Demo</button>
+                <!-- APP DOS PAIS -->
+                <div id="painelAppPaisAutomatico" class="p-5 bg-slate-900 text-white border-b border-slate-800">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
+                                📱 App dos Pais • Automático (Zero Cliques)
+                            </span>
+                            <h4 class="font-bold text-base mt-1">Notificações Automáticas & Boleto Pronto na Tela do Responsável</h4>
+                            <p class="text-[11px] text-slate-300 mt-0.5">Aparece automaticamente: <strong>dias antes</strong> (boleto pronto + desconto), <strong>no dia do vencimento</strong> e <strong>após o vencimento</strong> (com multa + juros calculados).</p>
+                        </div>
+                        <div class="text-right">
+                            <span id="statusSyncAppPais" class="text-[11px] font-mono text-emerald-300 block">● Sincronizado automaticamente</span>
+                            <span class="text-[10px] text-slate-400">Régua: D-5 • D-2 • D-0 • D+Taxa</span>
+                        </div>
                     </div>
+                    <div id="feedNotificacoesAppPais" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5 max-h-[360px] overflow-y-auto pr-1" style="scrollbar-width: thin;"></div>
                 </div>
-                <div id="listaAlunosRecorrencia" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 max-h-[210px] overflow-y-auto pr-1" style="scrollbar-width: thin;"></div>
-            </div>
 
-            <div class="px-5 py-2.5 bg-blue-50/60 border-b border-blue-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-marinho font-semibold">
-                <span>⬇️ Role a lista abaixo para visualizar todos os boletos mensais calculados automaticamente.</span>
-                <span id="contadorBoletosVisiveis" class="bg-white border border-blue-200 px-2.5 py-0.5 rounded-full text-xs font-bold">Carregando...</span>
-            </div>
-            <div class="overflow-x-auto overflow-y-auto max-h-[420px] border-b border-slate-100" style="scrollbar-width: thin;">
-                <table class="w-full text-left text-xs">
-                    <thead class="bg-slate-50 text-slate-500 border-b border-slate-200 uppercase text-[10px] font-bold sticky top-0 z-10">
-                        <tr>
-                            <th class="px-4 py-3">Boleto / Competência</th>
-                            <th class="px-4 py-3">Aluno / Status Matrícula</th>
-                            <th class="px-4 py-3 text-center">Vencimento</th>
-                            <th class="px-4 py-3 text-right">Valor Base</th>
-                            <th class="px-4 py-3 text-right">C/ Desconto (%)</th>
-                            <th class="px-4 py-3 text-center">Encargos Atraso</th>
-                            <th class="px-4 py-3 text-center">Status Boleto</th>
-                            <th class="px-4 py-3 text-right">Ações / Banco</th>
-                        </tr>
-                    </thead>
-                    <tbody id="corpoTabelaBoletosAutomaticos" class="divide-y divide-slate-100"></tbody>
-                </table>
-            </div>
-        </div>
+                <!-- Painel de Status dos Alunos -->
+                <div class="p-4 bg-slate-50 border-b border-slate-200">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Controle de Ativação / Baixa de Alunos (Gera ou Interrompe Boletos Futuros)</span>
+                        <div class="flex items-center gap-3">
+                            <span id="resumoAlunosAtivos" class="text-xs font-bold text-marinho">--</span>
+                            <button type="button" onclick="restaurarAlunosPadraoDemo()" class="text-[11px] font-bold text-blue-700 hover:underline">Carregar Alunos Demo</button>
+                        </div>
+                    </div>
+                    <div id="listaAlunosRecorrencia" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 max-h-[210px] overflow-y-auto pr-1" style="scrollbar-width: thin;"></div>
+                </div>
 
+                <div class="px-5 py-2.5 bg-blue-50/60 border-b border-blue-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-marinho font-semibold">
+                    <span>⬇️ Role a lista abaixo para visualizar todos os boletos mensais calculados automaticamente.</span>
+                    <span id="contadorBoletosVisiveis" class="bg-white border border-blue-200 px-2.5 py-0.5 rounded-full text-xs font-bold">Carregando...</span>
+                </div>
+                <div class="overflow-x-auto overflow-y-auto max-h-[420px] border-b border-slate-100" style="scrollbar-width: thin;">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-50 text-slate-500 border-b border-slate-200 uppercase text-[10px] font-bold sticky top-0 z-10">
+                            <tr>
+                                <th class="px-4 py-3">Boleto / Competência</th>
+                                <th class="px-4 py-3">Aluno / Status Matrícula</th>
+                                <th class="px-4 py-3 text-center">Vencimento</th>
+                                <th class="px-4 py-3 text-right">Valor Base</th>
+                                <th class="px-4 py-3 text-right">C/ Desconto (%)</th>
+                                <th class="px-4 py-3 text-center">Encargos Atraso</th>
+                                <th class="px-4 py-3 text-center">Status Boleto</th>
+                                <th class="px-4 py-3 text-right">Ações / Banco</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpoTabelaBoletosAutomaticos" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
         </main>
     </div>
 
-    <!-- ========================================================================= -->
-    <!-- MODAIS DO SISTEMA -->
-    <!-- MODAL: VISUALIZADOR E IMPRESSÃO DE BOLETO BANCÁRIO MODELO -->
+    <!-- MODAL: BOLETO MODELO -->
     <div id="modalBoletoModelo" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm hidden flex justify-center items-center z-[95] p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl flex flex-col overflow-hidden my-auto max-h-[95vh]">
             <div class="p-4 bg-marinho text-white flex justify-between items-center shrink-0">
@@ -397,7 +330,6 @@
             </div>
 
             <div id="areaImpressaoBoleto" class="p-5 sm:p-6 overflow-y-auto bg-white text-slate-900 space-y-4 font-sans text-xs">
-                <!-- Cabeçalho do Banco (Ficha de Compensação) -->
                 <div class="border-2 border-slate-800 rounded-lg overflow-hidden">
                     <div class="flex flex-wrap items-center justify-between border-b-2 border-slate-800 px-3 py-2 bg-slate-50 gap-2">
                         <div class="flex items-center gap-3">
@@ -474,7 +406,6 @@
                     </div>
                 </div>
 
-                <!-- Código de Barras Visual + PIX -->
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center pt-1">
                     <div class="md:col-span-8">
                         <p class="text-[9px] uppercase font-bold text-slate-400 mb-1">Representação Visual do Código de Barras (FEBRABAN)</p>
@@ -500,10 +431,7 @@
         </div>
     </div>
 
-    <!-- ========================================================================= -->
-
-    
-    <!-- MODAL: TELA DE FATURAS DO ALUNO (TODOS OS MESES, EMISSÃO, VENCIMENTO E REGRA POR DATA) -->
+    <!-- MODAL: FATURAS DO ALUNO -->
     <div id="modalFaturasAluno" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm hidden flex justify-center items-center z-[96] p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl flex flex-col overflow-hidden my-auto max-h-[92vh]">
             <div class="p-4 sm:p-5 bg-marinho text-white flex justify-between items-start gap-3 shrink-0">
@@ -571,7 +499,6 @@
         </div>
     </div>
 
-
     <!-- MODAL: NOVA COBRANÇA -->
     <div id="modalNovaCobranca" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm hidden flex justify-center items-center z-[80] p-4">
         <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl flex flex-col overflow-hidden">
@@ -580,17 +507,27 @@
                 <button type="button" onclick="fecharModalNovaCobranca()" class="text-white hover:text-red-300 font-bold text-2xl leading-none">&times;</button>
             </div>
             <div class="p-6 space-y-4">
-                <div><label class="block text-xs font-bold text-slate-700 mb-1">Selecionar Aluno</label><select class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 bg-white"><option>Davi Lucas</option><option>Isabela Mendes</option></select></div>
-                <div><label class="block text-xs font-bold text-slate-700 mb-1">Valor (R$)</label><input type="text" placeholder="1.250,00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Selecionar Aluno</label>
+                    <select id="novaCobrancaAluno" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 bg-white"></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Competência (MM/AAAA)</label>
+                    <input type="text" id="novaCobrancaComp" value="12/2026" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Valor (R$)</label>
+                    <input type="text" id="novaCobrancaValor" placeholder="1.250,00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                </div>
             </div>
             <div class="p-5 border-t border-slate-100 bg-slate-50 flex justify-end gap-3">
                 <button type="button" onclick="fecharModalNovaCobranca()" class="px-5 py-2 bg-white border border-slate-300 text-slate-700 font-bold rounded-lg text-sm transition hover:bg-slate-100">Cancelar</button>
-                <button type="button" onclick="fecharModalNovaCobranca(); alert('Nova Fatura gerada com sucesso!');" class="px-6 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg text-sm shadow-sm transition">Gerar Boleto</button>
+                <button type="button" onclick="salvarNovaCobrancaManual()" class="px-6 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg text-sm shadow-sm transition">Gerar Boleto</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL: RECIBO OFICIAL TIMBRADO E AUTENTICADO -->
+    <!-- MODAL: RECIBO -->
     <div id="modalRecibo" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm hidden flex justify-center items-center z-[90] p-4">
         <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in relative">
             <div class="absolute inset-0 flex justify-center items-center opacity-[0.03] pointer-events-none z-0"><span class="text-9xl font-black transform -rotate-45">PENIEL</span></div>
@@ -605,10 +542,10 @@
             </div>
             <div class="p-6 space-y-4 text-sm font-medium text-slate-700 relative z-10">
                 <div class="flex justify-between border-b border-slate-100 pb-2"><span class="text-slate-500 uppercase text-[10px] tracking-wider font-bold">Pagador:</span> <strong id="reciboNome" class="text-base text-slate-900">...</strong></div>
-                <div class="flex justify-between border-b border-slate-100 pb-2"><span class="text-slate-500 uppercase text-[10px] tracking-wider font-bold">Referência:</span> <strong id="reciboRef">...</strong></div>
-                <div class="flex justify-between border-b border-slate-100 pb-2"><span class="text-slate-500 uppercase text-[10px] tracking-wider font-bold">Data Pagto:</span> <strong id="reciboData">...</strong></div>
+                <div class="flex justify-between border-b border-slate-100 pb-2"><span class="text-slate-500 uppercase text-[10px] tracking-wider font-bold">Referência:</span> <strong id="reciboRef" class="text-slate-900">...</strong></div>
+                <div class="flex justify-between border-b border-slate-100 pb-2"><span class="text-slate-500 uppercase text-[10px] tracking-wider font-bold">Data Pagto:</span> <strong id="reciboData" class="text-slate-900">...</strong></div>
                 <div class="flex flex-col items-center pt-2 pb-1 bg-green-50 rounded-lg border border-green-100 mt-2">
-                    <span class="text-green-700 uppercase text-[10px] tracking-widest font-bold">Valor Recebido</span> 
+                    <span class="text-green-700 uppercase text-[10px] tracking-widest font-bold">Valor Recebido</span>
                     <strong class="text-3xl text-green-700" id="reciboValor">...</strong>
                 </div>
             </div>
@@ -626,7 +563,7 @@
         </div>
     </div>
 
-    <!-- MODAL: FICHA DO MATERIAL / FORNECEDOR E GERADOR DE PEDIDOS -->
+    <!-- MODAL: FICHA DO MATERIAL -->
     <div id="modalFichaMaterial" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm hidden flex justify-center items-center z-[85] p-4">
         <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-fade-in max-h-[90vh]">
             <div class="p-5 border-b border-blue-900 bg-marinho text-white flex justify-between items-center shrink-0">
@@ -650,7 +587,7 @@
                         <div class="w-full bg-slate-100 rounded-full h-2 mb-2"><div class="bg-blue-600 h-2 rounded-full transition-all duration-1000" style="width: 70%" id="barraFichaMat"></div></div>
                         <p class="text-[10px] text-slate-400 font-bold">ESTOQUE MÍNIMO: 5 unidades</p>
                     </div>
-                    
+
                     <div class="bg-orange-50 border border-orange-200 rounded-xl p-4 shadow-sm">
                         <h5 class="font-bold text-orange-900 text-sm mb-3">🛍️ Gerador de Pedido (WhatsApp)</h5>
                         <div class="flex items-center gap-2 mb-3">
@@ -674,26 +611,161 @@
         </div>
     </div>
 
-
-    <!-- ========================================================================= -->
-    <!-- SCRIPTS DE LÓGICA (CÁLCULO DINÂMICO DE KPIS) E MODO GESTOR MASTER -->
-    <!-- ========================================================================= -->
     <script>
+        let statusAtivoAtual = 'todos';
+        let mesAtivoAtual = 'todos';
+
+        // --- SINCRONIZAÇÃO COM MATRICULAS.HTML (peniel_alunos & peniel_mensalidades) ---
+        function sincronizarOrigemMatriculas() {
+            let alunosMatriculas = [];
+            let parcelasMatriculas = [];
+            try {
+                alunosMatriculas = JSON.parse(localStorage.getItem('peniel_alunos') || '[]');
+                if (!Array.isArray(alunosMatriculas)) alunosMatriculas = [];
+            } catch (_) { alunosMatriculas = []; }
+
+            try {
+                parcelasMatriculas = JSON.parse(localStorage.getItem('peniel_mensalidades') || '[]');
+                if (!Array.isArray(parcelasMatriculas)) parcelasMatriculas = [];
+            } catch (_) { parcelasMatriculas = []; }
+
+            if (alunosMatriculas.length > 0) {
+                const recorrenciaAtual = JSON.parse(localStorage.getItem('peniel_alunos_recorrencia') || '[]');
+                const mapaRec = new Map(recorrenciaAtual.map(a => [String(a.ra), a]));
+
+                alunosMatriculas.forEach((al, i) => {
+                    const ra = String(al.ra || al.id || `MAT-${1000 + i}`);
+                    const nome = al.nome || al.nomeAluno || `Aluno ${i + 1}`;
+                    const responsavel = al.responsavel || al.nomeResponsavel || al.contratante || 'Responsável';
+                    const valorBase = Number(al.valorMensalidade ?? al.mensalidade ?? al.valor ?? 1200) || 1200;
+                    const diaVenc = Number(al.diaVencimento ?? 10) || 10;
+                    const ativo = al.status ? String(al.status).toLowerCase() !== 'baixa' : (al.ativo !== false);
+
+                    if (!mapaRec.has(ra)) {
+                        mapaRec.set(ra, {
+                            ra,
+                            nome,
+                            turma: al.turma || al.serie || 'Turma 2027',
+                            responsavel,
+                            cpf: al.cpfResponsavel || al.cpf || '000.000.000-00',
+                            email: al.emailResponsavel || al.email || 'financeiro@peniel.com',
+                            valorMensalidade: valorBase,
+                            diaVencimento: diaVenc,
+                            descontoPontualidadePct: Number(al.descontoPontualidadePct ?? 5),
+                            multaAtrasoPct: Number(al.multaAtrasoPct ?? 2),
+                            jurosMesPct: Number(al.jurosMesPct ?? 1),
+                            ativo,
+                            dataAtivacao: al.dataAtivacao || new Date().toLocaleDateString('pt-BR'),
+                            dataBaixa: ativo ? null : (al.dataBaixa || new Date().toLocaleDateString('pt-BR'))
+                        });
+                    }
+                });
+
+                localStorage.setItem('peniel_alunos_recorrencia', JSON.stringify(Array.from(mapaRec.values())));
+            }
+
+            if (parcelasMatriculas.length > 0) {
+                const boletosAtuais = JSON.parse(localStorage.getItem('peniel_boletos_automaticos') || '[]');
+                const mapaBol = new Map(boletosAtuais.map(b => [String(b.id), b]));
+
+                parcelasMatriculas.forEach((p, idx) => {
+                    const id = String(p.id || p.codigo || `PARC-${idx + 1}`);
+                    const comp = p.competencia || p.mesReferencia || '01/2027';
+                    const valorOriginal = Number(p.valor ?? p.valorOriginal ?? 1200) || 1200;
+                    const descPct = Number(p.descontoPct ?? 5);
+                    const valorComDesconto = Number(p.valorComDesconto ?? +(valorOriginal * (1 - descPct / 100)).toFixed(2));
+                    const multaPct = Number(p.multaPct ?? 2);
+                    const jurosMesPct = Number(p.jurosMesPct ?? 1);
+
+                    if (!mapaBol.has(id)) {
+                        mapaBol.set(id, {
+                            id,
+                            raAluno: String(p.raAluno || p.alunoId || '2027001'),
+                            nomeAluno: p.nomeAluno || p.aluno || 'Aluno Matriculado',
+                            turma: p.turma || 'Turma 2027',
+                            responsavel: p.responsavel || p.pagador || 'Responsável',
+                            cpfResponsavel: p.cpfResponsavel || '000.000.000-00',
+                            emailResponsavel: p.emailResponsavel || 'financeiro@peniel.com',
+                            competencia: comp,
+                            referencia: p.referencia || `Mensalidade ${comp}`,
+                            vencimento: p.vencimento || `10/${comp}`,
+                            valorOriginal,
+                            descontoPct: descPct,
+                            valorComDesconto,
+                            multaPct,
+                            valorMultaReais: +(valorOriginal * (multaPct / 100)).toFixed(2),
+                            jurosMesPct,
+                            status: (p.status || 'pendente').toLowerCase(),
+                            linhaDigitavel: p.linhaDigitavel || gerarLinhaDigitavelPorBanco('341', valorOriginal, id),
+                            urlBoleto: p.urlBoleto || '',
+                            gatewayId: p.gatewayId || ''
+                        });
+                    }
+                });
+
+                localStorage.setItem('peniel_boletos_automaticos', JSON.stringify(Array.from(mapaBol.values())));
+            }
+        }
+
         function abrirModalNovaCobranca() {
+            const select = document.getElementById('novaCobrancaAluno');
+            const alunos = obterAlunosRecorrencia();
+            if (select) {
+                select.innerHTML = alunos.map(a => `<option value="${a.ra}">${a.nome} (${a.turma})</option>`).join('');
+            }
             document.getElementById('modalNovaCobranca').classList.remove('hidden');
         }
         function fecharModalNovaCobranca() {
             document.getElementById('modalNovaCobranca').classList.add('hidden');
         }
+        function salvarNovaCobrancaManual() {
+            const ra = document.getElementById('novaCobrancaAluno').value;
+            const comp = (document.getElementById('novaCobrancaComp').value || '12/2026').trim();
+            const rawVal = (document.getElementById('novaCobrancaValor').value || '1250,00').replace(/\./g, '').replace(',', '.');
+            const valorNum = parseFloat(rawVal) || 1250;
+            const aluno = obterAlunosRecorrencia().find(a => a.ra === ra) || obterAlunosRecorrencia()[0];
+            const id = `BOL-${aluno.ra}-${comp.replace('/', '')}-${Date.now().toString().slice(-3)}`;
+            const descPct = Number(aluno.descontoPontualidadePct || 5);
+            const multaPct = Number(aluno.multaAtrasoPct || 2);
+            const jurosMesPct = Number(aluno.jurosMesPct || 1);
+            const dia = String(Math.min(aluno.diaVencimento || 10, 28)).padStart(2, '0');
 
-        // --- 1. LÓGICA DO ROBÔ DE COBRANÇAS ---
+            const boletos = obterBoletosAutomaticos();
+            boletos.unshift({
+                id,
+                raAluno: aluno.ra,
+                nomeAluno: aluno.nome,
+                turma: aluno.turma,
+                responsavel: aluno.responsavel,
+                cpfResponsavel: aluno.cpf || '000.000.000-00',
+                emailResponsavel: aluno.email || 'financeiro@peniel.com',
+                competencia: comp,
+                referencia: `Mensalidade ${comp}`,
+                vencimento: `${dia}/${comp}`,
+                valorOriginal: valorNum,
+                descontoPct: descPct,
+                valorComDesconto: +(valorNum * (1 - descPct / 100)).toFixed(2),
+                multaPct,
+                valorMultaReais: +(valorNum * (multaPct / 100)).toFixed(2),
+                jurosMesPct,
+                status: 'pendente',
+                linhaDigitavel: gerarLinhaDigitavelPorBanco(obterBancoModeloAtual().codigo, valorNum, id),
+                urlBoleto: '',
+                gatewayId: ''
+            });
+            salvarBoletosAutomaticos(boletos);
+            fecharModalNovaCobranca();
+            renderizarTabelaFinanceiroSincronizada();
+            renderizarBoletosAutomaticos();
+            definirStatusBotaoFeedback(`✅ Nova fatura ${id} criada para ${aluno.nome}.`, 'ok');
+        }
+
         function atualizarStatusAutomacao() {
             const isAtivo = document.getElementById('toggleAutomacao').checked;
             const celulas = document.querySelectorAll('.celula-acao-pendente');
-            
-            if(isAtivo) {
+            if (isAtivo) {
                 celulas.forEach(c => {
-                    c.innerHTML = `<span class="inline-flex items-center gap-1 bg-green-50 border border-green-200 text-green-700 px-3 py-1.5 rounded-lg text-[10px] font-bold shadow-sm whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> 🤖 Programado p/ 10/09</span>`;
+                    c.innerHTML = `<span class="inline-flex items-center gap-1 bg-green-50 border border-green-200 text-green-700 px-3 py-1.5 rounded-lg text-[10px] font-bold shadow-sm whitespace-nowrap"><span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> 🤖 Régua Automática Ativa</span>`;
                 });
             } else {
                 celulas.forEach(c => {
@@ -702,25 +774,50 @@
             }
         }
 
-        // --- 2. MOTOR DE CÁLCULO DINÂMICO DE KPIS ---
-        let statusAtivoAtual = 'todos';
-        let mesAtivoAtual = 'setembro';
+        function renderizarTabelaFinanceiroSincronizada() {
+            const tbody = document.getElementById('corpoTabelaFinanceiroSincronizado');
+            if (!tbody) return;
+            const fmtBRL = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            const boletos = obterBoletosAutomaticos().map(b => calcularEncargosEEstagioBoleto(b));
+
+            tbody.innerHTML = boletos.map(b => {
+                const statusRow = b.status === 'emitido_banco' ? 'pendente' : b.status;
+                const valorExibido = b.estagio === 'atrasado_encargos' ? b.valorAtualizado : b.valorOriginal;
+                const badge = b.status === 'pago'
+                    ? '<span class="bg-green-100 text-green-700 px-2.5 py-1 rounded text-[10px] font-bold uppercase">Pago</span>'
+                    : (statusRow === 'atrasado'
+                        ? '<span class="bg-red-100 text-red-700 px-2.5 py-1 rounded text-[10px] font-bold uppercase">Atrasado</span>'
+                        : '<span class="bg-orange-100 text-orange-700 px-2.5 py-1 rounded text-[10px] font-bold uppercase">Pendente</span>');
+
+                const acaoHtml = b.status === 'pago'
+                    ? `<button type="button" onclick="abrirModalRecibo('${b.responsavel.replace(/'/g, '')}', '${fmtBRL(valorExibido)}', '${b.referencia}', '${b.vencimento}')" class="text-blue-600 border border-blue-200 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded font-bold text-xs transition">📄 Ver Recibo</button>`
+                    : `<div class="inline-flex items-center gap-1.5 justify-end flex-wrap">
+                        <span class="celula-acao-pendente"></span>
+                        <button type="button" onclick="emitirBoletoNoAsaas('${b.id}')" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1.5 rounded font-bold text-xs transition">🏦 Asaas</button>
+                        <button type="button" onclick="darBaixaBoletoPago('${b.id}'); renderizarTabelaFinanceiroSincronizada();" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded font-bold text-xs transition">✓ Pago</button>
+                       </div>`;
+
+                return `<tr class="hover:bg-slate-50 transition linha-fin ${statusRow === 'atrasado' ? 'bg-red-50/40' : ''}" data-status="${statusRow}" data-mes="${b.competencia}" data-valor="${valorExibido}">
+                    <td class="px-5 py-4"><p class="font-bold text-slate-800">${b.nomeAluno}</p><p class="text-[10px] text-slate-400">Responsável: ${b.responsavel} • ${b.turma}</p></td>
+                    <td class="px-5 py-4 font-mono text-xs text-slate-500">${b.competencia}</td>
+                    <td class="px-5 py-4 text-center font-bold ${statusRow === 'atrasado' ? 'text-red-600' : 'text-slate-800'}">${fmtBRL(valorExibido)}</td>
+                    <td class="px-5 py-4 text-center text-xs ${statusRow === 'atrasado' ? 'text-red-600 font-bold' : 'text-slate-500'}">${b.vencimento}</td>
+                    <td class="px-5 py-4 text-center">${badge}</td>
+                    <td class="px-5 py-4 text-right">${acaoHtml}</td>
+                </tr>`;
+            }).join('');
+
+            atualizarStatusAutomacao();
+            aplicarFiltrosFinanceiros();
+            calcularKPIs();
+        }
 
         function calcularKPIs() {
-            let totalReceita = 0;
-            let totalPago = 0;
-            let totalPendente = 0;
-            let totalAtrasado = 0;
-
-            // Busca todas as linhas da tabela para somar
-            const linhas = document.querySelectorAll('.linha-fin');
-            
-            linhas.forEach(linha => {
+            let totalReceita = 0, totalPago = 0, totalPendente = 0, totalAtrasado = 0;
+            document.querySelectorAll('.linha-fin').forEach(linha => {
                 const mesLinha = linha.getAttribute('data-mes');
                 const statusLinha = linha.getAttribute('data-status');
-                const valor = parseFloat(linha.getAttribute('data-valor'));
-
-                // Soma os valores APENAS se o mês bater com o filtro global de mês
+                const valor = parseFloat(linha.getAttribute('data-valor')) || 0;
                 if (mesAtivoAtual === 'todos' || mesLinha === mesAtivoAtual) {
                     totalReceita += valor;
                     if (statusLinha === 'pago') totalPago += valor;
@@ -728,26 +825,21 @@
                     if (statusLinha === 'atrasado') totalAtrasado += valor;
                 }
             });
-
-            // Formatação para Real (BRL)
             const fmt = (val) => val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
-            // Atualiza o HTML dos Cards
-            const textoPeriodo = mesAtivoAtual === 'todos' ? 'No ano letivo' : 'Neste mês';
+            const textoPeriodo = mesAtivoAtual === 'todos' ? 'Geral sincronizado' : `Comp. ${mesAtivoAtual}`;
             document.getElementById('kpi-receita').innerHTML = `${fmt(totalReceita)} <span class="text-xs font-normal text-slate-400 block">${textoPeriodo}</span>`;
             document.getElementById('kpi-pagas').innerHTML = `${fmt(totalPago)} <span class="text-xs font-normal text-green-500 block">Recebido</span>`;
             document.getElementById('kpi-pendentes').innerHTML = `${fmt(totalPendente)} <span class="text-xs font-normal text-slate-400 block">A Vencer</span>`;
             document.getElementById('kpi-atrasadas').innerHTML = `${fmt(totalAtrasado)} <span class="text-xs font-normal text-red-400 block">Inadimplência</span>`;
         }
 
-        // --- 3. FILTROS E ABAS ---
         function mudarAbaPrincipal(aba) {
             const btnFin = document.getElementById('btnAbaFinanceiro');
             const btnEst = document.getElementById('btnAbaEstoque');
             const modFin = document.getElementById('moduloFinanceiro');
             const modEst = document.getElementById('moduloEstoque');
 
-            if(aba === 'financeiro') {
+            if (aba === 'financeiro') {
                 modFin.classList.remove('hidden'); modFin.classList.add('block');
                 modEst.classList.remove('block'); modEst.classList.add('hidden');
                 btnFin.className = 'flex-1 lg:flex-none px-6 py-2 rounded-lg font-bold text-sm bg-white text-marinho shadow-sm border border-slate-200 transition';
@@ -760,17 +852,17 @@
             }
         }
 
-        function filtrarPorMes() { 
-            mesAtivoAtual = document.getElementById('filtroMes').value; 
-            aplicarFiltrosFinanceiros(); 
-            calcularKPIs(); // Recalcula o dinheiro ao mudar o mês
+        function filtrarPorMes() {
+            mesAtivoAtual = document.getElementById('filtroMes').value;
+            aplicarFiltrosFinanceiros();
+            calcularKPIs();
         }
 
         function filtrarPorStatus(status) {
             statusAtivoAtual = status;
             document.querySelectorAll('.btn-filtro-fin').forEach(btn => {
                 btn.className = 'btn-filtro-fin bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-lg text-xs font-bold transition whitespace-nowrap';
-                if(btn.innerText.toLowerCase().includes(status) || (status === 'todos' && btn.innerText === 'Todos')) {
+                if (btn.innerText.toLowerCase().includes(status) || (status === 'todos' && btn.innerText === 'Todos')) {
                     btn.className = 'btn-filtro-fin bg-marinho text-white px-4 py-2 rounded-lg text-xs font-bold shadow-sm whitespace-nowrap transition';
                 }
             });
@@ -778,7 +870,7 @@
         }
 
         function aplicarFiltrosFinanceiros() {
-            const termoBusca = document.getElementById('buscaFin').value.toLowerCase();
+            const termoBusca = (document.getElementById('buscaFin')?.value || '').toLowerCase();
             const linhas = document.querySelectorAll('.linha-fin');
             let encontrouAlguem = false;
 
@@ -791,31 +883,29 @@
                 const matchBusca = textoLinha.includes(termoBusca);
 
                 if (matchStatus && matchMes && matchBusca) {
-                    linha.style.display = ''; encontrouAlguem = true;
-                } else { linha.style.display = 'none'; }
+                    linha.style.display = '';
+                    encontrouAlguem = true;
+                } else {
+                    linha.style.display = 'none';
+                }
             });
 
-            document.getElementById('msgSemResultadosFin').style.display = encontrouAlguem ? 'none' : 'block';
-            document.getElementById('tabelaFinanceiro').style.display = encontrouAlguem ? 'table' : 'none';
+            const msgSem = document.getElementById('msgSemResultadosFin');
+            const tabFin = document.getElementById('tabelaFinanceiro');
+            if (msgSem) msgSem.style.display = encontrouAlguem ? 'none' : 'block';
+            if (tabFin) tabFin.style.display = encontrouAlguem ? 'table' : 'none';
         }
-        function buscarFinanceiro() { aplicarFiltrosFinanceiros(); }
-        
-        document.addEventListener('DOMContentLoaded', () => { 
-            atualizarStatusAutomacao();
-            aplicarFiltrosFinanceiros(); 
-            calcularKPIs(); // Roda o cálculo assim que a página abre
-        });
 
-        // --- 4. RECIBO E ESTOQUE/WHATSAPP ---
+        function buscarFinanceiro() { aplicarFiltrosFinanceiros(); }
+
         function abrirModalRecibo(nome, valor, ref, data) {
             document.getElementById('reciboNome').innerText = nome;
             document.getElementById('reciboValor').innerText = valor;
             document.getElementById('reciboRef').innerText = ref;
             document.getElementById('reciboData').innerText = data;
-            const b1 = Math.random().toString(36).substring(2, 6).toUpperCase();
-            const b2 = Math.random().toString(36).substring(2, 6).toUpperCase();
-            const b3 = Math.random().toString(36).substring(2, 6).toUpperCase();
-            document.getElementById('reciboCodigo').innerText = `PNS-${b1}-${b2}-${b3}`;
+            const seed = `${nome}-${ref}-${data}`.split('').reduce((acc, ch) => ((acc << 5) - acc + ch.charCodeAt(0)) | 0, 0);
+            const hex = Math.abs(seed).toString(16).toUpperCase().padStart(12, '0').slice(0, 12);
+            document.getElementById('reciboCodigo').innerText = `PNS-${hex.slice(0, 4)}-${hex.slice(4, 8)}-${hex.slice(8, 12)}`;
             document.getElementById('modalRecibo').classList.remove('hidden');
         }
 
@@ -828,7 +918,7 @@
             const icone = document.getElementById('iconeFichaMat');
 
             if (categoria.toLowerCase().includes('limpeza')) icone.innerText = '🧼'; else icone.innerText = '🖍️';
-            if(status === 'baixo') {
+            if (status === 'baixo') {
                 barra.className = 'bg-red-500 h-2 rounded-full transition-all duration-1000'; barra.style.width = '15%';
                 document.getElementById('qtdFichaMat').classList.replace('text-slate-800', 'text-red-600');
             } else {
@@ -846,22 +936,19 @@
             const obs = document.getElementById('inputReporObs').value.trim();
 
             let msg = `Olá *${fornecedor}*, tudo bem?%0AAqui é do setor de compras da *Peniel Christian School*.%0A%0AGostaria de solicitar reposição do seguinte item:%0A- ${qtd}x ${item}`;
-            if(obs !== '') { msg += `%0A%0A*Observações de Entrega:*%0A${obs}`; }
+            if (obs !== '') msg += `%0A%0A*Observações de Entrega:*%0A${obs}`;
             msg += `%0A%0APoderia confirmar o recebimento e o prazo? Obrigado!`;
-
             window.open(`https://wa.me/5521999999999?text=${msg}`, '_blank');
         }
 
-        // --- BLOCO GLOBAL DO MODO GESTOR MASTER ---
+        // Modo Gestor Master + Menu Mobile
         document.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get('modo_gestor') === '1') { localStorage.setItem('peniel_modo_gestor', 'ativo'); }
+            if (urlParams.get('modo_gestor') === '1') localStorage.setItem('peniel_modo_gestor', 'ativo');
 
             if (localStorage.getItem('peniel_modo_gestor') === 'ativo') {
                 const menuLateral = document.getElementById('menu-lateral');
-                if (menuLateral) { menuLateral.remove(); }
-                const containerPrincipal = document.querySelector('.flex.min-h-screen');
-                if (containerPrincipal) { containerPrincipal.classList.remove('overflow-hidden'); }
+                if (menuLateral) menuLateral.remove();
                 const main = document.querySelector('main');
                 if (main && !document.getElementById('barraExecutivaMaster')) {
                     const barraGestor = document.createElement('div');
@@ -884,70 +971,38 @@
                     main.prepend(barraGestor);
                 }
             }
-        });
 
-        function sairModoGestorGlobal() {
-            if(confirm("Deseja encerrar a sessão Master e bloquear o painel executivo?")) {
-                localStorage.removeItem('peniel_modo_gestor');
-                window.location.href = 'configuracoes.html';
-            }
-        }
-    </script>
-
-    <!-- ======================================================= -->
-    <!-- SCRIPT DO MENU MOBILE (IPHONE / ANDROID) -->
-    <!-- ======================================================= -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
             const menuLateral = document.querySelector('aside');
             const header = document.querySelector('header');
-            
-            // Verifica se a tela tem menu lateral e se não está no modo Gestor Tela Cheia
             if (menuLateral && header && !document.getElementById('btnMobile')) {
-                
-                // 1. Adapta as classes do Tailwind para o menu deslizar no celular
-                menuLateral.classList.remove('hidden'); // Remove o bloqueio original
-                menuLateral.classList.add(
-                    'fixed', 'left-0', 'top-0', 'h-full', 'z-[100]', 
-                    'transform', '-translate-x-full', 'transition-transform', 'duration-300',
-                    'md:relative', 'md:translate-x-0' // Mantém fixo no Computador
-                );
-
-                // 2. Cria o Fundo Escuro (Overlay) para a tela do iPhone
+                menuLateral.classList.remove('hidden');
+                menuLateral.classList.add('fixed', 'left-0', 'top-0', 'h-full', 'z-[100]', 'transform', '-translate-x-full', 'transition-transform', 'duration-300', 'md:relative', 'md:translate-x-0');
                 const overlay = document.createElement('div');
                 overlay.className = 'fixed inset-0 bg-slate-900/60 z-[90] hidden backdrop-blur-sm md:hidden transition-opacity';
                 document.body.appendChild(overlay);
-
-                // 3. Função para Abrir e Fechar o menu
                 const toggleMenu = () => {
                     const estaFechado = menuLateral.classList.contains('-translate-x-full');
-                    if(estaFechado) {
-                        menuLateral.classList.remove('-translate-x-full');
-                        overlay.classList.remove('hidden');
-                    } else {
-                        menuLateral.classList.add('-translate-x-full');
-                        overlay.classList.add('hidden');
-                    }
+                    menuLateral.classList.toggle('-translate-x-full', !estaFechado);
+                    overlay.classList.toggle('hidden', !estaFechado);
                 };
-
-                // Fechar menu ao clicar no fundo escuro
                 overlay.onclick = toggleMenu;
-
-                // 4. Cria o Botão "Hambúrguer" no Header (Só aparece no celular)
                 const btnMobile = document.createElement('button');
                 btnMobile.id = 'btnMobile';
                 btnMobile.className = 'md:hidden w-full sm:w-auto bg-marinho text-white px-4 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-md mb-4 sm:mb-0 transition active:scale-95';
                 btnMobile.innerHTML = '☰ Abrir Menu do Sistema';
                 btnMobile.onclick = toggleMenu;
-
-                // Insere o botão no topo do Header
                 header.insertBefore(btnMobile, header.firstChild);
             }
         });
-    
-        // =====================================================================
-        // MOTOR DE COBRANÇA MENSAL RECORRENTE POR ATIVAÇÃO DO ALUNO (SEM BAIXA)
-        // =====================================================================
+
+        function sairModoGestorGlobal() {
+            if (confirm('Deseja encerrar a sessão Master e bloquear o painel executivo?')) {
+                localStorage.removeItem('peniel_modo_gestor');
+                window.location.href = 'configuracoes.html';
+            }
+        }
+
+        // --- MOTOR DE COBRANÇA MENSAL RECORRENTE, ASAAS, N8N & EVOLUTION ---
         const CONFIG_BANCO_API = {
             ambiente: 'sandbox',
             sandboxUrl: 'https://api-sandbox.asaas.com/v3',
@@ -957,26 +1012,16 @@
             provedor: 'asaas'
         };
 
-        
-
         function obterConfigAsaas() {
             const salvo = JSON.parse(localStorage.getItem('peniel_config_asaas') || '{}');
-            return {
-                ambiente: salvo.ambiente || 'sandbox',
-                endpointUrl: salvo.endpointUrl || '',
-                apiKey: salvo.apiKey || ''
-            };
+            return { ambiente: salvo.ambiente || 'sandbox', endpointUrl: salvo.endpointUrl || '', apiKey: salvo.apiKey || '' };
         }
 
         function salvarConfigAsaas() {
             const ambEl = document.getElementById('asaasAmbiente');
             const endEl = document.getElementById('asaasEndpointCustom');
             const keyEl = document.getElementById('asaasApiKey');
-            const cfg = {
-                ambiente: ambEl ? ambEl.value : 'sandbox',
-                endpointUrl: endEl ? endEl.value.trim() : '',
-                apiKey: keyEl ? keyEl.value.trim() : ''
-            };
+            const cfg = { ambiente: ambEl ? ambEl.value : 'sandbox', endpointUrl: endEl ? endEl.value.trim() : '', apiKey: keyEl ? keyEl.value.trim() : '' };
             localStorage.setItem('peniel_config_asaas', JSON.stringify(cfg));
             const badge = document.getElementById('badgeAmbienteAsaas');
             if (badge) {
@@ -999,44 +1044,27 @@
         }
 
         function converterDataBrParaIso(dataBr) {
-            if (!dataBr || !dataBr.includes('/')) {
-                const d = new Date(Date.now() + 7 * 86400000);
-                return d.toISOString().slice(0, 10);
-            }
+            if (!dataBr || !dataBr.includes('/')) return new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
             const [dia, mes, ano] = dataBr.split('/');
             return `${ano}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
         }
 
-        
-
         async function obterOuCriarClienteAsaas(baseUrl, apiKey, bol) {
             const cpfLimpo = String(bol.cpfResponsavel || '').replace(/\D/g, '') || '00000000000';
             try {
-                const buscaResp = await fetch(`${baseUrl}/customers?cpfCnpj=${cpfLimpo}`, {
-                    headers: { 'Content-Type': 'application/json', 'access_token': apiKey }
-                });
+                const buscaResp = await fetch(`${baseUrl}/customers?cpfCnpj=${cpfLimpo}`, { headers: { 'Content-Type': 'application/json', 'access_token': apiKey } });
                 if (buscaResp.ok) {
                     const buscaData = await buscaResp.json();
-                    if (buscaData.data && buscaData.data.length > 0) {
-                        return buscaData.data[0].id;
-                    }
+                    if (buscaData.data && buscaData.data.length > 0) return buscaData.data[0].id;
                 }
             } catch (_) {}
-
             const criarResp = await fetch(`${baseUrl}/customers`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'access_token': apiKey },
-                body: JSON.stringify({
-                    name: bol.responsavel || bol.nomeAluno,
-                    cpfCnpj: cpfLimpo,
-                    email: bol.emailResponsavel || 'financeiro@peniel.com',
-                    externalReference: `RA-${bol.raAluno}`
-                })
+                body: JSON.stringify({ name: bol.responsavel || bol.nomeAluno, cpfCnpj: cpfLimpo, email: bol.emailResponsavel || 'financeiro@peniel.com', externalReference: `RA-${bol.raAluno}` })
             });
             const criado = await criarResp.json();
-            if (!criarResp.ok) {
-                throw new Error(criado.errors?.[0]?.description || 'Erro ao criar cliente no Asaas');
-            }
+            if (!criarResp.ok) throw new Error(criado.errors?.[0]?.description || 'Erro ao criar cliente no Asaas');
             return criado.id;
         }
 
@@ -1047,7 +1075,6 @@
             const idx = boletos.findIndex(item => item.id === boletoId);
             if (idx === -1) return;
             const bol = boletos[idx];
-
             const dueDateIso = converterDataBrParaIso(bol.vencimento);
             const payloadAsaas = {
                 billingType: 'BOLETO',
@@ -1055,28 +1082,13 @@
                 dueDate: dueDateIso,
                 description: `${bol.referencia} - Aluno: ${bol.nomeAluno} (${bol.turma})`,
                 externalReference: bol.id,
-                discount: {
-                    value: Number(bol.descontoPct || 0),
-                    dueDateLimitDays: 0,
-                    type: 'PERCENTAGE'
-                },
-                fine: {
-                    value: Number(bol.multaPct || 2),
-                    type: 'PERCENTAGE'
-                },
-                interest: {
-                    value: Number(bol.jurosMesPct || 1)
-                }
+                discount: { value: Number(bol.descontoPct || 0), dueDateLimitDays: 0, type: 'PERCENTAGE' },
+                fine: { value: Number(bol.multaPct || 2), type: 'PERCENTAGE' },
+                interest: { value: Number(bol.jurosMesPct || 1) }
             };
 
             if (!cfg.endpointUrl && !cfg.apiKey) {
-                alert(
-                    `📋 Payload Asaas (${cfg.ambiente.toUpperCase()}) preparado para ${bol.id}:\n` +
-                    `Endpoint: ${obterBaseUrlAsaas(cfg)}/payments\n` +
-                    `Cliente: ${bol.responsavel} | Vencimento: ${dueDateIso}\n` +
-                    `Valor: R$ ${Number(bol.valorOriginal).toFixed(2)} | Desconto: ${bol.descontoPct}% | Multa: ${bol.multaPct}% | Juros: ${bol.jurosMesPct}% a.m.\n\n` +
-                    `Cole sua API Key do Asaas ou a URL do Webhook/n8n na barra acima para emitir.`
-                );
+                alert(`📋 Payload Asaas (${cfg.ambiente.toUpperCase()}) preparado para ${bol.id}:\nCliente: ${bol.responsavel} | Vencimento: ${dueDateIso}\nValor: R$ ${Number(bol.valorOriginal).toFixed(2)}`);
                 return;
             }
 
@@ -1085,10 +1097,7 @@
                 if (cfg.endpointUrl) {
                     const resp = await fetch(cfg.endpointUrl, {
                         method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            ...(cfg.apiKey ? { 'x-asaas-access-token': cfg.apiKey } : {})
-                        },
+                        headers: { 'Content-Type': 'application/json', ...(cfg.apiKey ? { 'x-asaas-access-token': cfg.apiKey } : {}) },
                         body: JSON.stringify({
                             ambiente: cfg.ambiente,
                             asaasBaseUrl: cfg.ambiente === 'producao' ? CONFIG_BANCO_API.producaoUrl : CONFIG_BANCO_API.sandboxUrl,
@@ -1099,27 +1108,17 @@
                         })
                     });
                     retorno = await resp.json();
-                    if (!resp.ok) {
-                        throw new Error(retorno.message || 'Erro no webhook/n8n');
-                    }
+                    if (!resp.ok) throw new Error(retorno.message || 'Erro no webhook/n8n');
                 } else {
                     const baseUrl = obterBaseUrlAsaas(cfg);
                     const customerId = await obterOuCriarClienteAsaas(baseUrl, cfg.apiKey, bol);
                     const resp = await fetch(`${baseUrl}/payments`, {
                         method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'access_token': cfg.apiKey
-                        },
-                        body: JSON.stringify({
-                            customer: customerId,
-                            ...payloadAsaas
-                        })
+                        headers: { 'Content-Type': 'application/json', 'access_token': cfg.apiKey },
+                        body: JSON.stringify({ customer: customerId, ...payloadAsaas })
                     });
                     retorno = await resp.json();
-                    if (!resp.ok) {
-                        throw new Error(retorno.errors?.[0]?.description || 'Erro ao emitir boleto no Asaas');
-                    }
+                    if (!resp.ok) throw new Error(retorno.errors?.[0]?.description || 'Erro ao emitir boleto no Asaas');
                 }
 
                 boletos[idx].status = 'emitido_banco';
@@ -1127,123 +1126,35 @@
                 boletos[idx].urlBoleto = retorno.bankSlipUrl || retorno.invoiceUrl || retorno.urlBoleto || '';
                 if (retorno.nossoNumero) boletos[idx].nossoNumero = retorno.nossoNumero;
                 salvarBoletosAutomaticos(boletos);
+                renderizarTabelaFinanceiroSincronizada();
                 renderizarBoletosAutomaticos();
-
-                const linkAbrir = boletos[idx].urlBoleto;
-                alert(`✅ Boleto emitido no Asaas (${cfg.ambiente.toUpperCase()})!\nID: ${boletos[idx].gatewayId}${linkAbrir ? '\nLink: ' + linkAbrir : ''}`);
-                if (linkAbrir) {
-                    window.open(linkAbrir, '_blank');
-                }
+                if (boletos[idx].urlBoleto) window.open(boletos[idx].urlBoleto, '_blank');
             } catch (err) {
-                const isFetchFail = /failed to fetch|networkerror|cors/i.test(err.message || '');
-                if (isFetchFail) {
-                    const simular = confirm(
-                        '⚠️ O navegador bloqueou a chamada direta à API do Asaas (Failed to fetch / CORS).\n\n' +
-                        'Deseja registrar este boleto como EMITIDO em modo Simulação Sandbox Local para continuar o teste agora?\n' +
-                        '(Para chamadas reais externas sem CORS, configure a URL do Webhook / n8n ou rode em um servidor local.)'
-                    );
-                    if (simular) {
-                        const simId = 'pay_sandbox_' + Math.floor(100000 + Math.random() * 899999);
-                        boletos[idx].status = 'emitido_banco';
-                        boletos[idx].gatewayId = simId;
-                        boletos[idx].urlBoleto = 'https://sandbox.asaas.com/b/pdf/' + simId;
-                        salvarBoletosAutomaticos(boletos);
-                        renderizarBoletosAutomaticos();
-                        definirStatusBotaoFeedback(
-                            `🧪 Simulação Sandbox aplicada para ${bol.id} (ID ${simId}). Para envio real, use Webhook/n8n ou servidor local.`,
-                            'warn'
-                        );
-                        return;
-                    }
-                }
-                definirStatusBotaoFeedback(
-                    `⚠️ Sem acesso direto via navegador (${err.message}). Use um Webhook/n8n ou rode em servidor local.`,
-                    'warn'
-                );
-                alert('❌ Erro ao emitir no Asaas:\n' + err.message + '\n\nDica: Use um Webhook/n8n ou rode em um servidor local.');
+                definirStatusBotaoFeedback(`⚠️ Erro ao emitir no Asaas (${err.message}). Use Webhook/n8n ou servidor local.`, 'warn');
             }
         }
 
         function obterAlunosRecorrencia() {
             let alunos = [];
-            try {
-                alunos = JSON.parse(localStorage.getItem('peniel_alunos_recorrencia') || '[]');
-                if (!Array.isArray(alunos)) alunos = [];
-            } catch (e) {
-                alunos = [];
-            }
-            if (alunos.length === 0) {
+            try { alunos = JSON.parse(localStorage.getItem('peniel_alunos_recorrencia') || '[]'); } catch (_) { alunos = []; }
+            if (!Array.isArray(alunos) || alunos.length === 0) {
                 alunos = [
-                    {
-                        ra: '2026001',
-                        nome: 'Davi Lucas',
-                        turma: '3º Ano A',
-                        responsavel: 'Carlos Lucas',
-                        cpf: '123.456.789-00',
-                        email: 'carlos@familia.com',
-                        valorMensalidade: 1250.00,
-                        diaVencimento: 5,
-                        descontoPontualidadePct: 5,
-                        multaAtrasoPct: 2,
-                        jurosMesPct: 1,
-                        ativo: true,
-                        dataAtivacao: '01/08/2026',
-                        dataBaixa: null
-                    },
-                    {
-                        ra: '2026002',
-                        nome: 'Marcos Paulo',
-                        turma: '2º Ano B',
-                        responsavel: 'Juliana Paulo',
-                        cpf: '222.333.444-55',
-                        email: 'juliana@familia.com',
-                        valorMensalidade: 1300.00,
-                        diaVencimento: 8,
-                        descontoPontualidadePct: 5,
-                        multaAtrasoPct: 2,
-                        jurosMesPct: 1,
-                        ativo: true,
-                        dataAtivacao: '01/08/2026',
-                        dataBaixa: null
-                    },
-                    {
-                        ra: '2026003',
-                        nome: 'Isabela Mendes',
-                        turma: '2º Ano B',
-                        responsavel: 'Mariana Mendes',
-                        cpf: '333.444.555-66',
-                        email: 'mariana@familia.com',
-                        valorMensalidade: 1100.00,
-                        diaVencimento: 15,
-                        descontoPontualidadePct: 5,
-                        multaAtrasoPct: 2,
-                        jurosMesPct: 1,
-                        ativo: true,
-                        dataAtivacao: '01/09/2026',
-                        dataBaixa: null
-                    }
+                    { ra: '2026001', nome: 'Davi Lucas', turma: '3º Ano A', responsavel: 'Carlos Lucas', cpf: '123.456.789-00', email: 'carlos@familia.com', valorMensalidade: 1250.00, diaVencimento: 5, descontoPontualidadePct: 5, multaAtrasoPct: 2, jurosMesPct: 1, ativo: true, dataAtivacao: '01/08/2026', dataBaixa: null },
+                    { ra: '2026002', nome: 'Marcos Paulo', turma: '2º Ano B', responsavel: 'Juliana Paulo', cpf: '222.333.444-55', email: 'juliana@familia.com', valorMensalidade: 1300.00, diaVencimento: 8, descontoPontualidadePct: 5, multaAtrasoPct: 2, jurosMesPct: 1, ativo: true, dataAtivacao: '01/08/2026', dataBaixa: null },
+                    { ra: '2026003', nome: 'Isabela Mendes', turma: '2º Ano B', responsavel: 'Mariana Mendes', cpf: '333.444.555-66', email: 'mariana@familia.com', valorMensalidade: 1100.00, diaVencimento: 15, descontoPontualidadePct: 5, multaAtrasoPct: 2, jurosMesPct: 1, ativo: true, dataAtivacao: '01/09/2026', dataBaixa: null }
                 ];
                 salvarAlunosRecorrencia(alunos);
             }
             return alunos;
         }
 
-        function salvarAlunosRecorrencia(lista) {
-            localStorage.setItem('peniel_alunos_recorrencia', JSON.stringify(lista));
-        }
-
-        function obterBoletosAutomaticos() {
-            return JSON.parse(localStorage.getItem('peniel_boletos_automaticos') || '[]');
-        }
-
-        function salvarBoletosAutomaticos(lista) {
-            localStorage.setItem('peniel_boletos_automaticos', JSON.stringify(lista));
-        }
+        function salvarAlunosRecorrencia(lista) { localStorage.setItem('peniel_alunos_recorrencia', JSON.stringify(lista)); }
+        function obterBoletosAutomaticos() { return JSON.parse(localStorage.getItem('peniel_boletos_automaticos') || '[]'); }
+        function salvarBoletosAutomaticos(lista) { localStorage.setItem('peniel_boletos_automaticos', JSON.stringify(lista)); }
 
         function formatarCompetencia(ano, mesZeroBased) {
             const d = new Date(ano, mesZeroBased, 1);
-            const mes = String(d.getMonth() + 1).padStart(2, '0');
-            return `${mes}/${d.getFullYear()}`;
+            return `${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
         }
 
         function gerarBoletoParaCompetencia(aluno, ano, mesZeroBased) {
@@ -1251,20 +1162,15 @@
             const dia = Math.min(aluno.diaVencimento || 10, 28);
             const vencDate = new Date(ano, mesZeroBased, dia);
             const valorBase = Number(aluno.valorMensalidade || 0);
-            const descPct = Number(aluno.descontoPontualidadePct || 0);
+            const descPct = Number(aluno.descontoPontualidadePct || 5);
             const multaPct = Number(aluno.multaAtrasoPct || 2);
             const jurosPct = Number(aluno.jurosMesPct || 1);
-
-            const descontoValor = +(valorBase * (descPct / 100)).toFixed(2);
-            const valorLiquido = +(valorBase - descontoValor).toFixed(2);
-            const multaValor = +(valorBase * (multaPct / 100)).toFixed(2);
-
             const hoje = new Date();
             hoje.setHours(0, 0, 0, 0);
-            const estaVencido = vencDate < hoje;
+            const id = `BOL-${aluno.ra}-${ano}${String(mesZeroBased + 1).padStart(2, '0')}`;
 
             return {
-                id: `BOL-${aluno.ra}-${ano}${String(mesZeroBased + 1).padStart(2, '0')}`,
+                id,
                 raAluno: aluno.ra,
                 nomeAluno: aluno.nome,
                 turma: aluno.turma,
@@ -1276,12 +1182,12 @@
                 vencimento: vencDate.toLocaleDateString('pt-BR'),
                 valorOriginal: valorBase,
                 descontoPct: descPct,
-                valorComDesconto: valorLiquido,
-                multaPct: multaPct,
-                valorMultaReais: multaValor,
+                valorComDesconto: +(valorBase * (1 - descPct / 100)).toFixed(2),
+                multaPct,
+                valorMultaReais: +(valorBase * (multaPct / 100)).toFixed(2),
                 jurosMesPct: jurosPct,
-                status: estaVencido ? 'atrasado' : 'pendente',
-                linhaDigitavel: '34191.79001 01043.510047 91020.150008 6 ' + Math.floor(10000000000000 + Math.random() * 89999999999999),
+                status: vencDate < hoje ? 'atrasado' : 'pendente',
+                linhaDigitavel: gerarLinhaDigitavelPorBanco(obterBancoModeloAtual().codigo, valorBase, id),
                 urlBoleto: '',
                 gatewayId: ''
             };
@@ -1294,199 +1200,62 @@
                 const [d, m, a] = bol.vencimento.split('/').map(Number);
                 vencDate = new Date(a, m - 1, d);
             }
-
             const diffDias = Math.round((vencDate - hoje) / 86400000);
             const valorBase = Number(bol.valorOriginal || 0);
             const descPct = Number(bol.descontoPct || 5);
             const multaPct = Number(bol.multaPct || 2);
             const jurosMesPct = Number(bol.jurosMesPct || 1);
+            const valorComDesconto = +(valorBase * (1 - descPct / 100)).toFixed(2);
 
-            const valorDesconto = +(valorBase * (descPct / 100)).toFixed(2);
-            const valorComDesconto = +(valorBase - valorDesconto).toFixed(2);
-
-            let diasAtraso = 0;
-            let valorMulta = 0;
-            let valorJuros = 0;
-            let valorAtualizado = valorBase;
-            let estagio = 'agendado';
-            let tituloNotif = 'Boleto Disponível';
+            let diasAtraso = 0, valorMulta = 0, valorJuros = 0, valorAtualizado = valorBase;
+            let estagio = 'agendado', tituloNotif = 'Boleto Disponível', corBadge = 'bg-slate-100 text-slate-700';
             let msgNotif = `Mensalidade ${bol.competencia} disponível no App com vencimento em ${bol.vencimento}.`;
-            let corBadge = 'bg-slate-100 text-slate-700';
 
             if (bol.status === 'pago') {
-                estagio = 'pago';
-                tituloNotif = 'Pagamento Confirmado';
+                estagio = 'pago'; tituloNotif = 'Pagamento Confirmado'; corBadge = 'bg-emerald-100 text-emerald-800';
                 msgNotif = `Recebemos o pagamento da mensalidade ${bol.competencia}. Comprovante liberado no App.`;
-                corBadge = 'bg-emerald-100 text-emerald-800';
             } else if (diffDias > 0 && diffDias <= 5) {
-                estagio = 'lembrete_antes';
-                tituloNotif = `Lembrete: Vence em ${diffDias} dia(s)`;
+                estagio = 'lembrete_antes'; tituloNotif = `Lembrete: Vence em ${diffDias} dia(s)`; corBadge = 'bg-sky-100 text-sky-800';
                 msgNotif = `Boleto pronto no App! Pague até ${bol.vencimento} com desconto de ${descPct}% (${valorComDesconto.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}).`;
-                corBadge = 'bg-sky-100 text-sky-800';
             } else if (diffDias === 0) {
-                estagio = 'vence_hoje';
-                tituloNotif = 'Vence Hoje';
+                estagio = 'vence_hoje'; tituloNotif = 'Vence Hoje'; corBadge = 'bg-amber-100 text-amber-800';
                 msgNotif = `A mensalidade ${bol.competencia} vence hoje (${bol.vencimento}). Boleto e linha digitável prontos no App.`;
-                corBadge = 'bg-amber-100 text-amber-800';
             } else if (diffDias < 0) {
                 diasAtraso = Math.abs(diffDias);
                 estagio = 'atrasado_encargos';
                 valorMulta = +(valorBase * (multaPct / 100)).toFixed(2);
-                const jurosDiario = (jurosMesPct / 100) / 30;
-                valorJuros = +(valorBase * jurosDiario * diasAtraso).toFixed(2);
+                valorJuros = +(valorBase * ((jurosMesPct / 100) / 30) * diasAtraso).toFixed(2);
                 valorAtualizado = +(valorBase + valorMulta + valorJuros).toFixed(2);
                 tituloNotif = `Em Atraso (${diasAtraso}d) • Encargos Aplicados`;
-                msgNotif = `Vencido em ${bol.vencimento}. Atualizado com multa de ${valorMulta.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} + juros de ${valorJuros.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} = ${valorAtualizado.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}.`;
                 corBadge = 'bg-red-100 text-red-800';
+                msgNotif = `Vencido em ${bol.vencimento}. Atualizado com multa + juros = ${valorAtualizado.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}.`;
             }
 
             return {
-                ...bol,
-                diffDias,
-                diasAtraso,
-                valorComDesconto,
-                valorMulta,
-                valorJuros,
-                valorAtualizado,
-                estagio,
-                tituloNotif,
-                msgNotif,
-                corBadge,
+                ...bol, diffDias, diasAtraso, valorComDesconto, valorMulta, valorJuros, valorAtualizado,
+                estagio, tituloNotif, msgNotif, corBadge,
                 status: bol.status === 'pago' ? 'pago' : (diffDias < 0 ? 'atrasado' : (bol.status === 'emitido_banco' ? 'emitido_banco' : 'pendente'))
             };
         }
 
         function formatarDataOffsetDias(offsetDias) {
-            const d = new Date();
-            d.setHours(0, 0, 0, 0);
-            d.setDate(d.getDate() + offsetDias);
+            const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + offsetDias);
             return d.toLocaleDateString('pt-BR');
         }
 
         function semearCenariosAutomaticosRegua() {
             const chaveSeed = 'peniel_regua_cenarios_v2';
             if (localStorage.getItem(chaveSeed)) return;
-
             const hoje = new Date();
             const compAtual = formatarCompetencia(hoje.getFullYear(), hoje.getMonth());
-
             const cenarios = [
-                {
-                    id: 'BOL-APP-D5',
-                    raAluno: '2026001',
-                    nomeAluno: 'Davi Lucas',
-                    turma: '3º Ano A',
-                    responsavel: 'Carlos Lucas',
-                    cpfResponsavel: '123.456.789-00',
-                    emailResponsavel: 'carlos@familia.com',
-                    competencia: compAtual,
-                    referencia: `Mensalidade ${compAtual} • Lembrete Antecipado (5 dias antes)`,
-                    vencimento: formatarDataOffsetDias(5),
-                    valorOriginal: 1250.00,
-                    descontoPct: 5,
-                    valorComDesconto: 1187.50,
-                    multaPct: 2,
-                    valorMultaReais: 25.00,
-                    jurosMesPct: 1,
-                    status: 'pendente',
-                    linhaDigitavel: '34191.79001 01043.510047 91020.150008 6 98540000125000',
-                    urlBoleto: '',
-                    gatewayId: ''
-                },
-                {
-                    id: 'BOL-APP-D2',
-                    raAluno: '2026002',
-                    nomeAluno: 'Marcos Paulo',
-                    turma: '2º Ano B',
-                    responsavel: 'Juliana Paulo',
-                    cpfResponsavel: '222.333.444-55',
-                    emailResponsavel: 'juliana@familia.com',
-                    competencia: compAtual,
-                    referencia: `Mensalidade ${compAtual} • Lembrete (2 dias antes)`,
-                    vencimento: formatarDataOffsetDias(2),
-                    valorOriginal: 1300.00,
-                    descontoPct: 5,
-                    valorComDesconto: 1235.00,
-                    multaPct: 2,
-                    valorMultaReais: 26.00,
-                    jurosMesPct: 1,
-                    status: 'pendente',
-                    linhaDigitavel: '34191.79001 01043.510047 91020.150008 6 98540000130000',
-                    urlBoleto: '',
-                    gatewayId: ''
-                },
-                {
-                    id: 'BOL-APP-D0',
-                    raAluno: '2026003',
-                    nomeAluno: 'Isabela Mendes',
-                    turma: '2º Ano B',
-                    responsavel: 'Mariana Mendes',
-                    cpfResponsavel: '333.444.555-66',
-                    emailResponsavel: 'mariana@familia.com',
-                    competencia: compAtual,
-                    referencia: `Mensalidade ${compAtual} • Vence Hoje`,
-                    vencimento: formatarDataOffsetDias(0),
-                    valorOriginal: 1100.00,
-                    descontoPct: 0,
-                    valorComDesconto: 1100.00,
-                    multaPct: 2,
-                    valorMultaReais: 22.00,
-                    jurosMesPct: 1,
-                    status: 'pendente',
-                    linhaDigitavel: '34191.79001 01043.510047 91020.150008 6 98540000110000',
-                    urlBoleto: '',
-                    gatewayId: ''
-                },
-                {
-                    id: 'BOL-APP-ATRASO3',
-                    raAluno: '2026004',
-                    nomeAluno: 'Pedro Souza',
-                    turma: '5º Ano A',
-                    responsavel: 'Roberto Souza',
-                    cpfResponsavel: '555.666.777-88',
-                    emailResponsavel: 'roberto@familia.com',
-                    competencia: compAtual,
-                    referencia: `Mensalidade ${compAtual} • Pós-Vencimento com Taxa`,
-                    vencimento: formatarDataOffsetDias(-3),
-                    valorOriginal: 1200.00,
-                    descontoPct: 5,
-                    valorComDesconto: 1140.00,
-                    multaPct: 2,
-                    valorMultaReais: 24.00,
-                    jurosMesPct: 1,
-                    status: 'atrasado',
-                    linhaDigitavel: '34191.79001 01043.510047 91020.150008 6 98540000120000',
-                    urlBoleto: '',
-                    gatewayId: ''
-                },
-                {
-                    id: 'BOL-APP-ATRASO10',
-                    raAluno: '2026005',
-                    nomeAluno: 'Sofia Ferreira',
-                    turma: '1º Ano A',
-                    responsavel: 'Amanda Ferreira',
-                    cpfResponsavel: '777.888.999-00',
-                    emailResponsavel: 'amanda@familia.com',
-                    competencia: compAtual,
-                    referencia: `Mensalidade ${compAtual} • Atraso 10 Dias c/ Multa + Juros`,
-                    vencimento: formatarDataOffsetDias(-10),
-                    valorOriginal: 1400.00,
-                    descontoPct: 5,
-                    valorComDesconto: 1330.00,
-                    multaPct: 2,
-                    valorMultaReais: 28.00,
-                    jurosMesPct: 1,
-                    status: 'atrasado',
-                    linhaDigitavel: '34191.79001 01043.510047 91020.150008 6 98540000140000',
-                    urlBoleto: '',
-                    gatewayId: ''
-                }
+                { id: 'BOL-APP-D5', raAluno: '2026001', nomeAluno: 'Davi Lucas', turma: '3º Ano A', responsavel: 'Carlos Lucas', cpfResponsavel: '123.456.789-00', emailResponsavel: 'carlos@familia.com', competencia: compAtual, referencia: `Mensalidade ${compAtual} • Lembrete Antecipado (5 dias antes)`, vencimento: formatarDataOffsetDias(5), valorOriginal: 1250.00, descontoPct: 5, valorComDesconto: 1187.50, multaPct: 2, valorMultaReais: 25.00, jurosMesPct: 1, status: 'pendente', linhaDigitavel: gerarLinhaDigitavelPorBanco('341', 1250, 'BOL-APP-D5'), urlBoleto: '', gatewayId: '' },
+                { id: 'BOL-APP-D0', raAluno: '2026003', nomeAluno: 'Isabela Mendes', turma: '2º Ano B', responsavel: 'Mariana Mendes', cpfResponsavel: '333.444.555-66', emailResponsavel: 'mariana@familia.com', competencia: compAtual, referencia: `Mensalidade ${compAtual} • Vence Hoje`, vencimento: formatarDataOffsetDias(0), valorOriginal: 1100.00, descontoPct: 0, valorComDesconto: 1100.00, multaPct: 2, valorMultaReais: 22.00, jurosMesPct: 1, status: 'pendente', linhaDigitavel: gerarLinhaDigitavelPorBanco('341', 1100, 'BOL-APP-D0'), urlBoleto: '', gatewayId: '' },
+                { id: 'BOL-APP-ATRASO3', raAluno: '2026002', nomeAluno: 'Marcos Paulo', turma: '2º Ano B', responsavel: 'Juliana Paulo', cpfResponsavel: '222.333.444-55', emailResponsavel: 'juliana@familia.com', competencia: compAtual, referencia: `Mensalidade ${compAtual} • Pós-Vencimento com Taxa`, vencimento: formatarDataOffsetDias(-3), valorOriginal: 1300.00, descontoPct: 5, valorComDesconto: 1235.00, multaPct: 2, valorMultaReais: 26.00, jurosMesPct: 1, status: 'atrasado', linhaDigitavel: gerarLinhaDigitavelPorBanco('341', 1300, 'BOL-APP-ATRASO3'), urlBoleto: '', gatewayId: '' }
             ];
-
             const existentes = obterBoletosAutomaticos();
             const idsExistentes = new Set(existentes.map(x => x.id));
-            const combinados = [...cenarios.filter(c => !idsExistentes.has(c.id)), ...existentes];
-            salvarBoletosAutomaticos(combinados);
+            salvarBoletosAutomaticos([...cenarios.filter(c => !idsExistentes.has(c.id)), ...existentes]);
             localStorage.setItem(chaveSeed, '1');
         }
 
@@ -1494,119 +1263,68 @@
             const container = document.getElementById('feedNotificacoesAppPais');
             const statusSync = document.getElementById('statusSyncAppPais');
             if (!container) return;
-
             const fmtBRL = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
             const priorizados = [...(boletosEnriquecidos || [])].sort((a, b) => {
                 const ordem = { 'lembrete_antes': 1, 'vence_hoje': 2, 'atrasado_encargos': 3, 'agendado': 4, 'pago': 5 };
                 return (ordem[a.estagio] || 9) - (ordem[b.estagio] || 9);
             });
-
-            if (priorizados.length === 0) {
-                container.innerHTML = '<div class="col-span-full text-xs text-slate-300 bg-white/5 p-3 rounded-xl">Nenhuma notificação gerada até o momento.</div>';
-                return;
-            }
-
             container.innerHTML = priorizados.slice(0, 6).map(b => {
-                const valorExibido = b.estagio === 'atrasado_encargos'
-                    ? fmtBRL(b.valorAtualizado)
-                    : (b.diffDias > 0 ? fmtBRL(b.valorComDesconto) : fmtBRL(b.valorOriginal));
-
-                const detalheTaxa = b.estagio === 'atrasado_encargos'
-                    ? `<div class="mt-2 p-2 rounded-lg bg-red-50 border border-red-200 text-[10px] text-red-800 font-semibold">
-                        ⚠️ Taxa de atraso aplicada: Base ${fmtBRL(b.valorOriginal)} + Multa ${fmtBRL(b.valorMulta)} + Juros ${fmtBRL(b.valorJuros)} = <strong>${fmtBRL(b.valorAtualizado)}</strong>
-                       </div>`
-                    : (b.diffDias > 0
-                        ? `<div class="mt-2 p-2 rounded-lg bg-emerald-50 border border-emerald-200 text-[10px] text-emerald-800 font-semibold">
-                            ✅ Boleto pronto com desconto: Base ${fmtBRL(b.valorOriginal)} → <strong>${fmtBRL(b.valorComDesconto)}</strong> até ${b.vencimento}
-                           </div>`
-                        : `<div class="mt-2 p-2 rounded-lg bg-amber-50 border border-amber-200 text-[10px] text-amber-800 font-semibold">
-                            🕒 Boleto pronto para hoje (${b.vencimento}): <strong>${fmtBRL(b.valorOriginal)}</strong>
-                           </div>`);
-
-                return `
-                    <div class="bg-white text-slate-800 rounded-xl p-3.5 border border-slate-200 shadow-sm flex flex-col justify-between gap-2">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${b.corBadge}">${b.tituloNotif}</span>
-                                <span class="text-[10px] font-mono text-slate-500">Venc. ${b.vencimento}</span>
-                            </div>
-                            <p class="font-bold text-xs text-slate-900">${b.nomeAluno} <span class="font-normal text-slate-500">• Resp: ${b.responsavel}</span></p>
-                            <p class="text-[11px] text-slate-600 mt-1 leading-snug">${b.msgNotif}</p>
-                            ${detalheTaxa}
-                            <div class="mt-2 bg-slate-100 rounded-lg px-2.5 py-1.5 font-mono text-[10px] text-slate-700 truncate">
-                                Boleto pronto: ${b.linhaDigitavel}
-                            </div>
+                const valorExibido = b.estagio === 'atrasado_encargos' ? fmtBRL(b.valorAtualizado) : (b.diffDias > 0 ? fmtBRL(b.valorComDesconto) : fmtBRL(b.valorOriginal));
+                return `<div class="bg-white text-slate-800 rounded-xl p-3.5 border border-slate-200 shadow-sm flex flex-col justify-between gap-2">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${b.corBadge}">${b.tituloNotif}</span>
+                            <span class="text-[10px] font-mono text-slate-500">Venc. ${b.vencimento}</span>
                         </div>
-                        <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
-                            <span class="font-mono text-slate-400">${b.id}</span>
-                            <span class="font-black text-sm text-marinho">${valorExibido}</span>
-                        </div>
+                        <p class="font-bold text-xs text-slate-900">${b.nomeAluno} <span class="font-normal text-slate-500">• Resp: ${b.responsavel}</span></p>
+                        <p class="text-[11px] text-slate-600 mt-1 leading-snug">${b.msgNotif}</p>
+                        <div class="mt-2 bg-slate-100 rounded-lg px-2.5 py-1.5 font-mono text-[10px] text-slate-700 truncate">Boleto pronto: ${b.linhaDigitavel}</div>
                     </div>
-                `;
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+                        <span class="font-mono text-slate-400">${b.id}</span>
+                        <span class="font-black text-sm text-marinho">${valorExibido}</span>
+                    </div>
+                </div>`;
             }).join('');
-
-            if (statusSync) {
-                const agoraStr = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                statusSync.innerText = `● Automático às ${agoraStr}`;
-            }
+            if (statusSync) statusSync.innerText = `● Automático às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
         }
-
-        // Gera automaticamente o boleto do mês vigente (e próximo mês se solicitado) apenas para alunos ATIVOS (sem baixa)
-        
 
         function alternarStatusAtivoAluno(ra) {
             const alunos = obterAlunosRecorrencia();
             const idx = alunos.findIndex(a => a.ra === ra);
             if (idx === -1) return;
-
             const aluno = alunos[idx];
             if (aluno.ativo) {
-                if (!confirm(`Deseja dar BAIXA na matrícula de ${aluno.nome}?
-Ao dar baixa, nenhum novo boleto mensal será gerado para este aluno.`)) return;
+                if (!confirm(`Deseja dar BAIXA na matrícula de ${aluno.nome}?`)) return;
                 aluno.ativo = false;
                 aluno.dataBaixa = new Date().toLocaleDateString('pt-BR');
-                salvarAlunosRecorrencia(alunos);
-                renderizarPainelAlunosRecorrencia();
-                renderizarBoletosAutomaticos();
             } else {
                 aluno.ativo = true;
                 aluno.dataBaixa = null;
                 aluno.dataAtivacao = new Date().toLocaleDateString('pt-BR');
-                salvarAlunosRecorrencia(alunos);
-                // Ao reativar, já calcula e gera imediatamente o boleto da competência atual se ainda não existir
-                sincronizarFaturasTodosAlunosPorData(false);
-            executarCicloMensalTodosAtivos(false);
             }
+            salvarAlunosRecorrencia(alunos);
+            sincronizarFaturasTodosAlunosPorData(false);
+            executarCicloMensalTodosAtivos(false);
         }
-
-        
 
         function renderizarPainelAlunosRecorrencia() {
             const container = document.getElementById('listaAlunosRecorrencia');
             const resumo = document.getElementById('resumoAlunosAtivos');
             if (!container) return;
-
             const alunos = obterAlunosRecorrencia();
             const ativos = alunos.filter(a => a.ativo).length;
-            const baixados = alunos.length - ativos;
-            if (resumo) {
-                resumo.innerText = `${ativos} Ativo(s) gerando boleto mensal • ${baixados} Com Baixa`;
-            }
-
+            if (resumo) resumo.innerText = `${ativos} Ativo(s) gerando boleto mensal • ${alunos.length - ativos} Com Baixa`;
             const fmtBRL = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
             container.innerHTML = alunos.map(a => `
-                <div onclick="abrirFaturasDoAluno('${a.ra}')" title="Clique para abrir todas as faturas deste aluno" class="cursor-pointer p-3 rounded-xl border ${a.ativo ? 'bg-white border-emerald-200 hover:border-marinho hover:shadow-md' : 'bg-slate-100 border-slate-300 opacity-85 hover:border-slate-400'} flex items-center justify-between gap-2 shadow-xs transition">
+                <div onclick="abrirFaturasDoAluno('${a.ra}')" class="cursor-pointer p-3 rounded-xl border ${a.ativo ? 'bg-white border-emerald-200 hover:border-marinho hover:shadow-md' : 'bg-slate-100 border-slate-300 opacity-85'} flex items-center justify-between gap-2 shadow-xs transition">
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
                             <span class="w-2 h-2 rounded-full ${a.ativo ? 'bg-emerald-500 animate-pulse' : 'bg-red-500'}"></span>
                             <p class="font-bold text-xs text-marinho underline decoration-dotted truncate">${a.nome}</p>
                         </div>
                         <p class="text-[10px] text-slate-500 truncate">${a.turma} • ${fmtBRL(a.valorMensalidade)}/mês (Venc. dia ${a.diaVencimento})</p>
-                        <p class="text-[10px] font-semibold ${a.ativo ? 'text-emerald-700' : 'text-red-600'}">
-                            ${a.ativo ? `Ativo desde ${a.dataAtivacao} • Ver faturas por mês` : `Baixa em ${a.dataBaixa} • Ver histórico de faturas`}
-                        </p>
+                        <p class="text-[10px] font-semibold ${a.ativo ? 'text-emerald-700' : 'text-red-600'}">${a.ativo ? `Ativo desde ${a.dataAtivacao}` : `Baixa em ${a.dataBaixa}`}</p>
                     </div>
                     <button type="button" onclick="event.stopPropagation(); alternarStatusAtivoAluno('${a.ra}')" class="${a.ativo ? 'bg-red-50 hover:bg-red-100 text-red-700 border border-red-200' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} px-2.5 py-1.5 rounded-lg text-[10px] font-bold shrink-0 transition">
                         ${a.ativo ? 'Dar Baixa' : 'Reativar'}
@@ -1619,79 +1337,42 @@ Ao dar baixa, nenhum novo boleto mensal será gerado para este aluno.`)) return;
             const tbody = document.getElementById('corpoTabelaBoletosAutomaticos');
             const selectAluno = document.getElementById('filtroAlunoBoletos');
             if (!tbody || !selectAluno) return;
-
             const alunos = obterAlunosRecorrencia();
             const mapaAlunos = new Map(alunos.map(a => [a.ra, a]));
             const boletos = obterBoletosAutomaticos();
-            const alunoSelecionado = selectAluno.value;
-
             const valorAtualSelect = selectAluno.value;
-            selectAluno.innerHTML = '<option value="todos">Todos os alunos</option>' +
-                alunos.map(a => `<option value="${a.ra}">${a.nome} (${a.ativo ? 'Ativo' : 'Baixa'})</option>`).join('');
-            if ([...selectAluno.options].some(o => o.value === valorAtualSelect)) {
-                selectAluno.value = valorAtualSelect;
-            }
+            selectAluno.innerHTML = '<option value="todos">Todos os alunos</option>' + alunos.map(a => `<option value="${a.ra}">${a.nome} (${a.ativo ? 'Ativo' : 'Baixa'})</option>`).join('');
+            if ([...selectAluno.options].some(o => o.value === valorAtualSelect)) selectAluno.value = valorAtualSelect;
 
             const boletosCalculados = boletos.map(b => calcularEncargosEEstagioBoleto(b));
             renderizarFeedAppPaisAutomatico(boletosCalculados);
-            const filtrados = boletosCalculados.filter(b => alunoSelecionado === 'todos' || b.raAluno === alunoSelecionado);
+            const filtrados = boletosCalculados.filter(b => selectAluno.value === 'todos' || b.raAluno === selectAluno.value);
             const contadorEl = document.getElementById('contadorBoletosVisiveis');
             if (contadorEl) contadorEl.innerText = `${filtrados.length} boleto(s) encontrado(s)`;
 
-            if (filtrados.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="8" class="px-4 py-8 text-center text-slate-400">Nenhum boleto mensal gerado ainda. Ative um aluno para iniciar a cobrança recorrente.</td></tr>';
-                return;
-            }
-
             const fmtBRL = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
             tbody.innerHTML = filtrados.map(b => {
-                const alunoInfo = mapaAlunos.get(b.raAluno);
-                const estaAtivo = alunoInfo ? alunoInfo.ativo : true;
-
+                const estaAtivo = mapaAlunos.get(b.raAluno)?.ativo ?? true;
                 const badgeMatricula = estaAtivo
                     ? '<span class="inline-block mt-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded text-[9px] font-bold">● Aluno Ativo</span>'
                     : '<span class="inline-block mt-0.5 bg-red-50 text-red-700 border border-red-200 px-1.5 py-0.5 rounded text-[9px] font-bold">■ Baixa Efetuada</span>';
-
                 let badgeStatus = '<span class="bg-amber-100 text-amber-800 px-2 py-1 rounded font-bold">A Vencer</span>';
-                if (b.status === 'pago') {
-                    badgeStatus = '<span class="bg-green-100 text-green-800 px-2 py-1 rounded font-bold">Pago</span>';
-                } else if (b.status === 'atrasado') {
-                    badgeStatus = '<span class="bg-red-100 text-red-700 px-2 py-1 rounded font-bold">Atrasado</span>';
-                } else if (b.status === 'emitido_banco') {
-                    badgeStatus = '<span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-bold">Emitido no Banco</span>';
-                }
+                if (b.status === 'pago') badgeStatus = '<span class="bg-green-100 text-green-800 px-2 py-1 rounded font-bold">Pago</span>';
+                else if (b.status === 'atrasado') badgeStatus = '<span class="bg-red-100 text-red-700 px-2 py-1 rounded font-bold">Atrasado</span>';
+                else if (b.status === 'emitido_banco') badgeStatus = '<span class="bg-blue-100 text-blue-800 px-2 py-1 rounded font-bold">Emitido no Banco</span>';
 
                 return `<tr class="hover:bg-slate-50">
-                    <td class="px-4 py-3 font-mono">
-                        <p class="font-bold text-slate-800">${b.id}</p>
-                        <p class="text-[10px] text-slate-500">Comp. ${b.competencia}</p>
-                    </td>
-                    <td class="px-4 py-3">
-                        <p class="font-bold text-slate-800">${b.nomeAluno}</p>
-                        <p class="text-[10px] text-slate-500">Resp: ${b.responsavel}</p>
-                        ${badgeMatricula}
-                    </td>
+                    <td class="px-4 py-3 font-mono"><p class="font-bold text-slate-800">${b.id}</p><p class="text-[10px] text-slate-500">Comp. ${b.competencia}</p></td>
+                    <td class="px-4 py-3"><p class="font-bold text-slate-800">${b.nomeAluno}</p><p class="text-[10px] text-slate-500">Resp: ${b.responsavel}</p>${badgeMatricula}</td>
                     <td class="px-4 py-3 text-center font-mono font-bold text-marinho">${b.vencimento}</td>
                     <td class="px-4 py-3 text-right font-bold text-slate-700">${fmtBRL(b.valorOriginal)}</td>
-                    <td class="px-4 py-3 text-right">
-                        <span class="font-bold text-emerald-700">${fmtBRL(b.valorComDesconto)}</span>
-                        <span class="block text-[10px] text-emerald-600">-${b.descontoPct}% até venc.</span>
-                    </td>
-                    <td class="px-4 py-3 text-center text-[10px]">
-                        ${b.estagio === 'atrasado_encargos'
-                            ? `<span class="font-bold text-red-700 block">Atualizado: ${fmtBRL(b.valorAtualizado)}</span><span class="text-red-600">Multa ${fmtBRL(b.valorMulta)} + Juros ${fmtBRL(b.valorJuros)} (${b.diasAtraso}d)</span>`
-                            : `<span class="text-slate-500">Multa ${b.multaPct}% (${fmtBRL(b.valorMultaReais)})<br>Juros ${b.jurosMesPct}% a.m.</span>`}
-                    </td>
+                    <td class="px-4 py-3 text-right"><span class="font-bold text-emerald-700">${fmtBRL(b.valorComDesconto)}</span><span class="block text-[10px] text-emerald-600">-${b.descontoPct}% até venc.</span></td>
+                    <td class="px-4 py-3 text-center text-[10px]">${b.estagio === 'atrasado_encargos' ? `<span class="font-bold text-red-700 block">Atualizado: ${fmtBRL(b.valorAtualizado)}</span><span class="text-red-600">Multa ${fmtBRL(b.valorMulta)} + Juros ${fmtBRL(b.valorJuros)} (${b.diasAtraso}d)</span>` : `<span class="text-slate-500">Multa ${b.multaPct}% (${fmtBRL(b.valorMultaReais)})<br>Juros ${b.jurosMesPct}% a.m.</span>`}</td>
                     <td class="px-4 py-3 text-center">${badgeStatus}</td>
                     <td class="px-4 py-3 text-right space-x-1">
                         ${b.status !== 'pago' ? `<button type="button" onclick="darBaixaBoletoPago('${b.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg font-bold text-[10px] transition">✓ Baixar Pago</button>` : ''}
-                        <button type="button" onclick="abrirBoletoModeloDemo('${b.id}')" class="bg-marinho hover:bg-blue-900 text-white px-2.5 py-1.5 rounded-lg font-bold text-[10px] transition">
-                            🧾 Modelo
-                        </button>
-                        <button type="button" onclick="emitirBoletoNoAsaas('${b.id}')" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1.5 rounded-lg font-bold text-[10px] transition">
-                            🏦 Asaas
-                        </button>
+                        <button type="button" onclick="abrirBoletoModeloDemo('${b.id}')" class="bg-marinho hover:bg-blue-900 text-white px-2.5 py-1.5 rounded-lg font-bold text-[10px] transition">🧾 Modelo</button>
+                        <button type="button" onclick="emitirBoletoNoAsaas('${b.id}')" class="bg-blue-600 hover:bg-blue-700 text-white px-2.5 py-1.5 rounded-lg font-bold text-[10px] transition">🏦 Asaas</button>
                     </td>
                 </tr>`;
             }).join('');
@@ -1703,62 +1384,8 @@ Ao dar baixa, nenhum novo boleto mensal será gerado para este aluno.`)) return;
             if (idx === -1) return;
             boletos[idx].status = 'pago';
             salvarBoletosAutomaticos(boletos);
+            renderizarTabelaFinanceiroSincronizada();
             renderizarBoletosAutomaticos();
-        }
-
-        async function registrarBoletoNaApiBancaria(boletoId) {
-            const boletos = obterBoletosAutomaticos();
-            const idx = boletos.findIndex(item => item.id === boletoId);
-            if (idx === -1) return;
-            const bol = boletos[idx];
-
-            const payloadBoleto = {
-                externalReference: bol.id,
-                studentRa: bol.raAluno,
-                studentName: bol.nomeAluno,
-                competencia: bol.competencia,
-                customerName: bol.responsavel,
-                customerCpf: bol.cpfResponsavel,
-                customerEmail: bol.emailResponsavel,
-                dueDate: bol.vencimento,
-                value: bol.valorOriginal,
-                discount: { value: bol.descontoPct, type: 'PERCENTAGE' },
-                fine: { value: bol.multaPct },
-                interest: { value: bol.jurosMesPct }
-            };
-
-            if (!CONFIG_BANCO_API.endpointUrl) {
-                alert(
-                    `Payload pronto para envio ao banco/gateway (${bol.id}):
-` +
-                    `Aluno: ${bol.nomeAluno} | Competência: ${bol.competencia} | Vencimento: ${bol.vencimento}
-` +
-                    `Valor Base: R$ ${bol.valorOriginal.toFixed(2)} | Com ${bol.descontoPct}% desc.: R$ ${bol.valorComDesconto.toFixed(2)}
-` +
-                    `Linha Digitável simulada: ${bol.linhaDigitavel}`
-                );
-                return;
-            }
-
-            const resp = await fetch(CONFIG_BANCO_API.endpointUrl, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...(CONFIG_BANCO_API.apiKey ? { 'Authorization': 'Bearer ' + CONFIG_BANCO_API.apiKey } : {})
-                },
-                body: JSON.stringify(payloadBoleto)
-            });
-
-            const retorno = await resp.json();
-            boletos[idx].status = 'emitido_banco';
-            boletos[idx].gatewayId = retorno.id || retorno.paymentId || 'OK';
-            boletos[idx].urlBoleto = retorno.bankSlipUrl || retorno.urlBoleto || '';
-            salvarBoletosAutomaticos(boletos);
-            renderizarBoletosAutomaticos();
-
-            if (boletos[idx].urlBoleto) {
-                window.open(boletos[idx].urlBoleto, '_blank');
-            }
         }
 
         function obterBancoModeloAtual() {
@@ -1769,9 +1396,7 @@ Ao dar baixa, nenhum novo boleto mensal será gerado para este aluno.`)) return;
 
         function salvarBancoModeloSelecionado() {
             const sel = document.getElementById('seletorBancoModelo');
-            if (!sel) return;
-            localStorage.setItem('peniel_banco_modelo', sel.value);
-            renderizarBoletosAutomaticos();
+            if (sel) { localStorage.setItem('peniel_banco_modelo', sel.value); renderizarBoletosAutomaticos(); }
         }
 
         function gerarLinhaDigitavelPorBanco(bancoCodigo, valorNum, idBoleto) {
@@ -1782,14 +1407,11 @@ Ao dar baixa, nenhum novo boleto mensal será gerado para este aluno.`)) return;
         }
 
         function desenharCodigoBarrasSvg(seedStr) {
-            let bars = '';
-            let x = 2;
+            let bars = '', x = 2;
             for (let i = 0; i < 68; i++) {
                 const code = seedStr.charCodeAt(i % seedStr.length) + i;
                 const w = (code % 3 === 0) ? 3 : ((code % 2 === 0) ? 2 : 1);
-                if (i % 2 === 0) {
-                    bars += `<rect x="${x}" y="0" width="${w}" height="42" fill="#0f172a" />`;
-                }
+                if (i % 2 === 0) bars += `<rect x="${x}" y="0" width="${w}" height="42" fill="#0f172a" />`;
                 x += w + 1.5;
             }
             return `<svg viewBox="0 0 ${x + 4} 42" class="w-full h-full" preserveAspectRatio="none">${bars}</svg>`;
@@ -1802,11 +1424,9 @@ Ao dar baixa, nenhum novo boleto mensal será gerado para este aluno.`)) return;
             const bol = boletos[idx];
             const banco = obterBancoModeloAtual();
             const fmtBRL = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-
             const linhaDigitavel = gerarLinhaDigitavelPorBanco(banco.codigo, bol.valorOriginal, bol.id);
             const descontoReais = +(bol.valorOriginal - bol.valorComDesconto).toFixed(2);
 
-            // Marca como emitido no banco modelo para demonstração
             if (bol.status === 'pendente') {
                 boletos[idx].status = 'emitido_banco';
                 boletos[idx].linhaDigitavel = linhaDigitavel;
@@ -1830,66 +1450,22 @@ Ao dar baixa, nenhum novo boleto mensal será gerado para este aluno.`)) return;
             document.getElementById('bolAlunoTurma').innerText = `Aluno(a): ${bol.nomeAluno} (RA ${bol.raAluno}) • Turma: ${bol.turma}`;
             document.getElementById('bolBarrasSvg').innerHTML = desenharCodigoBarrasSvg(linhaDigitavel);
             document.getElementById('bolPixCopiaCola').innerText = `00020126580014br.gov.bcb.pix0136peniel-${bol.id.toLowerCase()}520400005303986540${bol.valorComDesconto.toFixed(2)}5802BR`;
-
             document.getElementById('modalBoletoModelo').classList.remove('hidden');
         }
 
-        function fecharModalBoletoModelo() {
-            document.getElementById('modalBoletoModelo').classList.add('hidden');
-        }
-
+        function fecharModalBoletoModelo() { document.getElementById('modalBoletoModelo').classList.add('hidden'); }
         function copiarLinhaDigitavelModal() {
             const linha = document.getElementById('bolLinhaDigitavel').innerText;
             navigator.clipboard?.writeText(linha);
             alert('✅ Linha digitável copiada:\n' + linha);
         }
-
         function imprimirBoletoModelo() {
             const conteudo = document.getElementById('areaImpressaoBoleto').innerHTML;
             const jan = window.open('', '_blank', 'width=900,height=700');
-            jan.document.write(`<html><head><title>Boleto Demonstrativo - Peniel Christian School</title><script src="https://cdn.tailwindcss.com"><\/script></head><body class="p-6 bg-white">${conteudo}<script>setTimeout(()=>{window.print();}, 400);<\/script></body></html>`);
+            jan.document.write(`<html><head><title>Boleto Demonstrativo</title><script src="https://cdn.tailwindcss.com"><\/script></head><body class="p-6 bg-white">${conteudo}<script>setTimeout(()=>{window.print();}, 400);<\/script></body></html>`);
             jan.document.close();
         }
 
-        
-
-        function inicializarModuloRecorrenciaSeguro() {
-            semearCenariosAutomaticosRegua();
-            const sel = document.getElementById('seletorBancoModelo');
-            if (sel) sel.value = obterBancoModeloAtual().raw;
-            const cfgAsaas = obterConfigAsaas();
-            const ambEl = document.getElementById('asaasAmbiente');
-            const endEl = document.getElementById('asaasEndpointCustom');
-            const keyEl = document.getElementById('asaasApiKey');
-            if (ambEl) ambEl.value = cfgAsaas.ambiente;
-            if (endEl) endEl.value = cfgAsaas.endpointUrl;
-            if (keyEl) keyEl.value = cfgAsaas.apiKey;
-            const cfgEvo = obterConfigEvolution();
-            const evoU = document.getElementById('evoBaseUrl');
-            const evoI = document.getElementById('evoInstance');
-            const evoK = document.getElementById('evoApiKey');
-            if (evoU) evoU.value = cfgEvo.baseUrl;
-            if (evoI) evoI.value = cfgEvo.instance;
-            if (evoK) evoK.value = cfgEvo.apiKey;
-            salvarConfigAsaas();
-            executarCicloMensalTodosAtivos(false);
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', inicializarModuloRecorrenciaSeguro);
-        } else {
-            inicializarModuloRecorrenciaSeguro();
-        }
-        window.addEventListener('load', () => {
-            executarCicloMensalTodosAtivos(false);
-            renderizarPainelAlunosRecorrencia();
-            renderizarBoletosAutomaticos();
-        });
-        setInterval(() => {
-            executarCicloMensalTodosAtivos(false);
-        }, 60000);
-
-    
         function definirStatusBotaoFeedback(mensagem, tipo = 'info') {
             try {
                 let el = document.getElementById('feedbackAcoesFinanceiro');
@@ -1913,153 +1489,84 @@ Ao dar baixa, nenhum novo boleto mensal será gerado para este aluno.`)) return;
         }
 
         function preencherChaveSandboxRapida() {
-            try {
-                const inputKey = document.getElementById('asaasApiKey');
-                const selAmb = document.getElementById('asaasAmbiente');
-                if (selAmb) selAmb.value = 'sandbox';
-                if (inputKey) {
-                    inputKey.value = '$aact_hmlg_000MzkwODA2MWY2OGM3MWRlMDU2NWM3MzJlNzZmNGZhZGY6OjNhY2U4MTEwLTUzZWUtNGE5MC04MTUwLWQxNjFkYjM0M2UzNTo6JGFhY2hfNzc2NjdlNWEtMjAxYS00MzkwLTg5MTctYjIyYjQ4NTgzMTQ0';
-                }
-                if (typeof salvarConfigAsaas === 'function') salvarConfigAsaas();
-                definirStatusBotaoFeedback('🔑 Chave Sandbox Asaas aplicada. Clique em "Testar API Asaas" para verificar.', 'ok');
-            } catch (e) {
-                definirStatusBotaoFeedback('❌ Erro ao aplicar chave sandbox: ' + e.message, 'err');
-            }
+            const inputKey = document.getElementById('asaasApiKey');
+            const selAmb = document.getElementById('asaasAmbiente');
+            if (selAmb) selAmb.value = 'sandbox';
+            if (inputKey) inputKey.value = '$aact_hmlg_000MzkwODA2MWY2OGM3MWRlMDU2NWM3MzJlNzZmNGZhZGY6OjNhY2U4MTEwLTUzZWUtNGE5MC04MTUwLWQxNjFkYjM0M2UzNTo6JGFhY2hfNzc2NjdlNWEtMjAxYS00MzkwLTg5MTctYjIyYjQ4NTgzMTQ0';
+            salvarConfigAsaas();
+            definirStatusBotaoFeedback('🔑 Chave Sandbox Asaas aplicada. Clique em "Testar API Asaas" para verificar.', 'ok');
         }
 
         async function testarConexaoAsaas() {
+            salvarConfigAsaas();
+            const cfg = obterConfigAsaas();
+            if (cfg.endpointUrl) { definirStatusBotaoFeedback(`✅ Webhook/n8n configurado: ${cfg.endpointUrl}`, 'ok'); return; }
+            if (!cfg.apiKey) { definirStatusBotaoFeedback('⚠️ Preencha a API Key do Asaas ou clique em "Usar Chave Sandbox".', 'warn'); return; }
             try {
-                if (typeof salvarConfigAsaas === 'function') salvarConfigAsaas();
-                const cfg = typeof obterConfigAsaas === 'function' ? obterConfigAsaas() : { ambiente: 'sandbox', endpointUrl: '', apiKey: '' };
-                if (cfg.endpointUrl) {
-                    definirStatusBotaoFeedback(`✅ Webhook/n8n configurado: ${cfg.endpointUrl}`, 'ok');
-                    return;
-                }
-                if (!cfg.apiKey) {
-                    definirStatusBotaoFeedback('⚠️ Preencha a API Key do Asaas ou clique em "Usar Chave Sandbox" primeiro.', 'warn');
-                    return;
-                }
-                const baseUrl = typeof obterBaseUrlAsaas === 'function' ? obterBaseUrlAsaas(cfg) : CONFIG_BANCO_API.sandboxUrl;
+                const baseUrl = obterBaseUrlAsaas(cfg);
                 definirStatusBotaoFeedback(`⏳ Testando conexão com ${baseUrl}...`, 'info');
-                const resp = await fetch(`${baseUrl}/customers?limit=1`, {
-                    method: 'GET',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'access_token': cfg.apiKey
-                    }
-                });
+                const resp = await fetch(`${baseUrl}/customers?limit=1`, { headers: { 'Content-Type': 'application/json', 'access_token': cfg.apiKey } });
                 const data = await resp.json().catch(() => ({}));
-                if (!resp.ok) {
-                    definirStatusBotaoFeedback('❌ Asaas retornou erro: ' + (data.errors?.[0]?.description || `HTTP ${resp.status}`), 'err');
-                    return;
-                }
-                definirStatusBotaoFeedback(`✅ Conexão ativa com Asaas (${String(cfg.ambiente || 'sandbox').toUpperCase()}).`, 'ok');
+                if (!resp.ok) { definirStatusBotaoFeedback('❌ Asaas retornou erro: ' + (data.errors?.[0]?.description || `HTTP ${resp.status}`), 'err'); return; }
+                definirStatusBotaoFeedback(`✅ Conexão ativa com Asaas (${cfg.ambiente.toUpperCase()}).`, 'ok');
             } catch (err) {
-                definirStatusBotaoFeedback(`⚠️ Sem acesso direto via navegador (${err.message}). Use um Webhook/n8n ou rode em servidor local.`, 'warn');
+                definirStatusBotaoFeedback(`⚠️ Sem acesso direto via navegador (${err.message}). Use um Webhook/n8n ou servidor local.`, 'warn');
             }
         }
 
         function executarCicloMensalTodosAtivos(avancarProximoMes = false) {
-            try {
-                const alunos = typeof obterAlunosRecorrencia === 'function' ? obterAlunosRecorrencia() : [];
-                let boletos = typeof obterBoletosAutomaticos === 'function' ? obterBoletosAutomaticos() : [];
-                const agora = new Date();
-                let anoAlvo = agora.getFullYear();
-                let mesAlvo = agora.getMonth();
+            const alunos = obterAlunosRecorrencia();
+            let boletos = obterBoletosAutomaticos();
+            const agora = new Date();
+            let anoAlvo = agora.getFullYear(), mesAlvo = agora.getMonth();
 
-                if (avancarProximoMes) {
-                    const ultimoOffset = Number(localStorage.getItem('peniel_offset_mes_simulado') || '0') + 1;
-                    localStorage.setItem('peniel_offset_mes_simulado', String(ultimoOffset));
-                    const dSim = new Date(agora.getFullYear(), agora.getMonth() + ultimoOffset, 1);
-                    anoAlvo = dSim.getFullYear();
-                    mesAlvo = dSim.getMonth();
-                }
-
-                const comp = typeof formatarCompetencia === 'function'
-                    ? formatarCompetencia(anoAlvo, mesAlvo)
-                    : `${String(mesAlvo + 1).padStart(2, '0')}/${anoAlvo}`;
-                let geradosAgora = 0;
-
-                alunos.forEach(aluno => {
-                    if (!aluno || !aluno.ativo) return;
-                    const jaExiste = boletos.some(b => b.raAluno === aluno.ra && b.competencia === comp);
-                    if (!jaExiste && typeof gerarBoletoParaCompetencia === 'function') {
-                        boletos.unshift(gerarBoletoParaCompetencia(aluno, anoAlvo, mesAlvo));
-                        geradosAgora++;
-                    }
-                });
-
-                if (typeof salvarBoletosAutomaticos === 'function') salvarBoletosAutomaticos(boletos);
-                if (typeof renderizarPainelAlunosRecorrencia === 'function') renderizarPainelAlunosRecorrencia();
-                if (typeof renderizarBoletosAutomaticos === 'function') renderizarBoletosAutomaticos();
-
-                if (avancarProximoMes) {
-                    definirStatusBotaoFeedback(
-                        `🔄 Competência ${comp} processada: ${geradosAgora} novo(s) boleto(s) gerado(s) para alunos ativos.`,
-                        geradosAgora > 0 ? 'ok' : 'info'
-                    );
-                }
-            } catch (err) {
-                definirStatusBotaoFeedback('❌ Erro ao gerar competência: ' + err.message, 'err');
+            if (avancarProximoMes) {
+                const ultimoOffset = Number(localStorage.getItem('peniel_offset_mes_simulado') || '0') + 1;
+                localStorage.setItem('peniel_offset_mes_simulado', String(ultimoOffset));
+                const dSim = new Date(agora.getFullYear(), agora.getMonth() + ultimoOffset, 1);
+                anoAlvo = dSim.getFullYear(); mesAlvo = dSim.getMonth();
             }
+
+            const comp = formatarCompetencia(anoAlvo, mesAlvo);
+            let geradosAgora = 0;
+            alunos.forEach(aluno => {
+                if (!aluno || !aluno.ativo) return;
+                if (!boletos.some(b => b.raAluno === aluno.ra && b.competencia === comp)) {
+                    boletos.unshift(gerarBoletoParaCompetencia(aluno, anoAlvo, mesAlvo));
+                    geradosAgora++;
+                }
+            });
+
+            salvarBoletosAutomaticos(boletos);
+            renderizarTabelaFinanceiroSincronizada();
+            renderizarPainelAlunosRecorrencia();
+            renderizarBoletosAutomaticos();
+            if (avancarProximoMes) definirStatusBotaoFeedback(`🔄 Competência ${comp} processada: ${geradosAgora} novo(s) boleto(s) gerado(s).`, 'ok');
         }
 
         function cadastrarEAtivarAlunoDemo() {
-            try {
-                const alunos = typeof obterAlunosRecorrencia === 'function' ? obterAlunosRecorrencia() : [];
-                const sufixo = Math.floor(100 + Math.random() * 899);
-                const novo = {
-                    ra: '2026' + sufixo,
-                    nome: 'Lucas Almeida #' + sufixo,
-                    turma: '4º Ano A',
-                    responsavel: 'Fernanda Almeida',
-                    cpf: '444.555.666-77',
-                    email: 'fernanda@familia.com',
-                    valorMensalidade: 1180.00,
-                    diaVencimento: 10,
-                    descontoPontualidadePct: 5,
-                    multaAtrasoPct: 2,
-                    jurosMesPct: 1,
-                    ativo: true,
-                    dataAtivacao: new Date().toLocaleDateString('pt-BR'),
-                    dataBaixa: null
-                };
-                alunos.unshift(novo);
-                if (typeof salvarAlunosRecorrencia === 'function') salvarAlunosRecorrencia(alunos);
-                executarCicloMensalTodosAtivos(false);
-                definirStatusBotaoFeedback(`✅ Aluno "${novo.nome}" ativado e boleto mensal gerado.`, 'ok');
-            } catch (err) {
-                definirStatusBotaoFeedback('❌ Erro ao ativar novo aluno: ' + err.message, 'err');
-            }
+            const alunos = obterAlunosRecorrencia();
+            const sufixo = Math.floor(100 + Math.random() * 899);
+            const novo = { ra: '2026' + sufixo, nome: 'Lucas Almeida #' + sufixo, turma: '4º Ano A', responsavel: 'Fernanda Almeida', cpf: '444.555.666-77', email: 'fernanda@familia.com', valorMensalidade: 1180.00, diaVencimento: 10, descontoPontualidadePct: 5, multaAtrasoPct: 2, jurosMesPct: 1, ativo: true, dataAtivacao: new Date().toLocaleDateString('pt-BR'), dataBaixa: null };
+            alunos.unshift(novo);
+            salvarAlunosRecorrencia(alunos);
+            executarCicloMensalTodosAtivos(false);
+            definirStatusBotaoFeedback(`✅ Aluno "${novo.nome}" ativado e boleto mensal gerado.`, 'ok');
         }
 
         function restaurarAlunosPadraoDemo() {
-            try {
-                localStorage.removeItem('peniel_alunos_recorrencia');
-                localStorage.removeItem('peniel_boletos_automaticos');
-                localStorage.removeItem('peniel_regua_cenarios_v2');
-                localStorage.removeItem('peniel_offset_mes_simulado');
-                if (typeof semearCenariosAutomaticosRegua === 'function') semearCenariosAutomaticosRegua();
-                executarCicloMensalTodosAtivos(false);
-                definirStatusBotaoFeedback('♻️ Alunos e boletos de demonstração restaurados com sucesso.', 'ok');
-            } catch (err) {
-                definirStatusBotaoFeedback('❌ Erro ao restaurar alunos demo: ' + err.message, 'err');
-            }
+            localStorage.removeItem('peniel_alunos_recorrencia');
+            localStorage.removeItem('peniel_boletos_automaticos');
+            localStorage.removeItem('peniel_regua_cenarios_v2');
+            localStorage.removeItem('peniel_offset_mes_simulado');
+            semearCenariosAutomaticosRegua();
+            sincronizarOrigemMatriculas();
+            executarCicloMensalTodosAtivos(false);
+            definirStatusBotaoFeedback('♻️ Alunos e boletos restaurados e sincronizados.', 'ok');
         }
 
-        window.preencherChaveSandboxRapida = preencherChaveSandboxRapida;
-        window.testarConexaoAsaas = testarConexaoAsaas;
-        window.executarCicloMensalTodosAtivos = executarCicloMensalTodosAtivos;
-        window.cadastrarEAtivarAlunoDemo = cadastrarEAtivarAlunoDemo;
-        window.restaurarAlunosPadraoDemo = restaurarAlunosPadraoDemo;
-
-    
-        // =====================================================================
-        // TELA DE FATURAS POR ALUNO: TODOS OS MESES, EMISSÃO, VENCIMENTO E ENVIO POR DATA
-        // =====================================================================
         function gerarGradeMensalCompletaAluno(aluno, mesesAntes = 2, mesesDepois = 4) {
-            const hoje = new Date();
-            hoje.setHours(0, 0, 0, 0);
+            const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
             const faturas = [];
             const diaVenc = Math.min(Number(aluno.diaVencimento || 10), 28);
             const valorBase = Number(aluno.valorMensalidade || 0);
@@ -2069,262 +1576,158 @@ Ao dar baixa, nenhum novo boleto mensal será gerado para este aluno.`)) return;
 
             for (let offset = -mesesAntes; offset <= mesesDepois; offset++) {
                 const refMes = new Date(hoje.getFullYear(), hoje.getMonth() + offset, 1);
-                const ano = refMes.getFullYear();
-                const mesZero = refMes.getMonth();
+                const ano = refMes.getFullYear(), mesZero = refMes.getMonth();
                 const comp = formatarCompetencia(ano, mesZero);
-
                 const vencDate = new Date(ano, mesZero, diaVenc);
-                // Data de emissão: 15 dias antes do vencimento (ou início do mês de emissão)
                 const emissaoDate = new Date(vencDate.getFullYear(), vencDate.getMonth(), vencDate.getDate() - 15);
-
-                const descontoValor = +(valorBase * (descPct / 100)).toFixed(2);
-                const valorComDesconto = +(valorBase - descontoValor).toFixed(2);
-                const multaValor = +(valorBase * (multaPct / 100)).toFixed(2);
-
                 const diffDias = Math.round((vencDate - hoje) / 86400000);
                 let statusBoleto = 'pendente';
                 if (diffDias < 0) statusBoleto = 'atrasado';
                 else if (diffDias <= 5) statusBoleto = 'emitido_banco';
+                const id = `BOL-${aluno.ra}-${ano}${String(mesZero + 1).padStart(2, '0')}`;
 
                 faturas.push({
-                    id: `BOL-${aluno.ra}-${ano}${String(mesZero + 1).padStart(2, '0')}`,
-                    raAluno: aluno.ra,
-                    nomeAluno: aluno.nome,
-                    turma: aluno.turma,
-                    responsavel: aluno.responsavel,
-                    cpfResponsavel: aluno.cpf || '000.000.000-00',
-                    emailResponsavel: aluno.email || 'financeiro@peniel.com',
-                    competencia: comp,
-                    referencia: `Mensalidade ${comp}`,
-                    dataEmissao: emissaoDate.toLocaleDateString('pt-BR'),
-                    vencimento: vencDate.toLocaleDateString('pt-BR'),
-                    valorOriginal: valorBase,
-                    descontoPct: descPct,
-                    valorComDesconto: valorComDesconto,
-                    multaPct: multaPct,
-                    valorMultaReais: multaValor,
-                    jurosMesPct: jurosPct,
-                    status: statusBoleto,
-                    linhaDigitavel: gerarLinhaDigitavelPorBanco(obterBancoModeloAtual().codigo, valorBase, `${aluno.ra}-${comp}`),
-                    urlBoleto: '',
-                    gatewayId: ''
+                    id, raAluno: aluno.ra, nomeAluno: aluno.nome, turma: aluno.turma, responsavel: aluno.responsavel,
+                    cpfResponsavel: aluno.cpf || '000.000.000-00', emailResponsavel: aluno.email || 'financeiro@peniel.com',
+                    competencia: comp, referencia: `Mensalidade ${comp}`, dataEmissao: emissaoDate.toLocaleDateString('pt-BR'),
+                    vencimento: vencDate.toLocaleDateString('pt-BR'), valorOriginal: valorBase, descontoPct: descPct,
+                    valorComDesconto: +(valorBase * (1 - descPct / 100)).toFixed(2), multaPct,
+                    valorMultaReais: +(valorBase * (multaPct / 100)).toFixed(2), jurosMesPct: jurosPct, status: statusBoleto,
+                    linhaDigitavel: gerarLinhaDigitavelPorBanco(obterBancoModeloAtual().codigo, valorBase, id), urlBoleto: '', gatewayId: ''
                 });
             }
             return faturas;
         }
 
         function sincronizarFaturasTodosAlunosPorData(forcarGeracaoMeses = false) {
-            try {
-                const alunos = obterAlunosRecorrencia();
-                let boletos = obterBoletosAutomaticos();
-                const mapaExistentes = new Map(boletos.map(b => [b.id, b]));
-                let adicionados = 0;
+            const alunos = obterAlunosRecorrencia();
+            const boletos = obterBoletosAutomaticos();
+            const mapaExistentes = new Map(boletos.map(b => [b.id, b]));
+            let adicionados = 0;
 
-                alunos.forEach(aluno => {
-                    if (!aluno || !aluno.ativo) return;
-                    const mesesAntes = forcarGeracaoMeses ? 3 : 1;
-                    const mesesDepois = forcarGeracaoMeses ? 6 : 2;
-                    const grade = gerarGradeMensalCompletaAluno(aluno, mesesAntes, mesesDepois);
-                    grade.forEach(item => {
-                        if (!mapaExistentes.has(item.id)) {
-                            mapaExistentes.set(item.id, item);
-                            adicionados++;
-                        } else {
-                            const atual = mapaExistentes.get(item.id);
-                            if (!atual.dataEmissao) atual.dataEmissao = item.dataEmissao;
-                        }
-                    });
+            alunos.forEach(aluno => {
+                if (!aluno || !aluno.ativo) return;
+                const grade = gerarGradeMensalCompletaAluno(aluno, forcarGeracaoMeses ? 3 : 1, forcarGeracaoMeses ? 6 : 2);
+                grade.forEach(item => {
+                    if (!mapaExistentes.has(item.id)) { mapaExistentes.set(item.id, item); adicionados++; }
+                    else if (!mapaExistentes.get(item.id).dataEmissao) mapaExistentes.get(item.id).dataEmissao = item.dataEmissao;
                 });
+            });
 
-                const atualizados = Array.from(mapaExistentes.values()).map(b => {
-                    const calc = calcularEncargosEEstagioBoleto(b);
-                    // Ativa e marca como enviado automaticamente quando entra na janela de até 5 dias antes, no dia ou em atraso
-                    if (calc.status !== 'pago' && (calc.diffDias <= 5)) {
-                        return { ...calc, enviadoAutomaticamente: true };
-                    }
-                    return { ...calc, enviadoAutomaticamente: Boolean(b.enviadoAutomaticamente) };
-                });
+            const atualizados = Array.from(mapaExistentes.values()).map(b => {
+                const calc = calcularEncargosEEstagioBoleto(b);
+                return { ...calc, enviadoAutomaticamente: calc.status !== 'pago' && calc.diffDias <= 5 ? true : Boolean(b.enviadoAutomaticamente) };
+            });
 
-                atualizados.sort((a, b) => {
-                    const parseBr = (s) => {
-                        if (!s || !s.includes('/')) return 0;
-                        const [d, m, a] = s.split('/').map(Number);
-                        return new Date(a, m - 1, d).getTime();
-                    };
-                    return parseBr(a.vencimento) - parseBr(b.vencimento);
-                });
-
-                salvarBoletosAutomaticos(atualizados);
-                return { adicionados, total: atualizados.length };
-            } catch (e) {
-                console.error('Erro ao sincronizar faturas por data:', e);
-                return { adicionados: 0, total: 0 };
-            }
+            salvarBoletosAutomaticos(atualizados);
+            return { adicionados, total: atualizados.length };
         }
 
         function descreverRegraEnvioPorData(b) {
-            if (b.status === 'pago') {
-                return {
-                    tag: 'Pago & Liquidado',
-                    cor: 'bg-emerald-100 text-emerald-800',
-                    detalhe: 'Pagamento confirmado'
-                };
-            }
-            if (b.diffDias > 5) {
-                return {
-                    tag: `Agendado (em ${b.diffDias}d)`,
-                    cor: 'bg-slate-100 text-slate-700',
-                    detalhe: `Ativa e envia 5 dias antes do venc.`
-                };
-            }
-            if (b.diffDias > 0 && b.diffDias <= 5) {
-                return {
-                    tag: `Ativado • Enviado (${b.diffDias}d p/ venc.)`,
-                    cor: 'bg-sky-100 text-sky-800',
-                    detalhe: 'Notificação + boleto com desconto enviados'
-                };
-            }
-            if (b.diffDias === 0) {
-                return {
-                    tag: 'Ativado • Enviado Hoje',
-                    cor: 'bg-amber-100 text-amber-800',
-                    detalhe: 'Aviso de vencimento no dia enviado'
-                };
-            }
-            return {
-                tag: `Enviado em Atraso (${b.diasAtraso}d)`,
-                cor: 'bg-red-100 text-red-800',
-                detalhe: 'Boleto atualizado c/ multa + juros enviado'
-            };
+            if (b.status === 'pago') return { tag: 'Pago & Liquidado', cor: 'bg-emerald-100 text-emerald-800', detalhe: 'Pagamento confirmado' };
+            if (b.diffDias > 5) return { tag: `Agendado (em ${b.diffDias}d)`, cor: 'bg-slate-100 text-slate-700', detalhe: 'Ativa e envia 5 dias antes do venc.' };
+            if (b.diffDias > 0) return { tag: `Ativado • Enviado (${b.diffDias}d)`, cor: 'bg-sky-100 text-sky-800', detalhe: 'Notificação + boleto com desconto enviados' };
+            if (b.diffDias === 0) return { tag: 'Ativado • Enviado Hoje', cor: 'bg-amber-100 text-amber-800', detalhe: 'Aviso de vencimento no dia enviado' };
+            return { tag: `Enviado em Atraso (${b.diasAtraso}d)`, cor: 'bg-red-100 text-red-800', detalhe: 'Boleto atualizado c/ multa + juros enviado' };
         }
 
         function abrirFaturasDoAluno(ra) {
             sincronizarFaturasTodosAlunosPorData(false);
-            const alunos = obterAlunosRecorrencia();
-            const aluno = alunos.find(a => a.ra === ra);
-            const boletos = obterBoletosAutomaticos().map(b => calcularEncargosEEstagioBoleto(b));
-            const faturasAluno = boletos.filter(b => b.raAluno === ra);
-
+            const aluno = obterAlunosRecorrencia().find(a => a.ra === ra);
+            const faturasAluno = obterBoletosAutomaticos().map(b => calcularEncargosEEstagioBoleto(b)).filter(b => b.raAluno === ra);
             const modal = document.getElementById('modalFaturasAluno');
             if (!modal) return;
 
             const nomeAluno = aluno ? aluno.nome : (faturasAluno[0]?.nomeAluno || 'Aluno');
-            const turmaAluno = aluno ? aluno.turma : (faturasAluno[0]?.turma || '--');
-            const respAluno = aluno ? aluno.responsavel : (faturasAluno[0]?.responsavel || '--');
-            const diaVenc = aluno ? aluno.diaVencimento : 10;
-            const estaAtivo = aluno ? Boolean(aluno.ativo) : true;
-
             document.getElementById('faturaAlunoTitulo').innerText = `Faturas do Aluno • ${nomeAluno}`;
-            document.getElementById('faturaAlunoSubtitulo').innerText = `Responsável: ${respAluno} • Turma: ${turmaAluno} • Vencimento todo dia ${diaVenc}`;
-
-            const badge = document.getElementById('faturaAlunoBadgeStatus');
-            if (badge) {
-                badge.innerText = estaAtivo ? '● Matrícula Ativa (Gera Mensalmente)' : '■ Baixa Efetuada';
-                badge.className = estaAtivo
-                    ? 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800'
-                    : 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-red-100 text-red-800';
-            }
-
-            const qtdEnviados = faturasAluno.filter(f => f.status !== 'pago' && f.diffDias <= 5).length;
-            const qtdAgendados = faturasAluno.filter(f => f.status !== 'pago' && f.diffDias > 5).length;
-            const qtdAtrasados = faturasAluno.filter(f => f.status !== 'pago' && f.diffDias < 0).length;
-
+            document.getElementById('faturaAlunoSubtitulo').innerText = `Responsável: ${aluno?.responsavel || '--'} • Turma: ${aluno?.turma || '--'} • Vencimento todo dia ${aluno?.diaVencimento || 10}`;
             document.getElementById('faturaResumoQtd').innerText = String(faturasAluno.length);
-            document.getElementById('faturaResumoEnviados').innerText = String(qtdEnviados);
-            document.getElementById('faturaResumoAgendados').innerText = String(qtdAgendados);
-            document.getElementById('faturaResumoAtrasados').innerText = String(qtdAtrasados);
+            document.getElementById('faturaResumoEnviados').innerText = String(faturasAluno.filter(f => f.status !== 'pago' && f.diffDias <= 5).length);
+            document.getElementById('faturaResumoAgendados').innerText = String(faturasAluno.filter(f => f.status !== 'pago' && f.diffDias > 5).length);
+            document.getElementById('faturaResumoAtrasados').innerText = String(faturasAluno.filter(f => f.status !== 'pago' && f.diffDias < 0).length);
 
             const btnGerar = document.getElementById('btnGerarAnoLetivoAluno');
-            if (btnGerar) {
-                btnGerar.onclick = () => {
-                    const res = sincronizarFaturasTodosAlunosPorData(true);
-                    abrirFaturasDoAluno(ra);
-                    renderizarBoletosAutomaticos();
-                    definirStatusBotaoFeedback(`✅ Grade mensal atualizada para ${nomeAluno} (${res.adicionados} nova(s) fatura(s) adicionada(s)).`, 'ok');
-                };
-            }
+            if (btnGerar) btnGerar.onclick = () => { sincronizarFaturasTodosAlunosPorData(true); abrirFaturasDoAluno(ra); renderizarTabelaFinanceiroSincronizada(); renderizarBoletosAutomaticos(); };
 
             const fmtBRL = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-            const tbody = document.getElementById('corpoTabelaFaturasAluno');
-
-            if (faturasAluno.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center text-slate-400">Nenhuma fatura encontrada para este aluno.</td></tr>';
-            } else {
-                tbody.innerHTML = faturasAluno.map(f => {
-                    const regra = descreverRegraEnvioPorData(f);
-                    const valorExibido = f.estagio === 'atrasado_encargos'
-                        ? `<span class="font-black text-red-700 block">${fmtBRL(f.valorAtualizado)}</span><span class="text-[10px] text-red-500">Base ${fmtBRL(f.valorOriginal)} + taxa</span>`
-                        : `<span class="font-bold text-slate-800 block">${fmtBRL(f.valorOriginal)}</span><span class="text-[10px] text-emerald-700">Até venc.: ${fmtBRL(f.valorComDesconto)}</span>`;
-
-                    let sitBadge = '<span class="bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-bold text-[10px]">A Vencer</span>';
-                    if (f.status === 'pago') sitBadge = '<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold text-[10px]">Pago</span>';
-                    else if (f.status === 'atrasado') sitBadge = '<span class="bg-red-100 text-red-800 px-2 py-0.5 rounded font-bold text-[10px]">Atrasado</span>';
-                    else if (f.status === 'emitido_banco') sitBadge = '<span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded font-bold text-[10px]">Boleto Ativado</span>';
-
-                    return `<tr class="hover:bg-slate-50">
-                        <td class="px-3.5 py-2.5 font-mono font-bold text-slate-800">${f.competencia}</td>
-                        <td class="px-3.5 py-2.5 text-center font-mono text-slate-600">${f.dataEmissao || '--/--/----'}</td>
-                        <td class="px-3.5 py-2.5 text-center font-mono font-bold text-marinho">${f.vencimento}</td>
-                        <td class="px-3.5 py-2.5">
-                            <span class="inline-block px-2 py-0.5 rounded-full font-bold text-[10px] ${regra.cor}">${regra.tag}</span>
-                            <span class="block text-[10px] text-slate-500 mt-0.5">${regra.detalhe}</span>
-                        </td>
-                        <td class="px-3.5 py-2.5 text-right">${valorExibido}</td>
-                        <td class="px-3.5 py-2.5 text-center">${sitBadge}</td>
-                        <td class="px-3.5 py-2.5 text-right space-x-1 whitespace-nowrap">
-                            ${f.status !== 'pago' ? `<button type="button" onclick="darBaixaBoletoPago('${f.id}'); abrirFaturasDoAluno('${ra}');" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2 py-1 rounded text-[10px] font-bold">Pago</button>` : ''}
-                            <button type="button" onclick="abrirBoletoModeloDemo('${f.id}')" class="bg-marinho hover:bg-blue-900 text-white px-2 py-1 rounded text-[10px] font-bold">Boleto</button>
-                        </td>
-                    </tr>`;
-                }).join('');
-            }
-
+            document.getElementById('corpoTabelaFaturasAluno').innerHTML = faturasAluno.map(f => {
+                const regra = descreverRegraEnvioPorData(f);
+                return `<tr class="hover:bg-slate-50">
+                    <td class="px-3.5 py-2.5 font-mono font-bold text-slate-800">${f.competencia}</td>
+                    <td class="px-3.5 py-2.5 text-center font-mono text-slate-600">${f.dataEmissao || '--/--/----'}</td>
+                    <td class="px-3.5 py-2.5 text-center font-mono font-bold text-marinho">${f.vencimento}</td>
+                    <td class="px-3.5 py-2.5"><span class="inline-block px-2 py-0.5 rounded-full font-bold text-[10px] ${regra.cor}">${regra.tag}</span><span class="block text-[10px] text-slate-500 mt-0.5">${regra.detalhe}</span></td>
+                    <td class="px-3.5 py-2.5 text-right font-bold text-slate-800">${fmtBRL(f.estagio === 'atrasado_encargos' ? f.valorAtualizado : f.valorOriginal)}</td>
+                    <td class="px-3.5 py-2.5 text-center font-bold text-[10px] uppercase">${f.status}</td>
+                    <td class="px-3.5 py-2.5 text-right space-x-1 whitespace-nowrap">
+                        ${f.status !== 'pago' ? `<button type="button" onclick="darBaixaBoletoPago('${f.id}'); abrirFaturasDoAluno('${ra}');" class="bg-emerald-600 text-white px-2 py-1 rounded text-[10px] font-bold">Pago</button>` : ''}
+                        <button type="button" onclick="abrirBoletoModeloDemo('${f.id}')" class="bg-marinho text-white px-2 py-1 rounded text-[10px] font-bold">Boleto</button>
+                    </td>
+                </tr>`;
+            }).join('');
             modal.classList.remove('hidden');
         }
 
-        function fecharModalFaturasAluno() {
-            const modal = document.getElementById('modalFaturasAluno');
-            if (modal) modal.classList.add('hidden');
-        }
+        function fecharModalFaturasAluno() { document.getElementById('modalFaturasAluno')?.classList.add('hidden'); }
 
-        window.abrirFaturasDoAluno = abrirFaturasDoAluno;
-        window.fecharModalFaturasAluno = fecharModalFaturasAluno;
-        window.sincronizarFaturasTodosAlunosPorData = sincronizarFaturasTodosAlunosPorData;
-
-    
-        // =====================================================================
-        // INTEGRAÇÃO EVOLUTION API + WORKFLOW N8N
-        // =====================================================================
-        const WORKFLOW_N8N_BOLETO_JSON = "{\n  \"name\": \"Peniel - Boleto Asaas Sandbox + Evolution API\",\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"httpMethod\": \"POST\",\n        \"path\": \"asaas-boleto-sandbox\",\n        \"responseMode\": \"responseNode\",\n        \"options\": {}\n      },\n      \"id\": \"webhook-asaas-boleto\",\n      \"name\": \"Webhook Boleto\",\n      \"type\": \"n8n-nodes-base.webhook\",\n      \"typeVersion\": 2,\n      \"position\": [\n        240,\n        300\n      ]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"={{ $json.body.asaasBaseUrl || 'https://api-sandbox.asaas.com/v3' }}/payments\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            {\n              \"name\": \"Content-Type\",\n              \"value\": \"application/json\"\n            },\n            {\n              \"name\": \"access_token\",\n              \"value\": \"={{ $json.body.asaasApiKey || $json.headers['x-asaas-access-token'] }}\"\n            }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify($json.body.paymentPayload) }}\",\n        \"options\": {}\n      },\n      \"id\": \"http-asaas-payment\",\n      \"name\": \"Asaas Criar Boleto\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [\n        520,\n        300\n      ]\n    },\n    {\n      \"parameters\": {\n        \"method\": \"POST\",\n        \"url\": \"={{ $('Webhook Boleto').item.json.body.evolution.baseUrl }}/message/sendText/{{ $('Webhook Boleto').item.json.body.evolution.instance }}\",\n        \"sendHeaders\": true,\n        \"headerParameters\": {\n          \"parameters\": [\n            {\n              \"name\": \"Content-Type\",\n              \"value\": \"application/json\"\n            },\n            {\n              \"name\": \"apikey\",\n              \"value\": \"={{ $('Webhook Boleto').item.json.body.evolution.apiKey }}\"\n            }\n          ]\n        },\n        \"sendBody\": true,\n        \"specifyBody\": \"json\",\n        \"jsonBody\": \"={{ JSON.stringify({ number: '5521999999999', text: 'Boleto ' + $('Webhook Boleto').item.json.body.boleto.id + ' emitido! Venc.: ' + $('Webhook Boleto').item.json.body.boleto.vencimento + ' | Link: ' + ($json.bankSlipUrl || $json.invoiceUrl || '') }) }}\",\n        \"options\": {}\n      },\n      \"id\": \"http-evolution-whatsapp\",\n      \"name\": \"Evolution Enviar WhatsApp\",\n      \"type\": \"n8n-nodes-base.httpRequest\",\n      \"typeVersion\": 4.2,\n      \"position\": [\n        800,\n        300\n      ]\n    },\n    {\n      \"parameters\": {\n        \"respondWith\": \"json\",\n        \"responseBody\": \"={{ JSON.stringify({ id: $('Asaas Criar Boleto').item.json.id, bankSlipUrl: $('Asaas Criar Boleto').item.json.bankSlipUrl || $('Asaas Criar Boleto').item.json.invoiceUrl || '', nossoNumero: $('Asaas Criar Boleto').item.json.nossoNumero || '' }) }}\",\n        \"options\": {}\n      },\n      \"id\": \"respond-webhook\",\n      \"name\": \"Responder Financeiro\",\n      \"type\": \"n8n-nodes-base.respondToWebhook\",\n      \"typeVersion\": 1.1,\n      \"position\": [\n        1080,\n        300\n      ]\n    }\n  ],\n  \"connections\": {\n    \"Webhook Boleto\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Asaas Criar Boleto\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Asaas Criar Boleto\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Evolution Enviar WhatsApp\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Evolution Enviar WhatsApp\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Responder Financeiro\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    }\n  },\n  \"settings\": {}\n}";
+        const WORKFLOW_N8N_BOLETO_JSON = JSON.stringify({
+            name: 'Peniel - Boleto Asaas Sandbox + Evolution API',
+            nodes: [
+                { parameters: { httpMethod: 'POST', path: 'asaas-boleto-sandbox', responseMode: 'responseNode', options: {} }, id: 'webhook-asaas-boleto', name: 'Webhook Boleto', type: 'n8n-nodes-base.webhook', typeVersion: 2, position: [240, 300] },
+                { parameters: { method: 'POST', url: "={{ $json.body.asaasBaseUrl || 'https://api-sandbox.asaas.com/v3' }}/payments", sendHeaders: true, headerParameters: { parameters: [{ name: 'Content-Type', value: 'application/json' }, { name: 'access_token', value: "={{ $json.body.asaasApiKey || $json.headers['x-asaas-access-token'] }}" }] }, sendBody: true, specifyBody: 'json', jsonBody: '={{ JSON.stringify($json.body.paymentPayload) }}', options: {} }, id: 'http-asaas-payment', name: 'Asaas Criar Boleto', type: 'n8n-nodes-base.httpRequest', typeVersion: 4.2, position: [520, 300] },
+                { parameters: { respondWith: 'json', responseBody: "={{ JSON.stringify({ id: $('Asaas Criar Boleto').item.json.id, bankSlipUrl: $('Asaas Criar Boleto').item.json.bankSlipUrl || $('Asaas Criar Boleto').item.json.invoiceUrl || '' }) }}", options: {} }, id: 'respond-webhook', name: 'Responder Financeiro', type: 'n8n-nodes-base.respondToWebhook', typeVersion: 1.1, position: [800, 300] }
+            ],
+            connections: {
+                'Webhook Boleto': { main: [[{ node: 'Asaas Criar Boleto', type: 'main', index: 0 }]] },
+                'Asaas Criar Boleto': { main: [[{ node: 'Responder Financeiro', type: 'main', index: 0 }]] }
+            }
+        }, null, 2);
 
         function obterConfigEvolution() {
             const salvo = JSON.parse(localStorage.getItem('peniel_config_evolution') || '{}');
-            return {
-                baseUrl: salvo.baseUrl || 'http://localhost:8080',
-                instance: salvo.instance || 'peniel-financeiro',
-                apiKey: salvo.apiKey || ''
-            };
+            return { baseUrl: salvo.baseUrl || 'http://localhost:8080', instance: salvo.instance || 'peniel-financeiro', apiKey: salvo.apiKey || '' };
         }
-
         function salvarConfigEvolution() {
-            const u = document.getElementById('evoBaseUrl');
-            const i = document.getElementById('evoInstance');
-            const k = document.getElementById('evoApiKey');
             const cfg = {
-                baseUrl: u ? u.value.trim().replace(/\/+$/, '') : 'http://localhost:8080',
-                instance: i ? i.value.trim() : 'peniel-financeiro',
-                apiKey: k ? k.value.trim() : ''
+                baseUrl: (document.getElementById('evoBaseUrl')?.value || 'http://localhost:8080').trim().replace(/\/+$/, ''),
+                instance: (document.getElementById('evoInstance')?.value || 'peniel-financeiro').trim(),
+                apiKey: (document.getElementById('evoApiKey')?.value || '').trim()
             };
             localStorage.setItem('peniel_config_evolution', JSON.stringify(cfg));
         }
-
         function copiarWorkflowN8nJson() {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(WORKFLOW_N8N_BOLETO_JSON).catch(() => {});
-            }
-            definirStatusBotaoFeedback('📋 JSON do workflow n8n (Webhook + Asaas + Evolution API) copiado para importar no n8n!', 'ok');
+            navigator.clipboard?.writeText(WORKFLOW_N8N_BOLETO_JSON).catch(() => {});
+            definirStatusBotaoFeedback('📋 JSON do workflow n8n copiado para a área de transferência.', 'ok');
         }
 
+        function inicializarModuloRecorrenciaSeguro() {
+            semearCenariosAutomaticosRegua();
+            sincronizarOrigemMatriculas();
+            const sel = document.getElementById('seletorBancoModelo');
+            if (sel) sel.value = obterBancoModeloAtual().raw;
+            const cfgAsaas = obterConfigAsaas();
+            if (document.getElementById('asaasAmbiente')) document.getElementById('asaasAmbiente').value = cfgAsaas.ambiente;
+            if (document.getElementById('asaasEndpointCustom')) document.getElementById('asaasEndpointCustom').value = cfgAsaas.endpointUrl;
+            if (document.getElementById('asaasApiKey')) document.getElementById('asaasApiKey').value = cfgAsaas.apiKey;
+            const cfgEvo = obterConfigEvolution();
+            if (document.getElementById('evoBaseUrl')) document.getElementById('evoBaseUrl').value = cfgEvo.baseUrl;
+            if (document.getElementById('evoInstance')) document.getElementById('evoInstance').value = cfgEvo.instance;
+            if (document.getElementById('evoApiKey')) document.getElementById('evoApiKey').value = cfgEvo.apiKey;
+            salvarConfigAsaas();
+            executarCicloMensalTodosAtivos(false);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', inicializarModuloRecorrenciaSeguro);
+        } else {
+            inicializarModuloRecorrenciaSeguro();
+        }
+        window.addEventListener('load', () => {
+            sincronizarOrigemMatriculas();
+            renderizarTabelaFinanceiroSincronizada();
+            renderizarPainelAlunosRecorrencia();
+            renderizarBoletosAutomaticos();
+        });
     </script>
 </body>
 </html>
