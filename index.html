@@ -175,7 +175,7 @@
                 <div class="flex justify-between items-start"><h3 class="text-slate-600 text-[10px] sm:text-xs font-bold uppercase tracking-wider">Alunos na Escola</h3><span class="text-blue-600 text-sm font-bold">↗</span></div>
                 <div class="text-lg sm:text-xl font-black text-slate-900 mt-1" id="kpi-alunos">342 <span class="text-[11px] font-semibold text-emerald-700 block sm:inline">de 350</span></div>
             </a>
-            <a href="presenca.html" class="block bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm border-l-4 border-l-orange-500 hover:-translate-y-0.5 hover:shadow-md">
+            <a id="card-faltas-hoje" href="presenca.html" onclick="navegarParaPresenca(event)" class="block bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm border-l-4 border-l-orange-500 hover:-translate-y-0.5 hover:shadow-md cursor-pointer">
                 <div class="flex justify-between items-start"><h3 class="text-slate-600 text-[10px] sm:text-xs font-bold uppercase tracking-wider">Faltas Hoje</h3><span class="text-orange-600 text-sm font-bold">↗</span></div>
                 <div class="text-lg sm:text-xl font-black text-slate-900 mt-1" id="kpi-faltas">8 <span class="text-[11px] font-semibold text-slate-500 block sm:inline">alunos</span></div>
             </a>
@@ -505,6 +505,28 @@
             toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
         }
 
+        function navegarParaPresenca(event) {
+            if (event) {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+                    return;
+                }
+                event.preventDefault();
+            }
+            const alvo = 'presenca.html';
+            fetch(alvo, { method: 'HEAD' })
+                .then(resp => {
+                    if (resp && resp.ok) {
+                        window.location.href = alvo;
+                    } else {
+                        mostrarToast('Página presenca.html ainda não encontrada nesta pasta. Abrindo Notas/Frequência...', '📋');
+                        setTimeout(() => { window.location.href = 'notas.html'; }, 800);
+                    }
+                })
+                .catch(() => {
+                    window.location.href = alvo;
+                });
+        }
+
         function atualizarBadgeConexao(online) {
             const el = document.getElementById('status-conexao-db');
             if (!el) return;
@@ -585,7 +607,6 @@
         function lerDadosLocaisErp(unidadeAtiva = 'Matriz') {
             let alunosMat = [];
             let alunosRec = [];
-            let fichasDet = {};
             let parcelas = [];
             let boletos = [];
             let presencas = [];
@@ -594,7 +615,6 @@
 
             try { alunosMat = JSON.parse(localStorage.getItem('peniel_alunos') || '[]'); } catch (_) { alunosMat = []; }
             try { alunosRec = JSON.parse(localStorage.getItem('peniel_alunos_recorrencia') || '[]'); } catch (_) { alunosRec = []; }
-            try { fichasDet = JSON.parse(localStorage.getItem('peniel_banco_fichas_detalhadas') || '{}'); } catch (_) { fichasDet = {}; }
             try { parcelas = JSON.parse(localStorage.getItem('peniel_mensalidades') || '[]'); } catch (_) { parcelas = []; }
             try { boletos = JSON.parse(localStorage.getItem('peniel_boletos_automaticos') || '[]'); } catch (_) { boletos = []; }
             try { presencas = JSON.parse(localStorage.getItem('peniel_presencas') || '[]'); } catch (_) { presencas = []; }
@@ -613,20 +633,16 @@
 
             const matFiltrados = filtrarUnidade(alunosMat).filter(a => a && a.status !== 'Inativo' && a.status !== 'Cancelado');
             const recFiltrados = filtrarUnidade(alunosRec).filter(a => a && a.ativo !== false);
-            const fichasArray = Object.values(fichasDet || {}).filter(f => f && f.status !== 'Inativo' && f.status !== 'Cancelado');
-            const fichasFiltradas = fichasArray.filter(f => !f.unidade || String(f.unidade) === String(unidadeAtiva));
 
-            const idsUnicos = new Set();
-            [...matFiltrados, ...recFiltrados, ...fichasFiltradas].forEach(a => {
+            // Fonte oficial de matriculados: prioriza peniel_alunos (turmas/matrículas)
+            const baseOficialAlunos = matFiltrados.length > 0 ? matFiltrados : recFiltrados;
+            const chavesMatriculados = new Set();
+            baseOficialAlunos.forEach(a => {
                 const chave = String(a.ra || a.id || a.nome || '').trim().toLowerCase();
-                if (chave) idsUnicos.add(chave);
+                if (chave) chavesMatriculados.add(chave);
             });
 
-            const totalAlunosLocal = Math.max(
-                matFiltrados.length,
-                recFiltrados.length,
-                idsUnicos.size
-            );
+            const totalAlunosLocal = chavesMatriculados.size > 0 ? chavesMatriculados.size : baseOficialAlunos.length;
 
             const cobrancas = filtrarUnidade(Array.isArray(boletos) && boletos.length > 0 ? boletos : (Array.isArray(parcelas) ? parcelas : []));
             let pago = 0, atraso = 0, pendente = 0, valorAberto = 0;
