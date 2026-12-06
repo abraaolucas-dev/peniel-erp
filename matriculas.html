@@ -23,10 +23,8 @@
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col md:flex-row overflow-x-hidden">
 
-    <!-- Overlay Mobile -->
     <div id="overlay-mobile" onclick="toggleMenuMobile()" class="fixed inset-0 bg-slate-950/75 z-[95] hidden md:hidden backdrop-blur-sm transition-opacity"></div>
 
-    <!-- Menu Lateral -->
     <aside id="menu-lateral" class="fixed md:sticky left-0 top-0 w-72 md:w-64 bg-marinho text-white flex-col h-screen z-[100] transform -translate-x-full md:translate-x-0 transition-all duration-300 flex shrink-0 shadow-2xl md:shadow-none border-r-4 border-laranja md:border-r-0">
         <div class="p-6 flex justify-between items-center shrink-0 border-b border-white/10 bg-black/15">
             <div>
@@ -41,10 +39,10 @@
         <nav class="flex-1 px-3 space-y-1.5 mt-3 overflow-y-auto pb-6">
             <div class="text-[10px] font-bold text-blue-300/70 uppercase tracking-widest mb-1 mt-3 px-3">Geral</div>
             <a href="index.html" class="block px-4 py-2.5 text-blue-100 hover:bg-white/10 rounded-xl font-medium transition">📈 Dashboard</a>
-            
+
             <div class="text-[10px] font-bold text-blue-300/70 uppercase tracking-widest mb-1 mt-5 px-3">Captação</div>
             <a href="painel.html" class="block px-4 py-2.5 text-blue-100 hover:bg-white/10 rounded-xl font-medium transition">📥 Leads Typebot</a>
-            
+
             <div class="text-[10px] font-bold text-blue-300/70 uppercase tracking-widest mb-1 mt-5 px-3">Secretaria</div>
             <a href="matriculas.html" class="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-laranja to-orange-500 rounded-xl font-bold text-white shadow-md">
                 <span>📝 Matrículas & Turmas</span>
@@ -53,7 +51,8 @@
             <a href="fichas.html" class="block px-4 py-2.5 text-blue-100 hover:bg-white/10 rounded-xl font-medium transition">👥 Fichas (Alunos/Pais)</a>
             <a href="rematricula.html" class="block px-4 py-2.5 text-blue-100 hover:bg-white/10 rounded-xl font-medium transition">🔄 Rematrícula</a>
 
-            <div class="text-[10px] font-bold text-blue-300/70 uppercase tracking-widest mb-1 mt-5 px-3">Acadêmico</div>
+            <div class="text-[10px] font-bold text-blue-300/70 uppercase tracking-widest mb-1 mt-5 px-3">Académico</div>
+            <a href="presenca.html" class="block px-4 py-2.5 text-blue-100 hover:bg-white/10 rounded-xl font-medium transition">📋 Lista de Presença</a>
             <a href="calendario.html" class="block px-4 py-2.5 text-blue-100 hover:bg-white/10 rounded-xl font-medium transition">📅 Calendário e Equipe</a>
             <a href="notas.html" class="block px-4 py-2.5 text-blue-100 hover:bg-white/10 rounded-xl font-medium transition">📊 Notas e Avaliações</a>
 
@@ -61,7 +60,7 @@
             <a href="financeiro.html" class="block px-4 py-2.5 text-blue-100 hover:bg-white/10 rounded-xl font-medium transition">💰 Gestão Financeira</a>
             <a href="configuracoes.html" class="block px-4 py-2.5 text-blue-100 hover:bg-white/10 rounded-xl font-medium transition">⚙️ Configurações / ADM</a>
         </nav>
-        
+
         <div class="p-4 border-t border-white/10 bg-black/20 shrink-0">
             <button type="button" onclick="sairDoSistema()" class="w-full flex items-center justify-center gap-2 bg-red-600/80 hover:bg-red-600 text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-sm transition">
                 🚪 Sair do Sistema
@@ -74,32 +73,29 @@
         <span id="toast-matriculas-texto">Operação concluída</span>
     </div>
 
-    <!-- Área Principal -->
     <main class="flex-1 p-3 sm:p-5 md:p-8 flex flex-col gap-5 w-full max-w-full overflow-x-hidden">
-        
-        <!-- Header -->
+
         <header class="flex flex-col md:flex-row justify-between items-start md:items-center bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm gap-4">
             <div class="flex items-center gap-3">
                 <button type="button" onclick="toggleMenuMobile()" class="md:hidden bg-slate-100 text-marinho p-2.5 rounded-lg text-xl hover:bg-slate-200 transition active:scale-95 shadow-sm">☰</button>
                 <div>
                     <div class="flex items-center gap-2 mb-0.5">
-                        <span class="bg-blue-100 text-marinho text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Gestão Acadêmica</span>
+                        <span class="bg-blue-100 text-marinho text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Gestão Académica</span>
                         <span id="badge-total-geral-escola" class="bg-slate-100 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Total Escola: -- alunos</span>
                     </div>
                     <h2 class="font-heading text-xl sm:text-2xl font-bold text-slate-800">Turmas, Matrículas e Avaliação por Ciclo</h2>
-                    <p class="text-xs text-slate-500">Controle geral de alunos, turmas, relatórios qualitativos e notas.</p>
+                    <p class="text-xs text-slate-500">Controlo geral de alunos, turmas, relatórios qualitativos e notas.</p>
                 </div>
             </div>
-            
+
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto">
-                <span id="status-sync-matriculas" class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl text-center">⏳ Sincronizando...</span>
+                <span id="status-sync-matriculas" class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl text-center">⏳ A sincronizar...</span>
                 <button type="button" onclick="abrirModalNovaMatricula()" class="bg-laranja hover:bg-orange-600 text-white px-4 py-2.5 rounded-xl font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5 whitespace-nowrap">
                     ➕ Nova Matrícula Completa
                 </button>
             </div>
         </header>
 
-        <!-- ABAS DE NAVEGAÇÃO POR SEGMENTO / TURMA -->
         <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm overflow-x-auto hide-scrollbar flex gap-2">
             <button type="button" onclick="mudarTurmaMatricula('todas')" id="btn-todas" class="px-4 py-2.5 rounded-xl font-bold text-xs transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200">🌟 Todos (<span id="count-todas">0</span>)</button>
             <button type="button" onclick="mudarTurmaMatricula('maternal1')" id="btn-maternal1" class="px-4 py-2.5 rounded-xl font-bold text-xs transition whitespace-nowrap bg-marinho text-white shadow-sm">🧸 Maternal 1 (<span id="count-maternal1">0</span>)</button>
@@ -109,9 +105,7 @@
             <button type="button" onclick="mudarTurmaMatricula('fundamental1')" id="btn-fundamental1" class="px-4 py-2.5 rounded-xl font-bold text-xs transition whitespace-nowrap bg-slate-100 text-slate-600 hover:bg-slate-200">📚 Fundamental (<span id="count-fundamental1">0</span>)</button>
         </div>
 
-        <!-- PAINEL DA TURMA SELECIONADA -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col flex-1">
-            
             <div class="p-4 sm:p-5 border-b border-slate-100 bg-slate-50/70 flex flex-wrap justify-between items-center gap-3">
                 <div>
                     <h3 class="font-bold text-slate-800 text-base" id="titulo-turma-atual">Maternal 1 — Unidade Matriz</h3>
@@ -139,13 +133,13 @@
         </div>
     </main>
 
-    <!-- MODAL: BOLETIM ACADÊMICO ANUAL EDITÁVEL (4 TRIMESTRES) -->
+    <!-- MODAL: BOLETIM ACADÉMICO ANUAL EDITÁVEL -->
     <div id="modalBoletimAnual" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden flex justify-center items-center z-[140] p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl flex flex-col overflow-hidden my-auto max-h-[95vh]">
             <div class="p-5 bg-marinho text-white flex justify-between items-center shrink-0">
                 <div>
-                    <span class="text-[10px] font-bold bg-laranja text-white px-2 py-0.5 rounded uppercase">Boletim Acadêmico Anual (Editável)</span>
-                    <h3 class="font-bold text-lg font-heading mt-1" id="boletim-nome-aluno">Desempenho Acadêmico: --</h3>
+                    <span class="text-[10px] font-bold bg-laranja text-white px-2 py-0.5 rounded uppercase">Boletim Académico Anual (Editável)</span>
+                    <h3 class="font-bold text-lg font-heading mt-1" id="boletim-nome-aluno">Desempenho Académico: --</h3>
                 </div>
                 <button type="button" onclick="fecharModalBoletim()" class="text-white hover:text-red-300 font-bold text-2xl leading-none">&times;</button>
             </div>
@@ -157,7 +151,7 @@
                         <p class="text-xs text-slate-500 mt-0.5">Ano Letivo: <strong id="boletim-ano-letivo" class="text-slate-800">2027</strong></p>
                     </div>
                     <div class="text-right">
-                        <span id="boletim-status-geral" class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold">Digite as notas para calcular</span>
+                        <span id="boletim-status-geral" class="bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold">Insira as notas para calcular</span>
                     </div>
                 </div>
 
@@ -187,7 +181,7 @@
 
             <div class="p-4 border-t border-slate-200 bg-white flex justify-end gap-2 shrink-0">
                 <button type="button" onclick="fecharModalBoletim()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">Cancelar</button>
-                <button type="button" onclick="salvarNotasBoletim()" class="px-5 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl text-xs shadow-md transition">💾 Salvar e Recalcular Média</button>
+                <button type="button" onclick="salvarNotasBoletim()" class="px-5 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl text-xs shadow-md transition">💾 Guardar e Recalcular Média</button>
             </div>
         </div>
     </div>
@@ -226,7 +220,7 @@
 
             <div class="p-4 border-t border-slate-200 bg-white flex justify-end gap-2 shrink-0">
                 <button type="button" onclick="fecharModalAvaliacaoInfantil()" class="px-4 py-2 bg-slate-200 text-slate-700 font-bold rounded-xl text-xs">Cancelar</button>
-                <button type="button" onclick="salvarAvaliacaoInfantil()" class="px-5 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl text-xs shadow-md transition">✅ Salvar e Publicar</button>
+                <button type="button" onclick="salvarAvaliacaoInfantil()" class="px-5 py-2 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl text-xs shadow-md transition">✅ Guardar e Publicar</button>
             </div>
         </div>
     </div>
@@ -256,7 +250,7 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block font-bold text-slate-700 mb-1">Status da Matrícula</label>
+                        <label class="block font-bold text-slate-700 mb-1">Estado da Matrícula</label>
                         <select id="editAlunoStatus" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs bg-white font-bold">
                             <option value="Ativo">Ativo</option>
                             <option value="Trancado">Trancado</option>
@@ -275,7 +269,7 @@
             </div>
             <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end gap-2">
                 <button type="button" onclick="fecharModalEditarAluno()" class="px-4 py-2 bg-white border border-slate-300 text-slate-600 font-bold rounded-xl text-xs">Cancelar</button>
-                <button type="button" onclick="salvarEdicaoAluno()" class="bg-marinho text-white px-5 py-2 rounded-xl font-bold text-xs shadow-sm">💾 Salvar Alterações</button>
+                <button type="button" onclick="salvarEdicaoAluno()" class="bg-marinho text-white px-5 py-2 rounded-xl font-bold text-xs shadow-sm">💾 Guardar Alterações</button>
             </div>
         </div>
     </div>
@@ -337,7 +331,7 @@
                             <input type="text" id="matRespTel" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono" placeholder="(21) 90000-0000">
                         </div>
                         <div class="sm:col-span-2">
-                            <label class="block font-bold text-slate-700 mb-1">E-mail de Contato</label>
+                            <label class="block font-bold text-slate-700 mb-1">E-mail de Contacto</label>
                             <input type="email" id="matRespEmail" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs" placeholder="responsavel@email.com">
                         </div>
                     </div>
@@ -456,7 +450,7 @@
                     body: JSON.stringify(payload)
                 });
             } catch {
-                // Mantém persistência local sem interromper o fluxo do usuário
+                // Mantém persistência local sem interromper o fluxo
             }
         }
 
@@ -605,6 +599,7 @@
         function sincronizarCachesEListaAlunos(baseObj) {
             const lista = Object.values(baseObj);
             localStorage.setItem('peniel_fichas_alunos_cache', JSON.stringify(lista));
+            localStorage.setItem('peniel_alunos', JSON.stringify(lista));
             localStorage.setItem('peniel_matriculas_cache', JSON.stringify(lista.map(a => ({
                 ra: a.ra,
                 aluno_ra: a.ra,
@@ -616,6 +611,23 @@
                 anoLetivo: a.anoLetivo || localStorage.getItem('peniel_ano_letivo') || '2027',
                 status: a.status || 'Ativo'
             }))));
+        }
+
+        function sincronizarMensalidadesComBoletos(listaBoletos) {
+            if (!Array.isArray(listaBoletos) || listaBoletos.length === 0) return;
+            const parcelasMapeadas = listaBoletos.map((b, idx) => ({
+                id: b.id || `PARC-${idx + 1}`,
+                raAluno: b.raAluno || '',
+                aluno: b.nomeAluno || '',
+                responsavel: b.responsavel || '',
+                telefone: b.telefoneResponsavel || '',
+                turma: b.turma || '',
+                referencia: b.referencia || `Parcela ${b.parcela || idx + 1}`,
+                vencimento: b.vencimento || '',
+                valor: Number(b.valorComDesconto ?? b.valorOriginal ?? 0),
+                status: String(b.status || 'pendente').toLowerCase()
+            }));
+            localStorage.setItem('peniel_mensalidades', JSON.stringify(parcelasMapeadas));
         }
 
         function inicializarCicloEscolarAluno(aluno, baseNotasAtual = null) {
@@ -857,7 +869,9 @@
         }
 
         function sairDoSistema() {
-            if (confirm("Deseja encerrar sua sessão?")) { window.location.href = 'login.html'; }
+            localStorage.removeItem('peniel_modo_gestor');
+            localStorage.removeItem('peniel_sessao_ativa');
+            window.location.href = 'login.html';
         }
 
         function obterBancoGeralAlunos() {
@@ -932,7 +946,7 @@
             const base = obterBancoGeralAlunos();
             const cicloBanco = JSON.parse(localStorage.getItem('peniel_ciclo_escolar_alunos') || '{}');
             const busca = document.getElementById('buscaMatricula').value.toLowerCase();
-            
+
             const filtrados = Object.values(base).filter(aluno => {
                 const tc = normalizarTurmaChave(aluno.turmaChave || aluno.turma);
                 const matchTurma = (turmaAtual === 'todas' || tc === turmaAtual);
@@ -950,7 +964,7 @@
                 const ciclo = cicloBanco[aluno.ra] || {};
                 const tr = document.createElement('tr');
                 tr.className = "hover:bg-slate-50 transition";
-                
+
                 const acaoPrincipal = tc === 'fundamental1'
                     ? `<button type="button" onclick="abrirBoletimAnual('${aluno.ra}')" class="bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 px-3 py-1.5 rounded-lg font-bold text-xs transition">📊 Notas</button>`
                     : `<button type="button" onclick="abrirModalInfantil('${aluno.ra}')" class="bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100 px-3 py-1.5 rounded-lg font-bold text-xs transition">📝 Relatório</button>`;
@@ -991,7 +1005,7 @@
             alunoEditandoNotasRa = ra;
             const aluno = obterBancoGeralAlunos()[ra];
             if (!aluno) return;
-            document.getElementById('boletim-nome-aluno').innerText = `Desempenho Acadêmico: ${aluno.nome}`;
+            document.getElementById('boletim-nome-aluno').innerText = `Desempenho Académico: ${aluno.nome}`;
             document.getElementById('boletim-ra').innerText = aluno.ra;
             document.getElementById('boletim-ano-letivo').innerText = aluno.anoLetivo || localStorage.getItem('peniel_ano_letivo') || '2027';
             renderizarTabelaBoletimEditable(ra);
@@ -1016,7 +1030,7 @@
                     totalDisciplinasAvaliadas++;
                 }
 
-                let situacaoHtml = '<span class="bg-slate-100 text-slate-500 px-2 py-0.5 rounded font-bold">Aguardando</span>';
+                let situacaoHtml = '<span class="bg-slate-100 text-slate-500 px-2 py-0.5 rounded font-bold">A aguardar</span>';
                 if (mediaAnual !== '--') {
                     situacaoHtml = parseFloat(mediaAnual) >= 7.0
                         ? '<span class="bg-green-100 text-green-700 px-2 py-0.5 rounded font-bold">Aprovado</span>'
@@ -1048,7 +1062,7 @@
                 statusGeralEl.innerText = `Média Geral: ${mediaGeralAno.toFixed(1)} — ${mediaGeralAno >= 7.0 ? 'Aprovado' : 'Em Recuperação'}`;
             } else {
                 statusGeralEl.className = 'bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold';
-                statusGeralEl.innerText = 'Digite as notas para calcular o desempenho';
+                statusGeralEl.innerText = 'Insira as notas para calcular o desempenho';
             }
         }
 
@@ -1090,7 +1104,7 @@
             }
             renderizarTabelaBoletimEditable(alunoEditandoNotasRa);
             renderizarTabelaAlunos();
-            notificarMatricula('Notas salvas, médias recalculadas e ciclo escolar atualizado!');
+            notificarMatricula('Notas guardadas, médias recalculadas e ciclo escolar atualizado!');
         }
 
         function fecharModalBoletim() { document.getElementById('modalBoletimAnual').classList.add('hidden'); }
@@ -1125,7 +1139,7 @@
                 base[ra].historico.unshift({
                     data: new Date().toLocaleDateString('pt-BR'),
                     titulo: 'Atualização Cadastral / Turma',
-                    desc: `Dados atualizados na secretaria • Turma: ${base[ra].turma} • Status: ${base[ra].status}.`
+                    desc: `Dados atualizados na secretaria • Turma: ${base[ra].turma} • Estado: ${base[ra].status}.`
                 });
                 salvarBancoGeralAlunos(base);
                 inicializarCicloEscolarAluno(base[ra]);
@@ -1194,7 +1208,7 @@
                 persistirAlunoMatriculaSupabase(base[alunoEditandoRa]);
             }
             fecharModalAvaliacaoInfantil();
-            notificarMatricula('Relatório e fotos salvos e sincronizados com a ficha e o ciclo!');
+            notificarMatricula('Relatório e fotos guardados e sincronizados com a ficha e o ciclo!');
         }
 
         function abrirModalNovaMatricula() {
@@ -1224,9 +1238,10 @@
             }
             document.getElementById('modalNovaMatricula').classList.remove('hidden');
         }
+
         function fecharModalNovaMatricula() { document.getElementById('modalNovaMatricula').classList.add('hidden'); }
 
-        function gerarBoletosParaAluno(alunoObj, cpfResp, emailResp) {
+        function gerarBoletosParaAluno(alunoObj, cpfResp, emailResp, valorCustomizado = null) {
             const chaveBoletos = 'peniel_boletos_automaticos';
             const listaBoletos = JSON.parse(localStorage.getItem(chaveBoletos) || '[]');
             const regrasTurma = {
@@ -1236,17 +1251,20 @@
                 pre2:         { valorBase: 920.00, parcelas: 12, diaVencimento: 10, descontoPontualidadePct: 5, multaPct: 2, jurosMesPct: 1 },
                 fundamental1: { valorBase: 890.00, parcelas: 12, diaVencimento: 10, descontoPontualidadePct: 5, multaPct: 2, jurosMesPct: 1 }
             };
-            const regra = regrasTurma[alunoObj.turmaChave] || { valorBase: 890.00, parcelas: 12, diaVencimento: 10, descontoPontualidadePct: 5, multaPct: 2, jurosMesPct: 1 };
+            const regraBase = regrasTurma[alunoObj.turmaChave] || { valorBase: 890.00, parcelas: 12, diaVencimento: 10, descontoPontualidadePct: 5, multaPct: 2, jurosMesPct: 1 };
+            const valorBaseFinal = (valorCustomizado !== null && !Number.isNaN(valorCustomizado) && valorCustomizado > 0)
+                ? Number(valorCustomizado)
+                : regraBase.valorBase;
             const hoje = new Date();
 
-            for (let i = 0; i < regra.parcelas; i++) {
-                const dataVenc = new Date(hoje.getFullYear(), hoje.getMonth() + i, regra.diaVencimento);
+            for (let i = 0; i < regraBase.parcelas; i++) {
+                const dataVenc = new Date(hoje.getFullYear(), hoje.getMonth() + i, regraBase.diaVencimento);
                 const vencStr = dataVenc.toLocaleDateString('pt-BR');
                 const mesRef = dataVenc.toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' }).replace('.', '');
-                const valorOriginal = regra.valorBase;
-                const valorDesconto = +(valorOriginal * (regra.descontoPontualidadePct / 100)).toFixed(2);
+                const valorOriginal = valorBaseFinal;
+                const valorDesconto = +(valorOriginal * (regraBase.descontoPontualidadePct / 100)).toFixed(2);
                 const valorComDesconto = +(valorOriginal - valorDesconto).toFixed(2);
-                const valorMultaReais = +(valorOriginal * (regra.multaPct / 100)).toFixed(2);
+                const valorMultaReais = +(valorOriginal * (regraBase.multaPct / 100)).toFixed(2);
 
                 listaBoletos.push({
                     id: 'BOL-' + alunoObj.ra + '-' + String(i + 1).padStart(2, '0'),
@@ -1257,15 +1275,15 @@
                     cpfResponsavel: cpfResp,
                     emailResponsavel: emailResp,
                     telefoneResponsavel: alunoObj.paiTel,
-                    parcela: (i + 1) + '/' + regra.parcelas,
+                    parcela: (i + 1) + '/' + regraBase.parcelas,
                     referencia: 'Mensalidade ' + mesRef,
                     vencimento: vencStr,
                     valorOriginal,
-                    descontoPct: regra.descontoPontualidadePct,
+                    descontoPct: regraBase.descontoPontualidadePct,
                     valorComDesconto,
-                    multaPct: regra.multaPct,
+                    multaPct: regraBase.multaPct,
                     valorMultaReais,
-                    jurosMesPct: regra.jurosMesPct,
+                    jurosMesPct: regraBase.jurosMesPct,
                     status: i === 0 ? 'pendente' : 'agendado',
                     linhaDigitavel: '34191.79001 01043.510047 91020.150008 6 ' + Math.floor(10000000000000 + Math.random() * 89999999999999),
                     urlBoleto: '',
@@ -1273,6 +1291,7 @@
                 });
             }
             localStorage.setItem(chaveBoletos, JSON.stringify(listaBoletos));
+            sincronizarMensalidadesComBoletos(listaBoletos);
         }
 
         function salvarMatriculaCompleta() {
@@ -1280,6 +1299,7 @@
             const nascAluno = document.getElementById('matAlunoNasc').value.trim() || '01/01/2021';
             const turmaKey = normalizarTurmaChave(document.getElementById('matTurmaKey').value);
             const anoLetivo = (document.getElementById('matAnoLetivo')?.value || localStorage.getItem('peniel_ano_letivo') || '2027').trim();
+            const valorMensalidadeInput = parseFloat(document.getElementById('valorMensalidade')?.value || '');
             const nomeResp = document.getElementById('matRespNome').value.trim();
             const cpfResp = document.getElementById('matRespCpf').value.trim() || '000.000.000-00';
             const telResp = document.getElementById('matRespTel').value.trim() || '(21) 90000-0000';
@@ -1323,7 +1343,7 @@
                 historico: [{
                     data: new Date().toLocaleDateString('pt-BR'),
                     titulo: 'Efetivação de Matrícula e Ciclo',
-                    desc: `Aluno matriculado na turma ${nomeTurma} (${prefixoAno}); ficha 360° e registros acadêmicos inicializados.`
+                    desc: `Aluno matriculado na turma ${nomeTurma} (${prefixoAno}); ficha 360° e registos académicos inicializados.`
                 }]
             };
 
@@ -1331,27 +1351,30 @@
             salvarBancoGeralAlunos(base);
             inicializarCicloEscolarAluno(novoAluno);
             persistirAlunoMatriculaSupabase(novoAluno);
-            gerarBoletosParaAluno(novoAluno, cpfResp, emailResp);
 
-            const valoresBaseTurma = {
-                maternal1: 950.00,
-                maternal2: 950.00,
-                pre1: 920.00,
-                pre2: 920.00,
-                fundamental1: 890.00
-            };
-            const cobrancasGeradas = window.PenielFinanceiroAuto.gerarCobrancasAluno({
-                id: novoAluno.id || novoAluno.ra,
-                ra: novoAluno.ra,
-                nome: novoAluno.nome,
-                turma: novoAluno.turma,
-                anoLetivo: novoAluno.anoLetivo,
-                valorMensalidade: Number(document.getElementById('valorMensalidade')?.value || valoresBaseTurma[turmaKey] || 890.00),
-                qtdParcelas: Number(document.getElementById('qtdParcelas')?.value || 12),
-                dataCadastro: document.getElementById('dataCadastro')?.value || new Date().toISOString().slice(0, 10),
-                diaVencimento: document.getElementById('diaVencimentoAluno')?.value
-            });
-            console.log('Cobranças automáticas geradas na matrícula:', cobrancasGeradas);
+            const valorBaseCustom = (!Number.isNaN(valorMensalidadeInput) && valorMensalidadeInput > 0) ? valorMensalidadeInput : null;
+            gerarBoletosParaAluno(novoAluno, cpfResp, emailResp, valorBaseCustom);
+
+            if (window.PenielFinanceiroAuto && typeof window.PenielFinanceiroAuto.gerarCobrancasAluno === 'function') {
+                const valoresBaseTurma = {
+                    maternal1: 950.00,
+                    maternal2: 950.00,
+                    pre1: 920.00,
+                    pre2: 920.00,
+                    fundamental1: 890.00
+                };
+                window.PenielFinanceiroAuto.gerarCobrancasAluno({
+                    id: novoAluno.ra,
+                    ra: novoAluno.ra,
+                    nome: novoAluno.nome,
+                    turma: novoAluno.turma,
+                    anoLetivo: novoAluno.anoLetivo,
+                    valorMensalidade: valorBaseCustom || valoresBaseTurma[turmaKey] || 890.00,
+                    qtdParcelas: 12,
+                    dataCadastro: new Date().toISOString().slice(0, 10),
+                    diaVencimento: 10
+                });
+            }
 
             registrarNotificacaoDashboard(`Nova matrícula: ${novoAluno.nome} (${novoAluno.turma})`, 'Agora • Matrículas');
             fecharModalNovaMatricula();
@@ -1362,7 +1385,7 @@
             });
 
             mudarTurmaMatricula(turmaKey);
-            notificarMatricula(`Matrícula efetivada! RA: ${novoRa} • Ficha e ciclo escolar criados.`);
+            notificarMatricula(`Matrícula efetivada! RA: ${novoRa} • Ficha, ciclo escolar e cobranças sincronizados.`);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
