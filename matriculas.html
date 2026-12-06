@@ -596,13 +596,22 @@
             return 'maternal1';
         }
 
+        function notificarConfigAtualizada() {
+            window.dispatchEvent(new CustomEvent('peniel:config-atualizada'));
+        }
+
         function sincronizarCachesEListaAlunos(baseObj) {
-            const lista = Object.values(baseObj);
+            const unidadeAtual = localStorage.getItem('peniel_unidade') || 'Matriz';
+            const lista = Object.values(baseObj).map(a => ({
+                ...a,
+                unidade: a.unidade || unidadeAtual
+            }));
             localStorage.setItem('peniel_fichas_alunos_cache', JSON.stringify(lista));
             localStorage.setItem('peniel_alunos', JSON.stringify(lista));
             localStorage.setItem('peniel_matriculas_cache', JSON.stringify(lista.map(a => ({
                 ra: a.ra,
                 aluno_ra: a.ra,
+                unidade: a.unidade || unidadeAtual,
                 nome: a.nome,
                 aluno_nome: a.nome,
                 turma: a.turma,
@@ -611,12 +620,15 @@
                 anoLetivo: a.anoLetivo || localStorage.getItem('peniel_ano_letivo') || '2027',
                 status: a.status || 'Ativo'
             }))));
+            notificarConfigAtualizada();
         }
 
         function sincronizarMensalidadesComBoletos(listaBoletos) {
             if (!Array.isArray(listaBoletos) || listaBoletos.length === 0) return;
+            const unidadeAtual = localStorage.getItem('peniel_unidade') || 'Matriz';
             const parcelasMapeadas = listaBoletos.map((b, idx) => ({
                 id: b.id || `PARC-${idx + 1}`,
+                unidade: b.unidade || unidadeAtual,
                 raAluno: b.raAluno || '',
                 aluno: b.nomeAluno || '',
                 responsavel: b.responsavel || '',
@@ -628,6 +640,7 @@
                 status: String(b.status || 'pendente').toLowerCase()
             }));
             localStorage.setItem('peniel_mensalidades', JSON.stringify(parcelasMapeadas));
+            notificarConfigAtualizada();
         }
 
         function inicializarCicloEscolarAluno(aluno, baseNotasAtual = null) {
@@ -763,10 +776,12 @@
         }
 
         function rowParaAlunoMat(r) {
+            const unidadeAtual = localStorage.getItem('peniel_unidade') || 'Matriz';
             const existente = (JSON.parse(localStorage.getItem('peniel_banco_fichas_detalhadas')) || {})[String(r.ra)] || {};
             const tc = normalizarTurmaChave(r.turma_chave || r.turma || existente.turmaChave);
             return {
                 ra: String(r.ra),
+                unidade: r.unidade || existente.unidade || unidadeAtual,
                 nome: r.nome || existente.nome || '',
                 anoLetivo: r.ano_letivo || existente.anoLetivo || localStorage.getItem('peniel_ano_letivo') || '2027',
                 segmento: obterSegmentoPorTurmaChave(tc),
@@ -792,7 +807,7 @@
         }
 
         function alunoParaRowMat(aluno) {
-            const unidade = localStorage.getItem('peniel_unidade') || 'Matriz';
+            const unidade = aluno.unidade || localStorage.getItem('peniel_unidade') || 'Matriz';
             const tc = normalizarTurmaChave(aluno.turmaChave || aluno.turma);
             return {
                 ra: String(aluno.ra),
@@ -879,9 +894,10 @@
             if (bruto && typeof bruto === 'object' && Object.keys(bruto).length > 0) {
                 return bruto;
             }
+            const unidadeAtual = localStorage.getItem('peniel_unidade') || 'Matriz';
             const padrao = {
-                '2027501': { ra: '2027501', nome: 'Helena Santos', anoLetivo: '2027', segmento: 'infantil', turmaChave: 'maternal1', turma: 'Maternal 1', status: 'Ativo', nasc: '15/04/2023', nat: 'Rio de Janeiro - RJ', cpf: '000.111.222-33', pai: 'Camila Santos', paiTel: '(21) 98888-1111', paiEmail: 'camila@email.com', mae: 'Ana Santos', maeTel: '(21) 97777-2222', sangue: 'O+', alergia: 'Nenhuma', med: 'Não utiliza', obs: 'Excelente adaptação.', relatorio: 'Boa adaptação.', fotos: [], historico: [{ data: '12/02/2026', titulo: 'Adaptação', desc: 'Concluída com sucesso.' }] },
-                '2027001': { ra: '2027001', nome: 'Davi Lucas', anoLetivo: '2027', segmento: 'fundamental', turmaChave: 'fundamental1', turma: 'Ensino Fundamental', status: 'Ativo', nasc: '15/04/2018', nat: 'Rio de Janeiro - RJ', cpf: '111.222.333-44', pai: 'Carlos Lucas', paiTel: '(21) 99999-1111', paiEmail: 'carlos.lucas@email.com', mae: 'Ana Carolina Lucas', maeTel: '(21) 98888-2222', sangue: 'O+', alergia: 'Amendoim', med: 'Não utiliza', obs: 'Participativo.', relatorio: '', fotos: [], historico: [{ data: '10/03/2026', titulo: 'Início', desc: 'Matrícula renovada.' }] }
+                '2027501': { ra: '2027501', unidade: unidadeAtual, nome: 'Helena Santos', anoLetivo: '2027', segmento: 'infantil', turmaChave: 'maternal1', turma: 'Maternal 1', status: 'Ativo', nasc: '15/04/2023', nat: 'Rio de Janeiro - RJ', cpf: '000.111.222-33', pai: 'Camila Santos', paiTel: '(21) 98888-1111', paiEmail: 'camila@email.com', mae: 'Ana Santos', maeTel: '(21) 97777-2222', sangue: 'O+', alergia: 'Nenhuma', med: 'Não utiliza', obs: 'Excelente adaptação.', relatorio: 'Boa adaptação.', fotos: [], historico: [{ data: '12/02/2026', titulo: 'Adaptação', desc: 'Concluída com sucesso.' }] },
+                '2027001': { ra: '2027001', unidade: unidadeAtual, nome: 'Davi Lucas', anoLetivo: '2027', segmento: 'fundamental', turmaChave: 'fundamental1', turma: 'Ensino Fundamental', status: 'Ativo', nasc: '15/04/2018', nat: 'Rio de Janeiro - RJ', cpf: '111.222.333-44', pai: 'Carlos Lucas', paiTel: '(21) 99999-1111', paiEmail: 'carlos.lucas@email.com', mae: 'Ana Carolina Lucas', maeTel: '(21) 98888-2222', sangue: 'O+', alergia: 'Amendoim', med: 'Não utiliza', obs: 'Participativo.', relatorio: '', fotos: [], historico: [{ data: '10/03/2026', titulo: 'Início', desc: 'Matrícula renovada.' }] }
             };
             localStorage.setItem('peniel_banco_fichas_detalhadas', JSON.stringify(padrao));
             sincronizarCachesEListaAlunos(padrao);
@@ -911,8 +927,10 @@
             let contagens = { maternal1: 0, maternal2: 0, pre1: 0, pre2: 0, fundamental1: 0 };
 
             for (let ra in base) {
+                const aluno = base[ra];
+                if (!aluno || aluno.status === 'Inativo' || aluno.status === 'Cancelado') continue;
                 totalEscola++;
-                const tc = normalizarTurmaChave(base[ra].turmaChave || base[ra].turma);
+                const tc = normalizarTurmaChave(aluno.turmaChave || aluno.turma);
                 if (contagens[tc] !== undefined) contagens[tc]++;
             }
 
@@ -1126,8 +1144,10 @@
         function salvarEdicaoAluno() {
             const ra = document.getElementById('editAlunoRa').value;
             const base = obterBancoGeralAlunos();
+            const unidadeAtual = localStorage.getItem('peniel_unidade') || 'Matriz';
             if (base[ra]) {
                 const novaTurmaKey = normalizarTurmaChave(document.getElementById('editAlunoTurma').value);
+                base[ra].unidade = base[ra].unidade || unidadeAtual;
                 base[ra].nome = document.getElementById('editAlunoNome').value.trim();
                 base[ra].turmaChave = novaTurmaKey;
                 base[ra].turma = chaveParaNomeTurma[novaTurmaKey] || 'Turma Regular';
@@ -1256,6 +1276,7 @@
                 ? Number(valorCustomizado)
                 : regraBase.valorBase;
             const hoje = new Date();
+            const unidadeAtual = alunoObj.unidade || localStorage.getItem('peniel_unidade') || 'Matriz';
 
             for (let i = 0; i < regraBase.parcelas; i++) {
                 const dataVenc = new Date(hoje.getFullYear(), hoje.getMonth() + i, regraBase.diaVencimento);
@@ -1268,6 +1289,7 @@
 
                 listaBoletos.push({
                     id: 'BOL-' + alunoObj.ra + '-' + String(i + 1).padStart(2, '0'),
+                    unidade: unidadeAtual,
                     raAluno: alunoObj.ra,
                     nomeAluno: alunoObj.nome,
                     turma: alunoObj.turma,
@@ -1312,6 +1334,7 @@
                 return;
             }
 
+            const unidadeAtual = localStorage.getItem('peniel_unidade') || 'Matriz';
             const prefixoAno = /^\d{4}$/.test(anoLetivo) ? anoLetivo : '2027';
             const novoRa = prefixoAno + Math.floor(100 + Math.random() * 900);
             const nomeTurma = chaveParaNomeTurma[turmaKey] || 'Turma Regular';
@@ -1320,6 +1343,7 @@
             const base = obterBancoGeralAlunos();
             const novoAluno = {
                 ra: novoRa,
+                unidade: unidadeAtual,
                 nome: nomeAluno,
                 anoLetivo: prefixoAno,
                 segmento,
@@ -1366,6 +1390,7 @@
                 window.PenielFinanceiroAuto.gerarCobrancasAluno({
                     id: novoAluno.ra,
                     ra: novoAluno.ra,
+                    unidade: unidadeAtual,
                     nome: novoAluno.nome,
                     turma: novoAluno.turma,
                     anoLetivo: novoAluno.anoLetivo,
