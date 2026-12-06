@@ -18,7 +18,6 @@
         }
     </script>
     <style>
-        /* Mantem textos e indicadores nitidos e estaticos; animacao apenas nos badges Ao Vivo/Indicador e nas fatias internas */
         #ticker-info-frequencia,
         #ticker-info-financeiro {
             opacity: 1 !important;
@@ -30,18 +29,15 @@
 </head>
 <body id="corpo-sistema" class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col md:flex-row overflow-x-hidden">
 
-    <!-- Audio de alerta oculto -->
     <audio id="som-alerta" preload="auto">
         <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
     </audio>
 
-    <!-- Toast flutuante de feedback -->
     <div id="toast-sistema" class="fixed bottom-5 right-5 z-[200] hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-white/10 text-xs font-semibold flex items-center gap-2.5">
         <span id="toast-icone">✅</span>
         <span id="toast-texto">Operação concluída</span>
     </div>
 
-    <!-- Barra de topo mobile -->
     <div id="barra-topo-mobile" class="md:hidden bg-marinho text-white px-4 py-3.5 flex justify-between items-center shadow-lg sticky top-0 z-[80] border-b border-white/10">
         <div class="flex items-center gap-3">
             <button type="button" onclick="toggleMenuMobile()" class="bg-laranja hover:bg-orange-600 text-white px-3 py-2 rounded-xl font-bold text-sm flex items-center gap-1.5 shadow-md active:scale-95">
@@ -60,10 +56,8 @@
         </div>
     </div>
 
-    <!-- Overlay escuro do menu mobile -->
     <div id="overlay-mobile" onclick="toggleMenuMobile()" class="fixed inset-0 bg-slate-950/75 z-[95] hidden md:hidden backdrop-blur-sm"></div>
 
-    <!-- Menu lateral padronizado -->
     <aside id="menu-lateral" class="fixed md:sticky left-0 top-0 w-72 md:w-64 bg-marinho text-white flex-col h-screen z-[100] transform -translate-x-full md:translate-x-0 flex shrink-0 shadow-2xl md:shadow-none border-r-4 border-laranja md:border-r-0">
         <div class="p-6 flex justify-between items-center shrink-0 border-b border-white/10 bg-black/15">
             <div>
@@ -91,6 +85,7 @@
             <a href="rematricula.html" class="block px-4 py-2.5 text-blue-100 hover:bg-white/10 rounded-xl font-medium">🔄 Rematrícula</a>
 
             <div class="text-[10px] font-bold text-blue-300/70 uppercase tracking-widest mb-1 mt-5 px-3">Acadêmico</div>
+            <a href="presenca.html" class="block px-4 py-2.5 text-blue-100 hover:bg-white/10 rounded-xl font-medium">📋 Lista de Presença</a>
             <a href="calendario.html" class="block px-4 py-2.5 text-blue-100 hover:bg-white/10 rounded-xl font-medium">📅 Calendário e Equipe</a>
             <a href="notas.html" class="block px-4 py-2.5 text-blue-100 hover:bg-white/10 rounded-xl font-medium">📊 Notas e Avaliações</a>
 
@@ -115,16 +110,14 @@
         </div>
     </aside>
 
-    <!-- Area principal -->
     <main class="flex-1 p-3 sm:p-5 md:p-8 flex flex-col gap-5 w-full max-w-full overflow-x-hidden">
 
-        <!-- Header -->
         <header class="flex flex-col xl:flex-row justify-between items-start xl:items-center bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm gap-4">
             <div>
                 <div class="flex flex-wrap items-center gap-2 mb-1">
                     <span class="bg-blue-100 text-marinho text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider" id="badge-unidade-atual">Unidade Matriz</span>
                     <span id="status-conexao-db" class="text-xs text-amber-700 font-bold flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-amber-500"></span> Sincronizando Supabase...
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span> Sincronizando dados...
                     </span>
                 </div>
                 <h2 class="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-slate-800" id="saudacao-gestor">Olá, Abraão Lucas</h2>
@@ -159,7 +152,6 @@
             </div>
         </header>
 
-        <!-- Banner de alerta -->
         <div id="alerta-visual" class="hidden bg-red-600 text-white p-4 rounded-2xl shadow-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-2 border-red-300">
             <div class="flex items-center gap-3">
                 <span class="text-2xl sm:text-3xl">🚨</span>
@@ -178,13 +170,12 @@
             </div>
         </div>
 
-        <!-- KPIs -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             <a href="matriculas.html" class="block bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm border-l-4 border-l-blue-500 hover:-translate-y-0.5 hover:shadow-md">
                 <div class="flex justify-between items-start"><h3 class="text-slate-600 text-[10px] sm:text-xs font-bold uppercase tracking-wider">Alunos na Escola</h3><span class="text-blue-600 text-sm font-bold">↗</span></div>
                 <div class="text-lg sm:text-xl font-black text-slate-900 mt-1" id="kpi-alunos">342 <span class="text-[11px] font-semibold text-emerald-700 block sm:inline">de 350</span></div>
             </a>
-            <a href="notas.html" class="block bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm border-l-4 border-l-orange-500 hover:-translate-y-0.5 hover:shadow-md">
+            <a href="presenca.html" class="block bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm border-l-4 border-l-orange-500 hover:-translate-y-0.5 hover:shadow-md">
                 <div class="flex justify-between items-start"><h3 class="text-slate-600 text-[10px] sm:text-xs font-bold uppercase tracking-wider">Faltas Hoje</h3><span class="text-orange-600 text-sm font-bold">↗</span></div>
                 <div class="text-lg sm:text-xl font-black text-slate-900 mt-1" id="kpi-faltas">8 <span class="text-[11px] font-semibold text-slate-500 block sm:inline">alunos</span></div>
             </a>
@@ -198,7 +189,6 @@
             </a>
         </div>
 
-        <!-- Painel de salas e aulas -->
         <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
             <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center mb-5 border-b border-slate-100 pb-4 gap-3">
                 <div>
@@ -229,7 +219,6 @@
             <div id="grid-salas-tempo-real" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4"></div>
         </div>
 
-        <!-- Layout inferior -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
             <div class="lg:col-span-5 flex flex-col gap-6">
@@ -254,7 +243,6 @@
                     </div>
                 </div>
 
-                <!-- Graficos estaticos por fora, com animacao apenas no badge Ao Vivo/Indicador e nas fatias internas -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col items-center relative overflow-hidden">
                         <div class="w-full flex items-center justify-between mb-2">
@@ -465,10 +453,10 @@
             if (!el) return;
             if (online) {
                 el.className = 'text-xs text-emerald-700 font-bold flex items-center gap-1.5';
-                el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-600"></span> Online • Supabase Sincronizado';
+                el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-600"></span> Online • ERP & Supabase Sincronizados';
             } else {
                 el.className = 'text-xs text-amber-700 font-bold flex items-center gap-1.5';
-                el.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-600"></span> Modo Local (Aguardando Tabelas)';
+                el.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-600"></span> Sincronizado com Dados Locais do ERP';
             }
         }
 
@@ -534,6 +522,88 @@
             }
         };
 
+        // --- SINCRONIZAÇÃO COM DADOS LOCAIS DO ERP (matriculas.html & financeiro.html) ---
+        function lerDadosLocaisErp() {
+            let alunosMat = [];
+            let alunosRec = [];
+            let parcelas = [];
+            let boletos = [];
+
+            try { alunosMat = JSON.parse(localStorage.getItem('peniel_alunos') || '[]'); } catch (_) { alunosMat = []; }
+            try { alunosRec = JSON.parse(localStorage.getItem('peniel_alunos_recorrencia') || '[]'); } catch (_) { alunosRec = []; }
+            try { parcelas = JSON.parse(localStorage.getItem('peniel_mensalidades') || '[]'); } catch (_) { parcelas = []; }
+            try { boletos = JSON.parse(localStorage.getItem('peniel_boletos_automaticos') || '[]'); } catch (_) { boletos = []; }
+
+            const totalAlunosLocal = Math.max(
+                Array.isArray(alunosMat) ? alunosMat.length : 0,
+                Array.isArray(alunosRec) ? alunosRec.filter(a => a.ativo !== false).length : 0
+            );
+
+            const cobrancas = Array.isArray(boletos) && boletos.length > 0 ? boletos : (Array.isArray(parcelas) ? parcelas : []);
+            let pago = 0, atraso = 0, pendente = 0;
+
+            cobrancas.forEach(c => {
+                const st = String(c.status || 'pendente').toLowerCase();
+                if (st === 'pago') pago++;
+                else if (st === 'atrasado') atraso++;
+                else pendente++;
+            });
+
+            return {
+                totalAlunosLocal,
+                cobrancasCount: cobrancas.length,
+                pago,
+                atraso,
+                pendente
+            };
+        }
+
+        function atualizarIndicadoresComErp(uKey) {
+            const dados = bancoUnidades[uKey] || bancoUnidades['Matriz'];
+            const erp = lerDadosLocaisErp();
+
+            const kpiAlunosEl = document.getElementById('kpi-alunos');
+            const kpiInadEl = document.getElementById('kpi-inadimplencia');
+            const tickerFreq = document.getElementById('ticker-info-frequencia');
+            const tickerFin = document.getElementById('ticker-info-financeiro');
+
+            if (erp.totalAlunosLocal > 0 && kpiAlunosEl) {
+                kpiAlunosEl.innerHTML = `${erp.totalAlunosLocal} <span class="text-[11px] font-semibold text-emerald-700 block sm:inline">matriculados</span>`;
+            }
+
+            if (erp.cobrancasCount > 0) {
+                const pctAtraso = Math.round((erp.atraso / erp.cobrancasCount) * 100);
+                const pctPago = Math.round((erp.pago / erp.cobrancasCount) * 100);
+                const pctAcordo = Math.max(0, 100 - pctPago - pctAtraso);
+
+                if (kpiInadEl) {
+                    kpiInadEl.innerHTML = `${pctAtraso}% <span class="text-[11px] font-semibold text-red-600 block sm:inline">${erp.atraso} em atraso</span>`;
+                }
+                if (tickerFin) {
+                    tickerFin.innerText = `${pctPago}% Receita Em Dia • ${erp.cobrancasCount} Parcelas`;
+                }
+                if (window.__chartFinPeniel) {
+                    window.__chartFinPeniel.data.datasets[0].data = [pctPago, pctAtraso, pctAcordo];
+                    window.__chartFinPeniel.update();
+                }
+            } else if (tickerFin) {
+                tickerFin.innerText = `85% Receita Em Dia • ${dados.inadimplencia} Atraso`;
+            }
+
+            const faltasNum = parseInt(dados.faltas, 10) || 8;
+            const baseAlunos = erp.totalAlunosLocal > 0 ? erp.totalAlunosLocal : (parseInt(dados.alunos, 10) || 342);
+            const presentesNum = Math.max(baseAlunos - faltasNum, 0);
+            const pctPresenca = baseAlunos > 0 ? ((presentesNum / baseAlunos) * 100).toFixed(1).replace('.', ',') : '100,0';
+
+            if (tickerFreq) {
+                tickerFreq.innerText = `${pctPresenca}% Presença Hoje • ${presentesNum}/${baseAlunos} Alunos`;
+            }
+            if (window.__chartFreqPeniel) {
+                window.__chartFreqPeniel.data.datasets[0].data = [presentesNum, faltasNum, 2];
+                window.__chartFreqPeniel.update();
+            }
+        }
+
         async function mudarUnidade() {
             const u = document.getElementById('seletorUnidade').value;
             localStorage.setItem('peniel_unidade', u);
@@ -541,7 +611,6 @@
             mostrarToast(`Unidade alterada: ${u}`, '🏫');
         }
 
-        
         let mapaFichasPorNome = {};
         let mapaFichasPorRa = {};
 
@@ -552,10 +621,8 @@
                     const baseLocal = JSON.parse(localStorage.getItem('peniel_banco_fichas_detalhadas')) || {};
                     mapaFichasPorNome = {};
                     mapaFichasPorRa = {};
-                    let ativos = 0;
 
                     rows.forEach(r => {
-                        if ((r.status || 'Ativo') === 'Ativo') ativos++;
                         const raStr = String(r.ra);
                         const objAluno = {
                             ra: raStr,
@@ -583,23 +650,6 @@
                     });
 
                     localStorage.setItem('peniel_banco_fichas_detalhadas', JSON.stringify(baseLocal));
-                    const kpiAlunosEl = document.getElementById('kpi-alunos');
-                    const totalRef = ativos > 0 ? ativos : 342;
-                    const faltasNum = parseInt((bancoUnidades[unidade]?.faltas || '8'), 10) || 0;
-                    const presentesNum = Math.max(totalRef - faltasNum, 0);
-                    const pctPresenca = totalRef > 0 ? ((presentesNum / totalRef) * 100).toFixed(1).replace('.', ',') : '100,0';
-
-                    if (kpiAlunosEl && ativos > 0) {
-                        kpiAlunosEl.innerHTML = `${ativos} <span class="text-[11px] font-semibold text-emerald-700 block sm:inline">fichas ativas</span>`;
-                    }
-                    const tickerFreq = document.getElementById('ticker-info-frequencia');
-                    if (tickerFreq) {
-                        tickerFreq.innerText = `${pctPresenca}% Presença Hoje • ${presentesNum}/${totalRef} Alunos`;
-                    }
-                    if (window.__chartFreqPeniel) {
-                        window.__chartFreqPeniel.data.datasets[0].data = [presentesNum, faltasNum, 0];
-                        window.__chartFreqPeniel.update();
-                    }
                     atualizarBadgeConexao(true);
                     renderizarCardsPortaria();
                 }
@@ -610,6 +660,7 @@
                     if (a.nome) mapaFichasPorNome[a.nome.trim().toLowerCase()] = a;
                 });
             }
+            atualizarIndicadoresComErp(unidade);
         }
 
         function buscarFichaDoAluno(alunoRa, alunoNome) {
@@ -638,6 +689,7 @@
                     }
                 }
             }).catch(() => {});
+
             document.getElementById('kpi-alunos').innerHTML = `${dados.alunos} <span class="text-[11px] font-semibold text-emerald-700 block sm:inline">vagas</span>`;
             document.getElementById('kpi-faltas').innerHTML = `${dados.faltas}`;
             document.getElementById('kpi-inadimplencia').innerHTML = `${dados.inadimplencia} <span class="text-[11px] font-semibold text-red-600 block sm:inline">Atenção</span>`;
@@ -646,6 +698,7 @@
             const txtAlerta = document.getElementById('texto-alerta-unidade');
             if (txtAlerta) txtAlerta.innerHTML = dados.alertaTexto;
 
+            atualizarIndicadoresComErp(uKey);
             await sincronizarFichasDashboard(uKey);
             await Promise.all([
                 sincronizarSalasSupabase(uKey),
@@ -1113,11 +1166,7 @@
 
             const unidadeSalva = localStorage.getItem('peniel_unidade') || 'Matriz';
             document.getElementById('seletorUnidade').value = unidadeSalva;
-            await carregarDadosUnidade(unidadeSalva);
 
-            setInterval(atualizarSalasTempoReal, 1000);
-
-            // Configuracao limpa e legivel com animacao apenas no hover/destaque das fatias internas
             const chartOpts = {
                 responsive: true,
                 maintainAspectRatio: false,
@@ -1149,7 +1198,7 @@
                 options: { ...chartOpts, cutout: '65%' }
             });
 
-            const chartFin = new Chart(document.getElementById('graficoFinanceiro').getContext('2d'), {
+            const chartFin = window.__chartFinPeniel = new Chart(document.getElementById('graficoFinanceiro').getContext('2d'), {
                 type: 'pie',
                 data: {
                     labels: ['Pago', 'Atraso', 'Acordo'],
@@ -1164,7 +1213,15 @@
                 options: chartOpts
             });
 
-            // Destaque ciclico apenas nas fatias internas dos graficos (Presentes/Faltas/Atestado e Pago/Atraso/Acordo)
+            await carregarDadosUnidade(unidadeSalva);
+            setInterval(atualizarSalasTempoReal, 1000);
+
+            window.addEventListener('storage', (ev) => {
+                if (['peniel_alunos', 'peniel_alunos_recorrencia', 'peniel_mensalidades', 'peniel_boletos_automaticos'].includes(ev.key)) {
+                    atualizarIndicadoresComErp(document.getElementById('seletorUnidade').value);
+                }
+            });
+
             let fatiaIdx = 0;
             setInterval(() => {
                 fatiaIdx = (fatiaIdx + 1) % 3;
