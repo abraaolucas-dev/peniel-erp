@@ -522,21 +522,42 @@
             }
         };
 
-        // --- SINCRONIZAÇÃO COM DADOS LOCAIS DO ERP (matriculas.html & financeiro.html) ---
-        function lerDadosLocaisErp() {
+        // --- SINCRONIZAÇÃO COM DADOS LOCAIS DO ERP (matriculas.html, fichas.html & financeiro.html) ---
+        function lerDadosLocaisErp(unidadeAtiva = 'Matriz') {
             let alunosMat = [];
             let alunosRec = [];
+            let fichasDet = {};
             let parcelas = [];
             let boletos = [];
 
             try { alunosMat = JSON.parse(localStorage.getItem('peniel_alunos') || '[]'); } catch (_) { alunosMat = []; }
             try { alunosRec = JSON.parse(localStorage.getItem('peniel_alunos_recorrencia') || '[]'); } catch (_) { alunosRec = []; }
+            try { fichasDet = JSON.parse(localStorage.getItem('peniel_banco_fichas_detalhadas') || '{}'); } catch (_) { fichasDet = {}; }
             try { parcelas = JSON.parse(localStorage.getItem('peniel_mensalidades') || '[]'); } catch (_) { parcelas = []; }
             try { boletos = JSON.parse(localStorage.getItem('peniel_boletos_automaticos') || '[]'); } catch (_) { boletos = []; }
 
+            const filtrarUnidade = (lista) => {
+                if (!Array.isArray(lista)) return [];
+                const comUnidade = lista.filter(item => item && item.unidade);
+                if (comUnidade.length === 0) return lista;
+                return lista.filter(item => !item.unidade || String(item.unidade) === String(unidadeAtiva));
+            };
+
+            const matFiltrados = filtrarUnidade(alunosMat).filter(a => a && a.status !== 'Inativo' && a.status !== 'Cancelado');
+            const recFiltrados = filtrarUnidade(alunosRec).filter(a => a && a.ativo !== false);
+            const fichasArray = Object.values(fichasDet || {}).filter(f => f && f.status !== 'Inativo' && f.status !== 'Cancelado');
+            const fichasFiltradas = fichasArray.filter(f => !f.unidade || String(f.unidade) === String(unidadeAtiva));
+
+            const idsUnicos = new Set();
+            [...matFiltrados, ...recFiltrados, ...fichasFiltradas].forEach(a => {
+                const chave = String(a.ra || a.id || a.nome || '').trim().toLowerCase();
+                if (chave) idsUnicos.add(chave);
+            });
+
             const totalAlunosLocal = Math.max(
-                Array.isArray(alunosMat) ? alunosMat.length : 0,
-                Array.isArray(alunosRec) ? alunosRec.filter(a => a.ativo !== false).length : 0
+                matFiltrados.length,
+                recFiltrados.length,
+                idsUnicos.size
             );
 
             const cobrancas = Array.isArray(boletos) && boletos.length > 0 ? boletos : (Array.isArray(parcelas) ? parcelas : []);
@@ -560,15 +581,19 @@
 
         function atualizarIndicadoresComErp(uKey) {
             const dados = bancoUnidades[uKey] || bancoUnidades['Matriz'];
-            const erp = lerDadosLocaisErp();
+            const erp = lerDadosLocaisErp(uKey);
 
             const kpiAlunosEl = document.getElementById('kpi-alunos');
             const kpiInadEl = document.getElementById('kpi-inadimplencia');
             const tickerFreq = document.getElementById('ticker-info-frequencia');
             const tickerFin = document.getElementById('ticker-info-financeiro');
 
-            if (erp.totalAlunosLocal > 0 && kpiAlunosEl) {
-                kpiAlunosEl.innerHTML = `${erp.totalAlunosLocal} <span class="text-[11px] font-semibold text-emerald-700 block sm:inline">matriculados</span>`;
+            if (kpiAlunosEl) {
+                if (erp.totalAlunosLocal > 0) {
+                    kpiAlunosEl.innerHTML = `${erp.totalAlunosLocal} <span class="text-[11px] font-semibold text-emerald-700 block sm:inline">matriculados</span>`;
+                } else {
+                    kpiAlunosEl.innerHTML = `${dados.alunos} <span class="text-[11px] font-semibold text-emerald-700 block sm:inline">vagas</span>`;
+                }
             }
 
             if (erp.cobrancasCount > 0) {
@@ -626,6 +651,7 @@
                         const raStr = String(r.ra);
                         const objAluno = {
                             ra: raStr,
+                            unidade: r.unidade || unidade,
                             nome: r.nome || '',
                             turmaChave: r.turma_chave || 'fundamental1',
                             turma: r.turma || 'Ensino Fundamental',
@@ -706,6 +732,7 @@
                 sincronizarPortariaSupabase(uKey),
                 sincronizarAnotacoesSupabase(uKey)
             ]);
+            atualizarIndicadoresComErp(uKey);
         }
 
         let salasEscola = [
@@ -1217,9 +1244,13 @@
             setInterval(atualizarSalasTempoReal, 1000);
 
             window.addEventListener('storage', (ev) => {
-                if (['peniel_alunos', 'peniel_alunos_recorrencia', 'peniel_mensalidades', 'peniel_boletos_automaticos'].includes(ev.key)) {
+                if (['peniel_alunos', 'peniel_alunos_recorrencia', 'peniel_banco_fichas_detalhadas', 'peniel_mensalidades', 'peniel_boletos_automaticos'].includes(ev.key)) {
                     atualizarIndicadoresComErp(document.getElementById('seletorUnidade').value);
                 }
+            });
+
+            window.addEventListener('peniel:config-atualizada', () => {
+                atualizarIndicadoresComErp(document.getElementById('seletorUnidade').value);
             });
 
             let fatiaIdx = 0;
