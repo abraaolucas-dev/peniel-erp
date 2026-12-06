@@ -63,7 +63,7 @@
                         <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Governança Central</span>
                     </div>
                     <h2 class="font-heading text-3xl font-bold text-slate-800">Painel Administrativo & Governança</h2>
-                    <p class="text-slate-500 text-sm">Parâmetros globais de todos os módulos, integração Supabase, segurança e acesso master.</p>
+                    <p class="text-slate-500 text-sm">Parâmetros globais de todos os módulos, tabela oficial de mensalidades, Supabase e acesso master.</p>
                 </div>
                 
                 <div class="flex flex-wrap items-center gap-2">
@@ -325,6 +325,53 @@
                     </div>
                 </div>
 
+                <!-- NOVO BLOCO: TABELA OFICIAL DE MENSALIDADES POR TURMA (ADM -> MATRÍCULAS -> FINANCEIRO) -->
+                <div id="blocoTabelaMensalidadesADM" class="bg-blue-50/50 border border-blue-200 rounded-2xl p-5 space-y-4">
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 border-b border-blue-200/80 pb-3">
+                        <div>
+                            <span class="bg-marinho text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Fonte Única de Mensalidades</span>
+                            <h4 class="font-heading font-bold text-base text-marinho mt-1">💵 Tabela Oficial de Mensalidades por Turma / Segmento</h4>
+                            <p class="text-xs text-slate-600">Configurado aqui no ADM para preencher automaticamente na <strong>Matrícula</strong> e manter os valores idênticos no <strong>Financeiro</strong>.</p>
+                        </div>
+                        <div class="flex items-center gap-2 w-full lg:w-auto">
+                            <label class="text-xs font-bold text-slate-700 whitespace-nowrap">Valor Padrão (R$):</label>
+                            <input type="number" step="0.01" min="0" id="admMensalidadePadrao" value="1200.00" class="w-32 border border-slate-300 bg-white rounded-lg px-3 py-1.5 text-xs font-bold font-mono">
+                            <button type="button" onclick="salvarTabelaMensalidadesADM(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap">
+                                ✓ Aplicar Tabela
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 text-xs">
+                        <div class="sm:col-span-6">
+                            <label class="block font-bold text-slate-700 mb-1">Turma / Série / Segmento</label>
+                            <input type="text" id="novaTurmaMensalidade" placeholder="Ex: 1º Ano A ou Educação Infantil" class="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-xs">
+                        </div>
+                        <div class="sm:col-span-3">
+                            <label class="block font-bold text-slate-700 mb-1">Valor Mensal (R$)</label>
+                            <input type="number" step="0.01" min="0" id="novoValorMensalidade" placeholder="1250.00" class="w-full border border-slate-300 bg-white rounded-lg px-3 py-2 text-xs font-mono">
+                        </div>
+                        <div class="sm:col-span-3 flex items-end">
+                            <button type="button" onclick="adicionarOuAtualizarTurmaMensalidade()" class="w-full bg-marinho hover:bg-blue-900 text-white px-3 py-2 rounded-lg text-xs font-bold transition cursor-pointer">
+                                ➕ Salvar Turma
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-100 text-slate-600 border-b border-slate-200 uppercase text-[10px] font-bold">
+                                <tr>
+                                    <th class="px-4 py-2.5">Turma / Segmento</th>
+                                    <th class="px-4 py-2.5 text-right">Mensalidade Oficial</th>
+                                    <th class="px-4 py-2.5 text-right">Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="corpoTabelaMensalidadesADM" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
                 <!-- Conexão Supabase -->
                 <div class="bg-slate-900 text-white rounded-2xl p-5 space-y-4 border border-slate-800">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-3">
@@ -411,8 +458,163 @@
         </div>
     </div>
 
-    <!-- Script de Gestão Master, Configuração Global, Funcionários e Supabase -->
+    <!-- Script de Gestão Master, Configuração Global, Mensalidades ADM, Funcionários e Supabase -->
     <script>
+        const CHAVE_ADM_MENSALIDADES = 'peniel_adm_mensalidades';
+
+        function obterTabelaMensalidadesADM() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(CHAVE_ADM_MENSALIDADES) || '{}');
+                return {
+                    padrao: Number(raw.padrao || 1200),
+                    diaVencimentoPadrao: Number(raw.diaVencimentoPadrao || 10),
+                    descontoPctPadrao: Number(raw.descontoPctPadrao ?? 5),
+                    multaPctPadrao: Number(raw.multaPctPadrao ?? 2),
+                    jurosMesPctPadrao: Number(raw.jurosMesPctPadrao ?? 1),
+                    porTurma: raw.porTurma && typeof raw.porTurma === 'object' ? raw.porTurma : {
+                        '2º Ano B': 1300,
+                        '3º Ano A': 1250,
+                        '4º Ano A': 1180
+                    }
+                };
+            } catch (_) {
+                return {
+                    padrao: 1200,
+                    diaVencimentoPadrao: 10,
+                    descontoPctPadrao: 5,
+                    multaPctPadrao: 2,
+                    jurosMesPctPadrao: 1,
+                    porTurma: {}
+                };
+            }
+        }
+
+        function sincronizarValoresComFinanceiro(tabelaAdm) {
+            try {
+                const alunos = JSON.parse(localStorage.getItem('peniel_alunos_recorrencia') || '[]');
+                if (Array.isArray(alunos) && alunos.length > 0) {
+                    const mapaPorRa = new Map();
+                    const atualizados = alunos.map(a => {
+                        const turmaKey = String(a.turma || '').trim();
+                        const valorOficial = (turmaKey && tabelaAdm.porTurma[turmaKey] != null)
+                            ? Number(tabelaAdm.porTurma[turmaKey])
+                            : Number(tabelaAdm.padrao || 1200);
+                        const novoAluno = {
+                            ...a,
+                            valorMensalidade: valorOficial,
+                            diaVencimento: Number(tabelaAdm.diaVencimentoPadrao || a.diaVencimento || 10),
+                            descontoPontualidadePct: Number(tabelaAdm.descontoPctPadrao ?? a.descontoPontualidadePct ?? 5),
+                            multaAtrasoPct: Number(tabelaAdm.multaPctPadrao ?? a.multaAtrasoPct ?? 2),
+                            jurosMesPct: Number(tabelaAdm.jurosMesPctPadrao ?? a.jurosMesPct ?? 1)
+                        };
+                        mapaPorRa.set(String(novoAluno.ra), novoAluno);
+                        return novoAluno;
+                    });
+                    localStorage.setItem('peniel_alunos_recorrencia', JSON.stringify(atualizados));
+
+                    const boletos = JSON.parse(localStorage.getItem('peniel_boletos_automaticos') || '[]');
+                    if (Array.isArray(boletos) && boletos.length > 0) {
+                        const boletosAtualizados = boletos.map(b => {
+                            if (b.status === 'pago') return b;
+                            const al = mapaPorRa.get(String(b.raAluno));
+                            const turmaKey = String((al && al.turma) || b.turma || '').trim();
+                            const baseOficial = (turmaKey && tabelaAdm.porTurma[turmaKey] != null)
+                                ? Number(tabelaAdm.porTurma[turmaKey])
+                                : Number(tabelaAdm.padrao || b.valorOriginal || 1200);
+                            const descPct = Number(al?.descontoPontualidadePct ?? tabelaAdm.descontoPctPadrao ?? 5);
+                            const multaPct = Number(al?.multaAtrasoPct ?? tabelaAdm.multaPctPadrao ?? 2);
+                            const jurosPct = Number(al?.jurosMesPct ?? tabelaAdm.jurosMesPctPadrao ?? 1);
+                            return {
+                                ...b,
+                                valorOriginal: baseOficial,
+                                descontoPct: descPct,
+                                valorComDesconto: +(baseOficial * (1 - descPct / 100)).toFixed(2),
+                                multaPct,
+                                valorMultaReais: +(baseOficial * (multaPct / 100)).toFixed(2),
+                                jurosMesPct: jurosPct
+                            };
+                        });
+                        localStorage.setItem('peniel_boletos_automaticos', JSON.stringify(boletosAtualizados));
+                    }
+                }
+            } catch (_) {}
+        }
+
+        function salvarTabelaMensalidadesADM(mostrarToast = true, dadosCustom = null) {
+            const atual = dadosCustom || obterTabelaMensalidadesADM();
+            const padraoInput = document.getElementById('admMensalidadePadrao');
+            const diaVencInput = document.getElementById('cfgDiaVencimento');
+            const multaTexto = String(document.getElementById('cfgMultaAtraso')?.value || '2').replace('%', '').replace(',', '.');
+            const regraTexto = String(document.getElementById('cfgRegraFinanceira')?.value || '1');
+            const matchJuros = regraTexto.match(/(\d+(?:[.,]\d+)?)\s*%/);
+
+            const payload = {
+                padrao: parseFloat(padraoInput?.value) || Number(atual.padrao || 1200),
+                diaVencimentoPadrao: parseInt(diaVencInput?.value, 10) || Number(atual.diaVencimentoPadrao || 10),
+                descontoPctPadrao: Number(atual.descontoPctPadrao ?? 5),
+                multaPctPadrao: parseFloat(multaTexto) || Number(atual.multaPctPadrao ?? 2),
+                jurosMesPctPadrao: matchJuros ? parseFloat(matchJuros[1].replace(',', '.')) : Number(atual.jurosMesPctPadrao ?? 1),
+                porTurma: atual.porTurma || {},
+                atualizadoEm: new Date().toISOString()
+            };
+
+            localStorage.setItem(CHAVE_ADM_MENSALIDADES, JSON.stringify(payload));
+            sincronizarValoresComFinanceiro(payload);
+            renderizarTabelaMensalidadesADM();
+            window.dispatchEvent(new CustomEvent('peniel:mensalidades-adm-atualizada', { detail: payload }));
+            if (mostrarToast) notificar('💵 Tabela oficial de mensalidades salva e sincronizada!');
+        }
+
+        function adicionarOuAtualizarTurmaMensalidade() {
+            const turmaInput = document.getElementById('novaTurmaMensalidade');
+            const valorInput = document.getElementById('novoValorMensalidade');
+            const turma = (turmaInput?.value || '').trim();
+            const valor = parseFloat(String(valorInput?.value || '').replace(',', '.'));
+
+            if (!turma || Number.isNaN(valor) || valor <= 0) {
+                notificar('⚠️ Informe o nome da turma e um valor mensal válido.', 'alerta');
+                return;
+            }
+
+            const atual = obterTabelaMensalidadesADM();
+            atual.porTurma[turma] = valor;
+            salvarTabelaMensalidadesADM(true, atual);
+            if (turmaInput) turmaInput.value = '';
+            if (valorInput) valorInput.value = '';
+        }
+
+        function removerTurmaMensalidade(turma) {
+            const atual = obterTabelaMensalidadesADM();
+            delete atual.porTurma[turma];
+            salvarTabelaMensalidadesADM(true, atual);
+        }
+
+        function renderizarTabelaMensalidadesADM() {
+            const tbody = document.getElementById('corpoTabelaMensalidadesADM');
+            const padraoEl = document.getElementById('admMensalidadePadrao');
+            const dados = obterTabelaMensalidadesADM();
+            if (padraoEl) padraoEl.value = Number(dados.padrao || 1200).toFixed(2);
+            if (!tbody) return;
+
+            const entradas = Object.entries(dados.porTurma || {});
+            const fmtBRL = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            if (entradas.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" class="p-4 text-center text-slate-400">Nenhuma turma cadastrada. Será usado o valor padrão (${fmtBRL(dados.padrao)}).</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = entradas.map(([turma, valor]) => `
+                <tr class="hover:bg-slate-50">
+                    <td class="px-4 py-2.5 font-bold text-slate-800">${turma}</td>
+                    <td class="px-4 py-2.5 text-right font-mono font-bold text-marinho">${fmtBRL(valor)}</td>
+                    <td class="px-4 py-2.5 text-right">
+                        <button type="button" onclick="removerTurmaMensalidade('${turma.replace(/'/g, "\\'")}')" class="text-red-600 hover:underline font-bold cursor-pointer">Remover</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
         function notificar(mensagem, tipo = 'sucesso') {
             const container = document.getElementById('toastContainer');
             if (!container) return;
@@ -521,6 +723,8 @@
             document.getElementById('cfgSenhaMaster').value = cfg.loginSeguranca.senhaMaster;
             document.getElementById('cfgBloqueioInatividade').checked = Boolean(cfg.loginSeguranca.bloqueioInatividade);
 
+            renderizarTabelaMensalidadesADM();
+
             const sb = JSON.parse(localStorage.getItem('peniel_supabase_config') || '{}');
             document.getElementById('sbUrl').value = sb.url || '';
             document.getElementById('sbKey').value = sb.anonKey || sb.publishableKey || '';
@@ -589,9 +793,10 @@
             };
 
             localStorage.setItem('peniel_config_sistema_global', JSON.stringify(novaConfig));
+            salvarTabelaMensalidadesADM(false);
             salvarAppsHabilitados(false);
             window.dispatchEvent(new CustomEvent('peniel:config-atualizada', { detail: novaConfig }));
-            notificar('✅ Todas as configurações do sistema foram salvas!');
+            notificar('✅ Todas as configurações e mensalidades foram salvas!');
         }
 
         function salvarAppsHabilitados(mostrarToast = true) {
