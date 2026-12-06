@@ -63,7 +63,7 @@
                         <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2.5 py-0.5 rounded-full">Governança Central</span>
                     </div>
                     <h2 class="font-heading text-3xl font-bold text-slate-800">Painel Administrativo & Governança</h2>
-                    <p class="text-slate-500 text-sm">Parâmetros globais de todos os módulos, tabela oficial de mensalidades, Supabase e acesso master.</p>
+                    <p class="text-slate-500 text-sm">Parâmetros globais de todos os módulos, mensalidades por turma, Supabase, segurança e acesso master.</p>
                 </div>
                 
                 <div class="flex flex-wrap items-center gap-2">
@@ -325,13 +325,13 @@
                     </div>
                 </div>
 
-                <!-- NOVO BLOCO: TABELA OFICIAL DE MENSALIDADES POR TURMA (ADM -> MATRÍCULAS -> FINANCEIRO) -->
+                <!-- TABELA OFICIAL DE MENSALIDADES POR TURMA (ADM -> MATRÍCULAS / REMATRÍCULA / FINANCEIRO) -->
                 <div id="blocoTabelaMensalidadesADM" class="bg-blue-50/50 border border-blue-200 rounded-2xl p-5 space-y-4">
                     <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 border-b border-blue-200/80 pb-3">
                         <div>
                             <span class="bg-marinho text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Fonte Única de Mensalidades</span>
                             <h4 class="font-heading font-bold text-base text-marinho mt-1">💵 Tabela Oficial de Mensalidades por Turma / Segmento</h4>
-                            <p class="text-xs text-slate-600">Configurado aqui no ADM para preencher automaticamente na <strong>Matrícula</strong> e manter os valores idênticos no <strong>Financeiro</strong>.</p>
+                            <p class="text-xs text-slate-600">Centraliza os valores por turma em <code class="bg-white px-1.5 py-0.5 rounded font-mono">peniel_adm_mensalidades</code> e mantém <strong>Matrículas</strong>, <strong>Rematrícula</strong> e <strong>Financeiro</strong> sincronizados.</p>
                         </div>
                         <div class="flex items-center gap-2 w-full lg:w-auto">
                             <label class="text-xs font-bold text-slate-700 whitespace-nowrap">Valor Padrão (R$):</label>
